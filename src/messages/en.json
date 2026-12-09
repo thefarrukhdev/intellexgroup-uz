@@ -1,279 +1,202 @@
 {
   "Metadata": {
-    "title": "INTELLEX Group — Business Systems & Software Engineering",
-    "description": "INTELLEX GROUP LLC (Samarkand): custom web platforms, CRM/ERP systems, Telegram bots, payment integrations, and proprietary platforms Safaar and Baito.",
+    "title": "INTELLEX Group — Software Systems & Digital Products",
+    "description": "INTELLEX GROUP LLC (Samarkand): web platforms, mobile apps, CRM/ERP systems, and proprietary platforms Safaar and Baito.",
     "faqTitle": "FAQ — INTELLEX Group",
-    "faqDescription": "Timelines, pricing, contracts, and ongoing technical support at INTELLEX Group.",
+    "faqDescription": "Short answers on timelines, contracts, and support.",
     "privacyTitle": "Privacy Policy — INTELLEX Group",
-    "privacyDescription": "How INTELLEX GROUP LLC handles and protects user contact data.",
+    "privacyDescription": "INTELLEX GROUP LLC privacy policy.",
     "termsTitle": "Terms of Use — INTELLEX Group",
-    "termsDescription": "Terms for using the INTELLEX GROUP LLC website and services."
+    "termsDescription": "INTELLEX GROUP LLC terms of use."
   },
   "Navigation": {
     "home": "Home",
     "products": "Products",
     "services": "Services",
-    "process": "Process",
     "about": "Company",
-    "partnership": "Contact",
-    "contact": "Contact Us",
-    "toggleTheme": "Toggle color theme",
+    "contact": "Contact",
     "language": "Language",
-    "menuOpen": "Open menu",
-    "menuClose": "Close menu"
+    "menuOpen": "Menu",
+    "menuClose": "Close"
   },
   "Hero": {
-    "eyebrow": "SAMARKAND · UZBEKISTAN · EST. 2024",
-    "titleStart": "Engineering",
-    "titleAccent": "business systems",
-    "titleEnd": "and proprietary software.",
-    "description": "INTELLEX GROUP is a software engineering company building custom web platforms, CRM/ERP systems, and payment integrations alongside our own products, Safaar and Baito.",
-    "ctaPrimary": "Discuss a project",
-    "ctaSecondary": "View products",
-    "ledgerTitle": "Company Ledger",
-    "ledgerEntity": "Legal Entity",
-    "ledgerTin": "TIN",
-    "ledgerProducts": "Live Platforms",
-    "ledgerRails": "Payment Rails",
-    "ledgerCity": "Headquarters"
+    "title": "Simple, reliable software systems for business.",
+    "description": "We build web platforms, mobile apps, CRM/ERP systems, and payment integrations — and operate Safaar and Baito.",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "Products"
   },
   "Products": {
-    "indexLabel": "01 / PRODUCTS",
-    "title": "Systems we build and operate",
-    "subtitle": "Two live platforms in Uzbekistan engineered end-to-end by our team from initial architecture to production operations.",
+    "title": "Products",
+    "subtitle": "Two live platforms built and operated by our engineering team.",
     "visit": "Visit site",
     "screens": {
-      "home": "Overview",
+      "home": "Home",
       "catalog": "Catalog",
       "map": "Map"
     },
     "items": {
       "safaar": {
-        "category": "Tourism & Online Booking",
-        "description": "Online reservation platform for hotels, cottages, resorts, and transport across Uzbekistan. Integrated with Uzum Checkout, Payme, Click, and tax fiscalization.",
-        "fact": "Multi-role portals: Traveler, Partner & Admin"
+        "description": "Online reservation platform for hotels, cottages, and travel services across Uzbekistan. Integrated with Uzum, Payme, Click, and fiscalization.",
+        "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
       },
       "baito": {
-        "category": "Hourly & Daily Shift Work",
-        "description": "On-demand shift marketplace connecting workers and employers without resumes or long interviews. Interactive map across 13 regions and 14 categories with ID verification.",
-        "fact": "Leaflet / OpenStreetMap · Python FastAPI backend"
+        "description": "On-demand hourly and daily work marketplace. Live map across 13 regions and 14 categories with ID verification.",
+        "stack": "React · FastAPI · PostgreSQL · Leaflet"
       }
     }
   },
   "Services": {
-    "indexLabel": "02 / SERVICES",
-    "title": "Engineering capabilities",
-    "subtitle": "Every engagement ships against clear specifications, strictly typed codebases, and formal contract milestones.",
-    "timelineLabel": "Typical timeline",
-    "stackLabel": "Core stack",
-    "deliverablesLabel": "Deliverables",
-    "cta": "Inquire about this service",
+    "title": "Services",
+    "subtitle": "From clear specification to production launch.",
     "items": {
       "web": {
-        "title": "Web Platforms & Portals",
-        "timeline": "2–5 weeks",
-        "desc": "High-load web applications, B2B/B2C portals, customer dashboards, and corporate sites.",
-        "deliverables": "Architecture, UI/UX, frontend + backend API, SEO, and deployment"
+        "title": "Web Platforms",
+        "desc": "Corporate sites, customer portals, and high-load web applications."
       },
       "mobile": {
-        "title": "Mobile Apps (iOS / Android)",
-        "timeline": "4–8 weeks",
-        "desc": "Cross-platform mobile apps integrated with maps, push notifications, QR flows, and payments.",
-        "deliverables": "Production builds published to App Store and Google Play"
+        "title": "Mobile Apps",
+        "desc": "iOS and Android apps integrated with maps, notifications, and payments."
       },
       "bot": {
         "title": "Telegram Bots & Mini Apps",
-        "timeline": "1–3 weeks",
-        "desc": "Order flows, catalogs, Payme/Click/Uzum checkout, and internal operations automation inside Telegram.",
-        "deliverables": "Mini App UI, webhook backend, and admin controls"
+        "desc": "Order flows, catalogs, and Payme, Click, and Uzum checkout."
       },
       "crm": {
-        "title": "Custom CRM Systems",
-        "timeline": "3–6 weeks",
-        "desc": "Sales pipelines, lead attribution, and manager tracking tailored for workflows that outgrow off-the-shelf CRMs.",
-        "deliverables": "Role-based access, reporting, telephony, and Telegram sync"
+        "title": "CRM Systems",
+        "desc": "Custom sales pipelines, lead tracking, and team oversight."
       },
       "erp": {
-        "title": "ERP & Inventory Management",
-        "timeline": "6–12 weeks",
-        "desc": "Unified tracking for warehouse stock, cashflow, staff KPIs, and multi-branch accounting.",
-        "deliverables": "Finance ledger, audit trails, and PDF/Excel exports"
+        "title": "ERP & Inventory",
+        "desc": "Unified tracking for warehouse stock, finance, and branches."
       },
       "automation": {
-        "title": "API Integrations & Automation",
-        "timeline": "2–4 weeks",
-        "desc": "Connecting 1C, banking APIs, tax fiscalization (OFD), and AI-assisted data workflows.",
-        "deliverables": "Reliable sync pipelines, logging, and resilient job queues"
-      }
-    }
-  },
-  "Process": {
-    "indexLabel": "03 / PROCESS",
-    "title": "How we deliver",
-    "subtitle": "A direct, documented 4-stage engineering process without unnecessary overhead.",
-    "infraTitle": "Production-proven stack",
-    "steps": {
-      "discovery": {
-        "title": "Technical Audit",
-        "desc": "We map operational workflows, lock down specifications, and agree on timeline and budget."
-      },
-      "architecture": {
-        "title": "Architecture & UI",
-        "desc": "We design database schemas, API contracts, and clean interfaces before heavy coding starts."
-      },
-      "engineering": {
-        "title": "Engineering & QA",
-        "desc": "Weekly staging demos, strict TypeScript/Python typing, and automated integration checks."
-      },
-      "launch": {
-        "title": "Release & Support",
-        "desc": "Production deployment, observability, team handover, and ongoing SLA maintenance."
+        "title": "APIs & Automation",
+        "desc": "1C sync, banking APIs, OFD fiscalization, and workflow automation."
       }
     }
   },
   "About": {
-    "indexLabel": "04 / COMPANY",
-    "title": "A product and engineering team based in Samarkand",
-    "p1": "INTELLEX GROUP LLC builds custom enterprise software for clients while operating our own consumer platforms, Safaar and Baito.",
-    "p2": "Product design, frontend, backend, and local payment/fiscal integrations live under one roof — keeping the path from technical brief to working software short.",
-    "legalTitle": "Official Registration",
-    "legalNameLabel": "Organization",
+    "title": "Company",
+    "p1": "INTELLEX GROUP is an engineering team based in Samarkand. Alongside custom enterprise software, we build and operate our own products, Safaar and Baito.",
+    "p2": "Every project is delivered under a formal agreement, clear timeline, and post-launch support.",
+    "legalNameLabel": "Entity",
     "tinLabel": "TIN",
-    "addressLabel": "Registered Address",
+    "addressLabel": "Address",
     "phoneLabel": "Phone",
     "emailLabel": "Email"
   },
   "Partnership": {
-    "indexLabel": "05 / CONTACT",
-    "title": "Have a project or partnership in mind?",
-    "description": "Share a short overview of what you need — an engineer will review it and reply with realistic timelines and options.",
-    "cta": "Send an inquiry",
-    "telegramCta": "Telegram: @intellex_group",
-    "quickLabel": "Select a topic:"
+    "title": "Have a project in mind?",
+    "description": "Write a brief note — we’ll reply with a clear solution and timeline.",
+    "cta": "Contact us",
+    "telegramCta": "Telegram"
   },
   "ContactModal": {
-    "title": "Project Inquiry",
-    "description": "Leave your contact details and our engineering team will follow up shortly.",
-    "nameLabel": "Your Name",
-    "namePlaceholder": "e.g., Jasur Alimov",
-    "phoneLabel": "Phone Number",
+    "title": "Contact",
+    "description": "Leave your details and we will follow up shortly.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Jasur Alimov",
+    "phoneLabel": "Phone",
     "phonePlaceholder": "+998 90 123 45 67",
-    "emailLabel": "Email Address",
+    "emailLabel": "Email",
     "optional": "(optional)",
     "emailPlaceholder": "name@company.uz",
     "topicLabel": "Topic",
     "topics": {
-      "web": "Web Platform / Website",
-      "mobile": "Mobile App (iOS / Android)",
-      "bot": "Telegram Bot / Mini App",
-      "crm": "CRM System",
-      "erp": "ERP System",
-      "automation": "API & Automation",
-      "partnership": "Venture / Partnership"
+      "web": "Web platform",
+      "mobile": "Mobile app",
+      "bot": "Telegram bot",
+      "crm": "CRM system",
+      "erp": "ERP system",
+      "automation": "Automation",
+      "partnership": "Partnership"
     },
-    "messageLabel": "Project Scope",
-    "messagePlaceholder": "Describe the goal, core features, or target timeline...",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Brief overview of your project...",
     "submit": "Send",
     "submitting": "Sending...",
-    "successTitle": "Inquiry received",
-    "successDesc": "Your details have been submitted. We will reach out shortly.",
-    "errorGeneric": "Failed to send. Please contact us directly by phone or Telegram.",
+    "successTitle": "Received",
+    "successDesc": "Your message has been sent. We will reach out shortly.",
+    "errorGeneric": "Failed to send. Reach out by phone or Telegram.",
     "close": "Close",
     "validation": {
       "name_min": "Name must be at least 2 characters",
       "name_max": "Name is too long",
       "phone_min": "Enter a valid phone number",
       "phone_max": "Phone number is too long",
-      "phone_invalid": "Invalid phone number format",
-      "email_invalid": "Invalid email address",
+      "phone_invalid": "Invalid phone format",
+      "email_invalid": "Invalid email",
       "email_max": "Email is too long",
       "message_min": "Message must be at least 10 characters",
-      "message_max": "Message must not exceed 2000 characters"
+      "message_max": "Message is too long"
     }
   },
   "Footer": {
-    "description": "Business software engineering, payment integrations, and proprietary digital platforms.",
-    "platform": "Navigation",
-    "help": "Legal",
-    "contactTitle": "Contact & Registration",
     "faq": "FAQ",
-    "support": "Telegram Support",
-    "terms": "Terms of Use",
-    "privacy": "Privacy Policy",
+    "terms": "Terms",
+    "privacy": "Privacy",
     "tinLabel": "TIN",
     "rights": "All rights reserved."
   },
   "LegalPages": {
-    "backHome": "Back to home",
-    "lastUpdated": "Updated: 2026",
+    "backHome": "Back",
+    "lastUpdated": "2026",
     "faq": {
-      "badge": "Help Center",
+      "badge": "FAQ",
       "title": "Frequently Asked Questions",
-      "subtitle": "Details on project timelines, pricing, contracts, and ongoing support.",
+      "subtitle": "Short answers on timelines, pricing, and contracts.",
       "items": [
         {
-          "q": "How long does development take?",
-          "a": "Corporate websites or Telegram bots typically ship in 2–3 weeks; custom CRM/ERP systems and mobile apps are delivered in milestones over 1–3 months."
+          "q": "How long does a project take?",
+          "a": "Websites or Telegram bots take 2–3 weeks; custom CRM/ERP systems ship in milestones over 1–3 months."
         },
         {
-          "q": "How is pricing determined?",
-          "a": "Scope is estimated after a technical discovery call, followed by a fixed specification, cost breakdown, and milestone schedule."
+          "q": "How is pricing set?",
+          "a": "After an initial call, we provide a specification, fixed estimate, and milestone schedule."
         },
         {
-          "q": "Do you work with formal contracts?",
-          "a": "Yes. All engagements are executed officially under INTELLEX GROUP LLC (TIN: 312 932 219) with written agreements and invoices."
+          "q": "Do you sign formal contracts?",
+          "a": "Yes. Officially under INTELLEX GROUP LLC (TIN: 312 932 219)."
         },
         {
-          "q": "Do you provide post-launch support?",
-          "a": "Yes. We handle server monitoring, bug fixes, and ongoing maintenance under agreed SLA terms."
-        },
-        {
-          "q": "Can you integrate Payme, Click, and Uzum?",
-          "a": "Yes. We have live production experience integrating Payme, Click, Uzum Checkout, Humo/Uzcard, and fiscalization on Safaar."
+          "q": "Do you provide support after launch?",
+          "a": "Yes, server monitoring and ongoing maintenance are available by agreement."
         }
       ]
     },
     "privacy": {
-      "badge": "Legal Document",
+      "badge": "Privacy",
       "title": "Privacy Policy",
       "sections": [
         {
-          "heading": "1. General Provisions",
-          "body": "This Privacy Policy applies to information collected by INTELLEX GROUP LLC (TIN: 312 932 219, address: Samarkand region, Samarkand district, Pulimugob MSG, Umar Khayyam st., 412) via intellexgroup.uz."
+          "heading": "1. General",
+          "body": "Applies to contact details submitted to INTELLEX GROUP LLC (TIN: 312 932 219, Samarkand region, Samarkand district, Pulimugob MSG, Umar Khayyam st., 412)."
         },
         {
-          "heading": "2. Data Collected",
-          "body": "Contact details submitted through the inquiry form (name, phone, email, and project brief) are used strictly to respond to your request and prepare a technical proposal."
+          "heading": "2. Use of Data",
+          "body": "Name, phone, email, and message are used solely to reply and prepare a proposal."
         },
         {
-          "heading": "3. Data Protection",
-          "body": "We do not sell or share client contact details with third parties except as required by the laws of the Republic of Uzbekistan."
-        },
-        {
-          "heading": "4. Contact",
-          "body": "For data deletion or updates, contact info@intellexgroup.uz or +998 90 449 08 93."
+          "heading": "3. Contact",
+          "body": "Questions: info@intellexgroup.uz · +998 90 449 08 93."
         }
       ]
     },
     "terms": {
-      "badge": "Legal Document",
+      "badge": "Terms",
       "title": "Terms of Use",
       "sections": [
         {
-          "heading": "1. Website Usage",
-          "body": "All copy, designs, and product descriptions on intellexgroup.uz are the intellectual property of INTELLEX GROUP LLC."
+          "heading": "1. Site Content",
+          "body": "All copy and product descriptions belong to INTELLEX GROUP LLC."
         },
         {
-          "heading": "2. Service Agreements",
-          "body": "Site descriptions are informational. Exact pricing, timelines, and deliverables are governed by a dedicated written contract."
+          "heading": "2. Contracts",
+          "body": "Exact pricing, timelines, and deliverables are governed by a written contract."
         },
         {
-          "heading": "3. Limitation of Liability",
-          "body": "INTELLEX GROUP LLC reserves the right to update website content without prior notice."
-        },
-        {
-          "heading": "4. Company Details",
-          "body": "INTELLEX GROUP LLC · TIN: 312 932 219 · Address: Samarkand region, Samarkand district, Pulimugob MSG, Umar Khayyam st., 412."
+          "heading": "3. Registration",
+          "body": "INTELLEX GROUP LLC · TIN: 312 932 219 · Samarkand region, Samarkand district, Pulimugob MSG, Umar Khayyam st., 412."
         }
       ]
     }

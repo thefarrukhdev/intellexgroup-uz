@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, JetBrains_Mono, Onest } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -10,26 +10,11 @@ import { ContactModalProvider } from "@/components/providers/contact-modal-provi
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactModal } from "@/components/contact/contact-modal";
-import { cn } from "@/lib/utils";
 
-const fontSans = Onest({
+const fontSans = Manrope({
   subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const fontSerif = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["600", "700"],
-  style: ["italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -127,17 +112,14 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html
-      lang={locale}
-      className={cn(fontSans.variable, fontSerif.variable, fontMono.variable)}
-    >
+    <html lang={locale} className={fontSans.variable}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#f6f5f1] text-[#0d0f14]">
+      <body className="flex min-h-screen flex-col bg-white text-[#111111]">
         <NextIntlClientProvider messages={messages}>
           <ContactModalProvider>
             <SiteHeader />

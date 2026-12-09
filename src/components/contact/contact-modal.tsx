@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, Send, X } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 import {
   contactPayloadSchema,
   SERVICE_TOPICS,
@@ -111,61 +111,57 @@ export function ContactModal() {
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
     >
       <div
-        className="fixed inset-0 bg-[#08090c]/75 backdrop-blur-sm"
+        className="fixed inset-0 bg-black/40 backdrop-blur-[2px]"
         onClick={handleClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[#0d0f14]/15 bg-[#f6f5f1] p-6 text-[#0d0f14] shadow-2xl sm:p-8">
+      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-xl border border-[#eaeaea] bg-white p-6 text-[#111111] shadow-xl sm:p-7">
         <button
           type="button"
           onClick={handleClose}
           aria-label={t("close")}
-          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md border border-[#0d0f14]/10 bg-white text-[#4a5160] transition-colors hover:text-[#0d0f14]"
+          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md text-[#888888] transition-colors hover:bg-[#fafafa] hover:text-[#111111]"
         >
           <X className="h-4 w-4" />
         </button>
 
         {submitted ? (
-          <div className="py-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700">
-              <CheckCircle2 className="h-8 w-8" />
+          <div className="py-6 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+              <Check className="h-6 w-6" />
             </div>
             <h3
               id="contact-modal-title"
-              className="mt-5 text-2xl font-bold text-[#0d0f14]"
+              className="mt-4 text-xl font-bold text-[#111111]"
             >
               {t("successTitle")}
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#4a5160] sm:text-base">
-              {t("successDesc")}
-            </p>
+            <p className="mt-2 text-sm text-[#555555]">{t("successDesc")}</p>
             <button
               type="button"
               onClick={handleClose}
-              className="btn-tactile cursor-pointer mt-7 inline-flex items-center justify-center rounded-lg bg-[#065bf8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0047d4]"
+              className="cursor-pointer mt-6 inline-flex rounded-lg bg-[#111111] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#065bf8]"
             >
               {t("close")}
             </button>
           </div>
         ) : (
           <>
-            <div className="pr-10">
+            <div className="pr-8">
               <h3
                 id="contact-modal-title"
-                className="text-2xl font-bold tracking-tight text-[#0d0f14]"
+                className="text-xl font-bold tracking-tight text-[#111111]"
               >
                 {t("title")}
               </h3>
-              <p className="mt-1.5 text-sm text-[#4a5160]">
-                {t("description")}
-              </p>
+              <p className="mt-1 text-sm text-[#555555]">{t("description")}</p>
             </div>
 
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="mt-6 space-y-4"
+              className="mt-5 space-y-3.5"
             >
               <input
                 type="text"
@@ -176,11 +172,11 @@ export function ContactModal() {
                 {...register("website")}
               />
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
+                    className="mb-1 block text-xs font-medium text-[#111111]"
                   >
                     {t("nameLabel")}
                   </label>
@@ -189,8 +185,8 @@ export function ContactModal() {
                     type="text"
                     placeholder={t("namePlaceholder")}
                     className={cn(
-                      "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.name ? "border-red-500" : "border-[#0d0f14]/15"
+                      "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
+                      errors.name ? "border-red-500" : "border-[#eaeaea]"
                     )}
                     {...register("name")}
                   />
@@ -204,7 +200,7 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
+                    className="mb-1 block text-xs font-medium text-[#111111]"
                   >
                     {t("phoneLabel")}
                   </label>
@@ -213,8 +209,8 @@ export function ContactModal() {
                     type="tel"
                     placeholder={t("phonePlaceholder")}
                     className={cn(
-                      "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.phone ? "border-red-500" : "border-[#0d0f14]/15"
+                      "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
+                      errors.phone ? "border-red-500" : "border-[#eaeaea]"
                     )}
                     {...register("phone")}
                   />
@@ -226,14 +222,14 @@ export function ContactModal() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
+                    className="mb-1 block text-xs font-medium text-[#111111]"
                   >
                     {t("emailLabel")}{" "}
-                    <span className="font-normal text-[#6f7685]">
+                    <span className="font-normal text-[#888888]">
                       {t("optional")}
                     </span>
                   </label>
@@ -242,8 +238,8 @@ export function ContactModal() {
                     type="email"
                     placeholder={t("emailPlaceholder")}
                     className={cn(
-                      "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.email ? "border-red-500" : "border-[#0d0f14]/15"
+                      "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
+                      errors.email ? "border-red-500" : "border-[#eaeaea]"
                     )}
                     {...register("email")}
                   />
@@ -257,13 +253,13 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-topic"
-                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
+                    className="mb-1 block text-xs font-medium text-[#111111]"
                   >
                     {t("topicLabel")}
                   </label>
                   <select
                     id="contact-topic"
-                    className="w-full rounded-lg border border-[#0d0f14]/15 bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]"
+                    className="w-full rounded-lg border border-[#eaeaea] bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]"
                     {...register("topic")}
                   >
                     {SERVICE_TOPICS.map((topic) => (
@@ -278,17 +274,17 @@ export function ContactModal() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
+                  className="mb-1 block text-xs font-medium text-[#111111]"
                 >
                   {t("messageLabel")}
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={4}
+                  rows={3}
                   placeholder={t("messagePlaceholder")}
                   className={cn(
-                    "w-full resize-none rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
-                    errors.message ? "border-red-500" : "border-[#0d0f14]/15"
+                    "w-full resize-none rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
+                    errors.message ? "border-red-500" : "border-[#eaeaea]"
                   )}
                   {...register("message")}
                 />
@@ -300,7 +296,7 @@ export function ContactModal() {
               </div>
 
               {serverError && (
-                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
                   {serverError}
                 </div>
               )}
@@ -308,7 +304,7 @@ export function ContactModal() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-tactile cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#065bf8] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0047d4] disabled:cursor-not-allowed disabled:opacity-70"
+                className="cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#065bf8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047d4] disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -316,10 +312,7 @@ export function ContactModal() {
                     <span>{t("submitting")}</span>
                   </>
                 ) : (
-                  <>
-                    <Send className="h-4 w-4" />
-                    <span>{t("submit")}</span>
-                  </>
+                  <span>{t("submit")}</span>
                 )}
               </button>
             </form>

@@ -1,279 +1,202 @@
 {
   "Metadata": {
-    "title": "INTELLEX Group — IT tizimlar va raqamli mahsulotlar muhandisligi",
-    "description": "INTELLEX GROUP MChJ (Samarqand): korporativ veb-platformalar, CRM/ERP tizimlari, Telegram-botlar, to'lov integratsiyalari hamda Safaar va Baito platformalari ishlab chiquvchisi.",
-    "faqTitle": "Savol-javoblar (FAQ) — INTELLEX Group",
-    "faqDescription": "INTELLEX Group bilan shartnoma, muddat, narx va texnik qo'llab-quvvatlash tartibi.",
+    "title": "INTELLEX Group — IT tizimlar va raqamli mahsulotlar",
+    "description": "INTELLEX GROUP MChJ (Samarqand): veb-platformalar, mobil ilovalar, CRM/ERP tizimlari hamda Safaar va Baito mahsulotlari.",
+    "faqTitle": "Savol-javoblar — INTELLEX Group",
+    "faqDescription": "Muddatlar, shartnoma va qo'llab-quvvatlash haqida qisqacha javoblar.",
     "privacyTitle": "Maxfiylik siyosati — INTELLEX Group",
-    "privacyDescription": "INTELLEX GROUP MChJ ma'lumotlarni qayta ishlash va saqlash tartibi.",
+    "privacyDescription": "INTELLEX GROUP MChJ maxfiylik siyosati.",
     "termsTitle": "Foydalanish shartlari — INTELLEX Group",
-    "termsDescription": "INTELLEX GROUP MChJ rasmiy veb-sayti va xizmatlaridan foydalanish qoidalari."
+    "termsDescription": "INTELLEX GROUP MChJ xizmatlaridan foydalanish shartlari."
   },
   "Navigation": {
     "home": "Bosh sahifa",
     "products": "Mahsulotlar",
     "services": "Xizmatlar",
-    "process": "Jarayon",
     "about": "Kompaniya",
-    "partnership": "Aloqa",
     "contact": "Bog'lanish",
-    "toggleTheme": "Mavzuni almashtirish",
     "language": "Til",
-    "menuOpen": "Menyuni ochish",
-    "menuClose": "Menyuni yopish"
+    "menuOpen": "Menyu",
+    "menuClose": "Yopish"
   },
   "Hero": {
-    "eyebrow": "SAMARQAND · O'ZBEKISTON · EST. 2024",
-    "titleStart": "Biznes tizimlari va",
-    "titleAccent": "raqamli mahsulotlar",
-    "titleEnd": "muhandisligi.",
-    "description": "INTELLEX GROUP — buyurtma asosida veb-platformalar, CRM/ERP va to'lov tizimlarini ishlab chiquvchi muhandislik kompaniyasi hamda Safaar va Baito mahsulotlari muallifi.",
-    "ctaPrimary": "Loyihani muhokama qilish",
-    "ctaSecondary": "Mahsulotlarni ko'rish",
-    "ledgerTitle": "Kompaniya reestri",
-    "ledgerEntity": "Yuridik shaxs",
-    "ledgerTin": "STIR (INN)",
-    "ledgerProducts": "Ishlab turgan mahsulotlar",
-    "ledgerRails": "To'lov integratsiyalari",
-    "ledgerCity": "Manzil"
+    "title": "Biznes uchun sodda va ishonchli IT tizimlar.",
+    "description": "Veb-platformalar, mobil ilovalar, CRM/ERP va to'lov integratsiyalarini quramiz. Safaar va Baito mahsulotlari ortidagi muhandislik jamoasi.",
+    "ctaPrimary": "Loyiha boshlash",
+    "ctaSecondary": "Mahsulotlar"
   },
   "Products": {
-    "indexLabel": "01 / MAHSULOTLAR",
-    "title": "O'zimiz qurgan va boshqarayotgan tizimlar",
-    "subtitle": "G'oyadan production servergacha jamoamiz tomonidan ishlab chiqilgan, O'zbekiston bozorida ishlayotgan ikki asosiy platforma.",
+    "title": "Mahsulotlar",
+    "subtitle": "Jamoamiz tomonidan yaratilgan va hozir ishlayotgan ikki platforma.",
     "visit": "Saytni ochish",
     "screens": {
-      "home": "Asosiy ekran",
+      "home": "Asosiy",
       "catalog": "Katalog",
       "map": "Xarita"
     },
     "items": {
       "safaar": {
-        "category": "Turizm va bron qilish",
-        "description": "O'zbekiston bo'ylab mehmonxona, dacha, sanatoriy va transport xizmatlarini onlayn band qilish ekotizimi. Uzum Checkout, Payme, Click va soliq fiskalizatsiyasi bilan to'liq ulangan.",
-        "fact": "Ko'p rolli kabinetlar: Mijoz, Hamkor va Admin"
+        "description": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish platformasi. Uzum, Payme, Click va fiskalizatsiya bilan ulangan.",
+        "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
       },
       "baito": {
-        "category": "Soatbay va kunlik ishlar",
-        "description": "Ish izlovchi va ish beruvchilarni uzoq suhbatlarsiz bog'lovchi tezkor smena platformasi. 13 hudud va 14 yo'nalish bo'yicha jonli xarita, ID tasdiqlash va smenadan keyingi to'lov.",
-        "fact": "Leaflet / OpenStreetMap xaritasi · FastAPI backend"
+        "description": "Kunlik va soatlik ishlar uchun tezkor platforma. 13 hudud va 14 yo'nalish bo'yicha jonli xarita hamda ID tasdiqlash tizimi.",
+        "stack": "React · FastAPI · PostgreSQL · Leaflet"
       }
     }
   },
   "Services": {
-    "indexLabel": "02 / XIZMATLAR",
-    "title": "Muhandislik yo'nalishlari",
-    "subtitle": "Har bir tizim aniq texnik topshiriq, tipizatsiyalangan kod va shartnoma muddati asosida topshiriladi.",
-    "timelineLabel": "O'rtacha muddat",
-    "stackLabel": "Asosiy texnologiyalar",
-    "deliverablesLabel": "Natija tarkibi",
-    "cta": "Shu yo'nalish bo'yicha yozish",
+    "title": "Xizmatlar",
+    "subtitle": "Aniq vazifa asosida tayyor mahsulotgacha.",
     "items": {
       "web": {
-        "title": "Veb-platformalar va Kabinetlar",
-        "timeline": "2–5 hafta",
-        "desc": "Yuqori yuklamali veb-ilovalar, B2B/B2C portallar, shaxsiy kabinetlar va korporativ saytlar.",
-        "deliverables": "Arxitektura, UI/UX, frontend + backend API, SEO va serverga deploy"
+        "title": "Veb-platformalar",
+        "desc": "Korporativ saytlar, shaxsiy kabinetlar va yuqori yuklamali veb-ilovalar."
       },
       "mobile": {
-        "title": "Mobil ilovalar (iOS / Android)",
-        "timeline": "4–8 hafta",
-        "desc": "Xarita, bildirishnoma, QR va to'lov tizimlariga ulangan kross-platforma mobil ilovalar.",
-        "deliverables": "App Store va Google Play relizigacha to'liq tayyor ilova"
+        "title": "Mobil ilovalar",
+        "desc": "Xarita, bildirishnoma va onlayn to'lovli iOS hamda Android ilovalar."
       },
       "bot": {
         "title": "Telegram-botlar va Mini Apps",
-        "timeline": "1–3 hafta",
-        "desc": "Buyurtma qabul qilish, katalog, Payme/Click/Uzum orqali to'lov va ichki xodimlar boshqaruvi.",
-        "deliverables": "Mini App interfeysi, webhook server va admin panel"
+        "desc": "Buyurtma qabul qilish, katalog va Payme/Click/Uzum to'lov integratsiyasi."
       },
       "crm": {
-        "title": "Maxsus CRM tizimlari",
-        "timeline": "3–6 hafta",
-        "desc": "Shablon CRM'larga sig'maydigan bizneslar uchun sotuv voronkasi, lidlar va menejerlar nazorati.",
-        "deliverables": "Rollar tizimi, hisobotlar, telefoniya va Telegram integratsiyasi"
+        "title": "CRM tizimlari",
+        "desc": "Sotuv voronkasi, lidlar hisobi va menejerlar ishini nazorat qilish."
       },
       "erp": {
-        "title": "ERP va Ombor boshqaruvi",
-        "timeline": "6–12 hafta",
-        "desc": "Ombor qoldiqlari, kassa, xodimlar KPI va filiallar o'rtasidagi hisob-kitobni yagona bazada yuritish.",
-        "deliverables": "Moliyaviy modul, kirim-chiqim auditi va PDF/Excel eksport"
+        "title": "ERP va Ombor",
+        "desc": "Ombor, moliya, kassa va filiallar hisobotini yagona tizimda yuritish."
       },
       "automation": {
-        "title": "API integratsiya va Avtomatlashtirish",
-        "timeline": "2–4 hafta",
-        "desc": "Mavjud 1C, bank API, soliq fiskalizatsiyasi (OFD) va AI ish oqimlarini tizimga ulash.",
-        "deliverables": "Ishonchli sinxronizatsiya, loglash va xatolarga chidamli navbatlar"
-      }
-    }
-  },
-  "Process": {
-    "indexLabel": "03 / ISH TARTIBI",
-    "title": "Qanday ishlaymiz",
-    "subtitle": "Ortiqcha byurokratiyasiz, lekin aniq hujjatlashtirilgan 4 bosqichli muhandislik jarayoni.",
-    "infraTitle": "Amalda sinalgan texnik stek",
-    "steps": {
-      "discovery": {
-        "title": "Texnik audit",
-        "desc": "Biznes jarayonini o'rganamiz, talablarni yozamiz, muddat va narx smetasini tasdiqlaymiz."
-      },
-      "architecture": {
-        "title": "Arxitektura va UI",
-        "desc": "Ma'lumotlar bazasi sxemasi, API shartnomalari va real foydalanuvchi interfeysini loyihalaymiz."
-      },
-      "engineering": {
-        "title": "Ishlab chiqish va QA",
-        "desc": "Har hafta tayyor bosqich (staging) ko'rsatiladi, type-check va integratsiya testlari yuritiladi."
-      },
-      "launch": {
-        "title": "Reliz va Qo'llab-quvvatlash",
-        "desc": "Production serverga joylash, monitoring, jamoani o'qitish va shartnoma asosida support."
+        "title": "API va Avtomatlashtirish",
+        "desc": "1C, bank API'lari, OFD fiskalizatsiya va ichki jarayonlarni avtomatlashtirish."
       }
     }
   },
   "About": {
-    "indexLabel": "04 / KOMPANIYA",
-    "title": "Samarqandda joylashgan product va engineering jamoa",
-    "p1": "\"INTELLEX GROUP\" MChJ tashqi mijozlar uchun murakkab biznes tizimlarini qurish bilan birga, o'zining Safaar va Baito kabi raqamli mahsulotlarini ham rivojlantiradi.",
-    "p2": "Bitta jamoa ichida mahsulot dizayni, frontend, backend va to'lov/fiskalizatsiya integratsiyalari bor — shuning uchun g'oyadan ishlaydigan tizimgacha bo'lgan masofa qisqa.",
-    "legalTitle": "Rasmiy rekvizitlar",
+    "title": "Kompaniya",
+    "p1": "INTELLEX GROUP — Samarqandda joylashgan muhandislik jamoasi. Tashqi bizneslar uchun buyurtma dasturlar yaratish bilan birga, o'zimizning Safaar va Baito mahsulotlarimizni rivojlantiramiz.",
+    "p2": "Barcha loyihalar rasmiy shartnoma, aniq muddat va relizdan keyingi texnik kuzatuv bilan topshiriladi.",
     "legalNameLabel": "Tashkilot",
-    "tinLabel": "STIR (INN)",
-    "addressLabel": "Yuridik manzil",
+    "tinLabel": "STIR",
+    "addressLabel": "Manzil",
     "phoneLabel": "Telefon",
     "emailLabel": "Email"
   },
   "Partnership": {
-    "indexLabel": "05 / ALOQA",
-    "title": "Yangi loyiha yoki hamkorlikni muhokama qilamizmi?",
-    "description": "Vazifangiz haqida qisqacha yozing — muhandisimiz texnik jihatdan o'rganib, muddat va yechim varianti bilan bog'lanadi.",
-    "cta": "So'rov qoldirish",
-    "telegramCta": "Telegram: @intellex_group",
-    "quickLabel": "Yo'nalishni tanlang:"
+    "title": "Loyihangizni muhokama qilamizmi?",
+    "description": "Qisqacha yozing — texnik yechim va muddat bo'yicha javob beramiz.",
+    "cta": "Bog'lanish",
+    "telegramCta": "Telegram"
   },
   "ContactModal": {
-    "title": "Loyiha bo'yicha murojaat",
-    "description": "Kontaktlaringizni qoldiring — texnik jamoamiz tez orada siz bilan bog'lanadi.",
+    "title": "Bog'lanish",
+    "description": "Kontaktlaringizni qoldiring — tez orada aloqaga chiqamiz.",
     "nameLabel": "Ismingiz",
-    "namePlaceholder": "Masalan: Jasur Alimov",
-    "phoneLabel": "Telefon raqamingiz",
+    "namePlaceholder": "Jasur Alimov",
+    "phoneLabel": "Telefon",
     "phonePlaceholder": "+998 90 123 45 67",
-    "emailLabel": "Email manzilingiz",
+    "emailLabel": "Email",
     "optional": "(ixtiyoriy)",
     "emailPlaceholder": "name@company.uz",
     "topicLabel": "Yo'nalish",
     "topics": {
-      "web": "Veb-platforma / Sayt",
-      "mobile": "Mobil ilova (iOS / Android)",
-      "bot": "Telegram-bot / Mini App",
+      "web": "Veb-platforma",
+      "mobile": "Mobil ilova",
+      "bot": "Telegram-bot",
       "crm": "CRM tizimi",
       "erp": "ERP tizimi",
-      "automation": "API va Avtomatlashtirish",
-      "partnership": "Startap / Hamkorlik"
+      "automation": "Avtomatlashtirish",
+      "partnership": "Hamkorlik"
     },
-    "messageLabel": "Vazifa tavsifi",
-    "messagePlaceholder": "Loyiha maqsadi, asosiy funksiyalar yoki kutilayotgan muddat...",
+    "messageLabel": "Xabar",
+    "messagePlaceholder": "Loyiha haqida qisqacha...",
     "submit": "Yuborish",
     "submitting": "Yuborilmoqda...",
-    "successTitle": "So'rov qabul qilindi",
-    "successDesc": "Ma'lumotlaringiz yuborildi. Yaqin vaqt ichida siz bilan bog'lanamiz.",
-    "errorGeneric": "Yuborishda xatolik yuz berdi. Telefon yoki Telegram orqali bog'laning.",
+    "successTitle": "Qabul qilindi",
+    "successDesc": "Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz.",
+    "errorGeneric": "Xatolik yuz berdi. Telefon yoki Telegram orqali bog'laning.",
     "close": "Yopish",
     "validation": {
-      "name_min": "Ism kamida 2 ta belgidan iborat bo'lsin",
+      "name_min": "Ism kamida 2 ta belgi bo'lsin",
       "name_max": "Ism juda uzun",
       "phone_min": "To'g'ri telefon raqamini kiriting",
       "phone_max": "Telefon raqami juda uzun",
-      "phone_invalid": "Telefon raqami formati noto'g'ri",
-      "email_invalid": "Email manzili noto'g'ri",
+      "phone_invalid": "Telefon formati noto'g'ri",
+      "email_invalid": "Email noto'g'ri",
       "email_max": "Email juda uzun",
-      "message_min": "Xabar kamida 10 ta belgidan iborat bo'lsin",
-      "message_max": "Xabar 2000 belgidan oshmasligi kerak"
+      "message_min": "Xabar kamida 10 ta belgi bo'lsin",
+      "message_max": "Xabar juda uzun"
     }
   },
   "Footer": {
-    "description": "Biznes tizimlari, to'lov integratsiyalari va raqamli mahsulotlar ishlab chiqish.",
-    "platform": "Bo'limlar",
-    "help": "Hujjatlar",
-    "contactTitle": "Aloqa va Rekvizitlar",
-    "faq": "FAQ (Savol-javob)",
-    "support": "Telegram qo'llab-quvvatlash",
-    "terms": "Foydalanish shartlari",
-    "privacy": "Maxfiylik siyosati",
+    "faq": "FAQ",
+    "terms": "Shartlar",
+    "privacy": "Maxfiylik",
     "tinLabel": "STIR",
     "rights": "Barcha huquqlar himoyalangan."
   },
   "LegalPages": {
-    "backHome": "Bosh sahifaga qaytish",
-    "lastUpdated": "Yangilangan: 2026-yil",
+    "backHome": "Orqaga",
+    "lastUpdated": "2026",
     "faq": {
-      "badge": "Yordam markazi",
+      "badge": "FAQ",
       "title": "Ko'p beriladigan savollar",
-      "subtitle": "Loyiha muddati, narxi, shartnoma va texnik qo'llab-quvvatlash tartibi.",
+      "subtitle": "Loyiha muddati, narxi va shartnoma tartibi haqida.",
       "items": [
         {
-          "q": "Loyihani ishlab chiqish qancha vaqt oladi?",
-          "a": "Korporativ sayt yoki Telegram-bot 2–3 haftada, murakkab CRM/ERP tizimlari yoki mobil ilovalar esa hajmga qarab 1–3 oyda bosqichma-bosqich topshiriladi."
+          "q": "Loyiha qancha vaqt oladi?",
+          "a": "Veb-sayt yoki Telegram-bot 2–3 haftada, murakkab CRM/ERP tizimlari esa hajmga qarab 1–3 oyda bosqichma-bosqich topshiriladi."
         },
         {
-          "q": "Narxlar qanday belgilanadi?",
-          "a": "Har bir loyiha biznes talablaridan kelib chiqib baholanadi. Dastlabki texnik suhbatdan so'ng aniq smeta va bosqichli to'lov rejasi beriladi."
+          "q": "Narx qanday belgilanadi?",
+          "a": "Dastlabki suhbatdan so'ng texnik topshiriq, aniq smeta va bosqichli to'lov rejasi beriladi."
         },
         {
-          "q": "Shartnoma va yuridik kafolat berasizlarmi?",
-          "a": "Ha. Barcha ishlar rasmiy «INTELLEX GROUP» MChJ (STIR: 312 932 219) orqali shartnoma va hisob-faktura asosida bajariladi."
+          "q": "Shartnoma tuzasizlarmi?",
+          "a": "Ha. Barcha ishlar rasmiy «INTELLEX GROUP» MChJ (STIR: 312 932 219) orqali shartnoma asosida bajariladi."
         },
         {
-          "q": "Loyiha topshirilgandan keyin qo'llab-quvvatlash bormi?",
-          "a": "Ha. Relizdan so'ng server monitoringi, xatolarni tezkor tuzatish va kelishilgan SLA asosida texnik yordam taqdim etamiz."
-        },
-        {
-          "q": "O'zbekiston to'lov tizimlari (Payme, Click, Uzum) ni ulab berasizlarmi?",
-          "a": "Ha, Safaar platformasida amalda ishlayotgan Payme, Click, Uzum Checkout, Humo/Uzcard va soliq fiskalizatsiyasi bo'yicha tayyor tajribamiz bor."
+          "q": "Relizdan keyin qo'llab-quvvatlash bormi?",
+          "a": "Ha, server monitoringi va texnik yordam kelishilgan tartibda taqdim etiladi."
         }
       ]
     },
     "privacy": {
-      "badge": "Huquqiy hujjat",
+      "badge": "Maxfiylik",
       "title": "Maxfiylik siyosati",
       "sections": [
         {
           "heading": "1. Umumiy qoidalar",
-          "body": "Ushbu Maxfiylik siyosati «INTELLEX GROUP» MChJ (STIR: 312 932 219, manzil: Samarqand viloyati, Samarqand tumani, Pulimugob MFY, Umar Hayyom ko'chasi, 412-uy) tomonidan intellexgroup.uz veb-sayti orqali olinadigan ma'lumotlarga nisbatan qo'llaniladi."
+          "body": "Ushbu siyosat «INTELLEX GROUP» MChJ (STIR: 312 932 219, Samarqand viloyati, Samarqand tumani, Pulimugob MFY, Umar Hayyom ko'chasi, 412-uy) tomonidan olinadigan kontakt ma'lumotlariga tatbiq etiladi."
         },
         {
-          "heading": "2. Yig'iladigan ma'lumotlar",
-          "body": "Aloqa formasi orqali yuborilgan ism, telefon raqami, email va xabar matni faqat siz bilan bog'lanish va texnik taklif tayyorlash maqsadida ishlatiladi."
+          "heading": "2. Ma'lumotlardan foydalanish",
+          "body": "Aloqa formasi orqali yuborilgan ism, telefon, email va xabar faqat siz bilan bog'lanish hamda taklif tayyorlash uchun ishlatiladi."
         },
         {
-          "heading": "3. Ma'lumotlarni himoya qilish",
-          "body": "Kompaniya mijozlar ma'lumotlarini uchinchi shaxslarga sotmaydi va tarqatmaydi, qonunchilikda nazarda tutilgan hollar bundan mustasno."
-        },
-        {
-          "heading": "4. Aloqa",
-          "body": "Shaxsiy ma'lumotlarni o'chirish yoki yangilash bo'yicha: info@intellexgroup.uz yoki +998 90 449 08 93."
+          "heading": "3. Aloqa",
+          "body": "Savollar uchun: info@intellexgroup.uz · +998 90 449 08 93."
         }
       ]
     },
     "terms": {
-      "badge": "Huquqiy hujjat",
+      "badge": "Shartlar",
       "title": "Foydalanish shartlari",
       "sections": [
         {
-          "heading": "1. Saytdan foydalanish",
-          "body": "intellexgroup.uz veb-saytidagi barcha matnlar, dizayn va mahsulot tavsiflari «INTELLEX GROUP» MChJ ning intellektual mulki hisoblanadi."
+          "heading": "1. Sayt materiallari",
+          "body": "Saytdagi barcha matn va mahsulot tavsiflari «INTELLEX GROUP» MChJ ga tegishli."
         },
         {
-          "heading": "2. Xizmat ko'rsatish tartibi",
-          "body": "Saytdagi ma'lumotlar tanishuv xarakteriga ega. Aniq narx, muddat va majburiyatlar tomonlar o'rtasidagi alohida shartnoma bilan belgilanadi."
+          "heading": "2. Shartnoma tartibi",
+          "body": "Aniq narx, muddat va majburiyatlar tomonlar o'rtasidagi yozma shartnoma bilan belgilanadi."
         },
         {
-          "heading": "3. Mas'uliyat cheklovi",
-          "body": "Kompaniya saytdagi ma'lumotlarni oldindan ogohlantirmasdan yangilash huquqini saqlab qoladi."
-        },
-        {
-          "heading": "4. Rekvizitlar",
-          "body": "«INTELLEX GROUP» Mas'uliyati Cheklangan Jamiyati · STIR: 312 932 219 · Manzil: Samarqand viloyati, Samarqand tumani, Pulimugob MFY, Umar Hayyom ko'chasi, 412-uy."
+          "heading": "3. Rekvizitlar",
+          "body": "«INTELLEX GROUP» MChJ · STIR: 312 932 219 · Samarqand viloyati, Samarqand tumani, Pulimugob MFY, Umar Hayyom ko'chasi, 412-uy."
         }
       ]
     }

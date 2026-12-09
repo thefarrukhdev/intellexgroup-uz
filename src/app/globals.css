@@ -1,41 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --obsidian: #08090c;
-  --obsidian-surface: #111319;
-  --obsidian-border: rgba(255, 255, 255, 0.11);
-
-  --alabaster: #f6f5f1;
-  --alabaster-card: #ffffff;
-  --alabaster-muted: #ebe9e2;
-  --ink: #0d0f14;
-  --ink-muted: #4a5160;
-  --ink-subtle: #6f7685;
-  --line: rgba(13, 15, 20, 0.1);
-
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --ink: #111111;
+  --ink-muted: #555555;
+  --ink-subtle: #888888;
+  --line: #eaeaea;
   --brand: #065bf8;
   --brand-hover: #0047d4;
-  --brand-light: #60a5fa;
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --spring: linear(
-    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017,
-    1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
-    1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
-    0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
-  );
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    background-color: var(--obsidian);
+    background-color: var(--bg);
     color: var(--ink);
   }
 
   body {
-    background-color: var(--alabaster);
+    background-color: var(--bg);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -43,36 +29,17 @@
   }
 
   ::selection {
-    background-color: rgba(6, 91, 248, 0.18);
-    color: inherit;
+    background-color: rgba(6, 91, 248, 0.14);
+    color: var(--ink);
   }
-}
-
-.font-serif-editorial {
-  font-family: var(--font-serif), Georgia, serif;
-}
-
-.font-mono-tech {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-}
-
-.btn-tactile {
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 320ms var(--spring);
-}
-
-.btn-tactile:active {
-  transform: scale(0.98);
 }
 
 .reveal-item {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 540ms var(--ease-out),
-    transform 540ms var(--ease-out);
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out);
 }
 
 .reveal-item.is-visible {
@@ -87,9 +54,6 @@
   .reveal-item {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-  .btn-tactile {
     transition: none;
   }
 }

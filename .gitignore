@@ -28,3 +28,5 @@ next-env.d.ts
 # Ensure project source folders are never masked by global Python/C gitignore rules
 !lib/
 !src/lib/
+.vercel
+.env*

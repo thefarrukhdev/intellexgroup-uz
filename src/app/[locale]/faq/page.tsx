@@ -30,39 +30,36 @@ export default async function FaqPage({ params }: FaqPageProps) {
   const items = t.raw("faq.items") as FaqItem[];
 
   return (
-    <section className="bg-[var(--bg)] py-16 sm:py-24">
+    <section className="bg-[#f6f5f1] py-16 text-[#0d0f14] sm:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#065bf8] hover:text-[#0047d4] dark:text-[#60a5fa]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#065bf8] hover:text-[#0047d4]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{t("backHome")}</span>
         </Link>
 
         <div className="mt-8">
-          <span className="inline-flex items-center rounded-full border border-[#065bf8]/20 bg-[var(--brand-soft)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#065bf8] dark:text-[#60a5fa]">
+          <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#065bf8]">
             {t("faq.badge")}
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
+          </p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0d0f14] sm:text-5xl">
             {t("faq.title")}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
+          <p className="mt-3 text-base leading-relaxed text-[#4a5160]">
             {t("faq.subtitle")}
           </p>
         </div>
 
-        <div className="mt-10 space-y-4">
+        <div className="mt-10 divide-y divide-[#0d0f14]/10 overflow-hidden rounded-xl border border-[#0d0f14]/10 bg-white">
           {items.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 transition-colors open:border-[#065bf8]/40"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[var(--text)] sm:text-lg">
+            <details key={item.q} className="group p-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#0d0f14] sm:text-lg">
                 <span>{item.q}</span>
-                <ChevronDown className="h-5 w-5 shrink-0 text-[var(--text-subtle)] transition-transform duration-300 group-open:rotate-180 group-open:text-[#065bf8]" />
+                <ChevronDown className="h-5 w-5 shrink-0 text-[#6f7685] transition-transform duration-300 group-open:rotate-180 group-open:text-[#065bf8]" />
               </summary>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-[#4a5160] sm:text-base">
                 {item.a}
               </p>
             </details>

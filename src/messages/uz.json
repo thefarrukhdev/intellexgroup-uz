@@ -24,7 +24,9 @@
   },
   "Hero": {
     "eyebrow": "SAMARQAND · O'ZBEKISTON · EST. 2024",
-    "title": "Biznes tizimlari va raqamli mahsulotlar muhandisligi.",
+    "titleStart": "Biznes tizimlari va",
+    "titleAccent": "raqamli mahsulotlar",
+    "titleEnd": "muhandisligi.",
     "description": "INTELLEX GROUP — buyurtma asosida veb-platformalar, CRM/ERP va to'lov tizimlarini ishlab chiquvchi muhandislik kompaniyasi hamda Safaar va Baito mahsulotlari muallifi.",
     "ctaPrimary": "Loyihani muhokama qilish",
     "ctaSecondary": "Mahsulotlarni ko'rish",

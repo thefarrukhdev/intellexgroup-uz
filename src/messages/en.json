@@ -24,7 +24,9 @@
   },
   "Hero": {
     "eyebrow": "SAMARKAND · UZBEKISTAN · EST. 2024",
-    "title": "Engineering business systems and proprietary software.",
+    "titleStart": "Engineering",
+    "titleAccent": "business systems",
+    "titleEnd": "and proprietary software.",
     "description": "INTELLEX GROUP is a software engineering company building custom web platforms, CRM/ERP systems, and payment integrations alongside our own products, Safaar and Baito.",
     "ctaPrimary": "Discuss a project",
     "ctaSecondary": "View products",

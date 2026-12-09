@@ -4,34 +4,32 @@ import { useTranslations } from "next-intl";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { COMPANY } from "@/config/company";
+import { HalftoneGlobe } from "@/components/brand/halftone-globe";
 import { useContactModal } from "@/components/providers/contact-modal-provider";
 
 export function HeroSection() {
   const t = useTranslations("Hero");
   const { openModal } = useContactModal();
 
-  const ledgerRows = [
-    { label: t("ledgerEntity"), value: COMPANY.legalShort },
-    { label: t("ledgerTin"), value: COMPANY.tin },
-    { label: t("ledgerCity"), value: COMPANY.city },
-    { label: t("ledgerRails"), value: "Uzum · Payme · Click" },
-  ] as const;
-
   return (
-    <section className="border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left 8 columns: Solid, clean Swiss editorial typography */}
-          <div className="lg:col-span-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-subtle)]">
+    <section className="relative overflow-hidden bg-[#08090c] text-white">
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left 7 cols: Authoritative Editorial Display */}
+          <div className="lg:col-span-7">
+            <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-slate-400">
               {t("eyebrow")}
             </p>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-5xl lg:text-[4rem] lg:leading-[1.03]">
-              {t("title")}
+            <h1 className="mt-5 text-4xl font-bold tracking-[-0.035em] text-white sm:text-5xl lg:text-[4.1rem] lg:leading-[1.03]">
+              {t("titleStart")}{" "}
+              <span className="font-serif-editorial font-semibold italic text-[#60a5fa]">
+                {t("titleAccent")}
+              </span>{" "}
+              {t("titleEnd")}
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-xl">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
               {t("description")}
             </p>
 
@@ -47,66 +45,79 @@ export function HeroSection() {
 
               <Link
                 href="/#products"
-                className="btn-tactile inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]/30 sm:text-base"
+                className="btn-tactile inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:border-white/30 hover:bg-white/[0.08] sm:text-base"
               >
                 <span>{t("ctaSecondary")}</span>
               </Link>
             </div>
-          </div>
 
-          {/* Right 4 columns: Grounded Company Ledger */}
-          <aside className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 lg:col-span-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-subtle)]">
-                {t("ledgerTitle")}
-              </span>
-              <span className="font-mono text-xs font-semibold text-[#065bf8] dark:text-[#60a5fa]">
-                UZ / RU / EN
-              </span>
-            </div>
-
-            <dl className="divide-y divide-[var(--border)]">
-              {ledgerRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-baseline justify-between gap-4 py-3.5 text-sm"
-                >
-                  <dt className="shrink-0 text-[var(--text-subtle)]">
-                    {row.label}
-                  </dt>
-                  <dd className="text-right font-medium text-[var(--text)]">
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-
-              <div className="pt-4">
-                <dt className="text-xs text-[var(--text-subtle)]">
+            {/* Grounded inline fact ledger */}
+            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:grid-cols-3">
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-500">
+                  {t("ledgerEntity")}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-slate-200">
+                  {COMPANY.legalShort}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-500">
+                  {t("ledgerTin")}
+                </p>
+                <p className="font-mono-tech mt-1 text-sm font-semibold text-slate-200">
+                  {COMPANY.tin}
+                </p>
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-500">
                   {t("ledgerProducts")}
-                </dt>
-                <dd className="mt-2.5 flex flex-wrap gap-2">
+                </p>
+                <div className="mt-1 flex items-center gap-3 text-sm font-semibold text-white">
                   <a
                     href="https://www.safaar.uz/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[#065bf8] hover:text-[#065bf8]"
+                    className="inline-flex items-center gap-0.5 hover:text-[#60a5fa]"
                   >
-                    <span>safaar.uz</span>
+                    safaar.uz
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
+                  <span className="text-slate-600">/</span>
                   <a
                     href="https://baito.uz/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[#065bf8] hover:text-[#065bf8]"
+                    className="inline-flex items-center gap-0.5 hover:text-[#60a5fa]"
                   >
-                    <span>baito.uz</span>
+                    baito.uz
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                </dd>
+                </div>
               </div>
-            </dl>
-          </aside>
+            </div>
+          </div>
+
+          {/* Right 5 cols: Interactive 3D Halftone Cobalt Globe */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-2xl border border-white/10 bg-[#111319] p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="font-mono-tech text-[11px] font-medium text-slate-400">
+                  SAMARKAND · 39.6542° N, 66.9597° E
+                </span>
+                <span className="font-mono-tech text-[11px] text-[#60a5fa]">
+                  DRAG / TILT
+                </span>
+              </div>
+
+              <HalftoneGlobe />
+
+              <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono-tech text-[11px] text-slate-400">
+                <span>UZUM · PAYME · CLICK · OFD</span>
+                <span>UTC+5</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,15 +1,37 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Cormorant_Garamond, JetBrains_Mono, Onest } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { COMPANY, SITE_URL } from "@/config/company";
-import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ContactModalProvider } from "@/components/providers/contact-modal-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactModal } from "@/components/contact/contact-modal";
+import { cn } from "@/lib/utils";
+
+const fontSans = Onest({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const fontSerif = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  weight: ["600", "700"],
+  style: ["italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 interface LocaleLayoutProps {
   children: ReactNode;
@@ -73,8 +95,6 @@ export async function generateMetadata({
   };
 }
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('intellex-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
-
 export default async function LocaleLayout({
   children,
   params,
@@ -107,24 +127,24 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={cn(fontSans.variable, fontSerif.variable, fontMono.variable)}
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text)]">
+      <body className="flex min-h-screen flex-col bg-[#f6f5f1] text-[#0d0f14]">
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider>
-            <ContactModalProvider>
-              <SiteHeader />
-              <main className="flex-1">{children}</main>
-              <SiteFooter />
-              <ContactModal />
-            </ContactModalProvider>
-          </ThemeProvider>
+          <ContactModalProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+            <ContactModal />
+          </ContactModalProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -110,36 +110,34 @@ export function ContactModal() {
       aria-labelledby="contact-modal-title"
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
     >
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#08090c]/75 backdrop-blur-sm"
         onClick={handleClose}
         aria-hidden="true"
       />
 
-      {/* Panel */}
-      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-2xl sm:p-8">
+      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[#0d0f14]/15 bg-[#f6f5f1] p-6 text-[#0d0f14] shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={handleClose}
           aria-label={t("close")}
-          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md border border-[#0d0f14]/10 bg-white text-[#4a5160] transition-colors hover:text-[#0d0f14]"
         >
           <X className="h-4 w-4" />
         </button>
 
         {submitted ? (
           <div className="py-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-9 w-9" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700">
+              <CheckCircle2 className="h-8 w-8" />
             </div>
             <h3
               id="contact-modal-title"
-              className="mt-5 text-2xl font-extrabold text-[var(--text)]"
+              className="mt-5 text-2xl font-bold text-[#0d0f14]"
             >
               {t("successTitle")}
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#4a5160] sm:text-base">
               {t("successDesc")}
             </p>
             <button
@@ -155,11 +153,11 @@ export function ContactModal() {
             <div className="pr-10">
               <h3
                 id="contact-modal-title"
-                className="text-2xl font-extrabold tracking-tight text-[var(--text)]"
+                className="text-2xl font-bold tracking-tight text-[#0d0f14]"
               >
                 {t("title")}
               </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+              <p className="mt-1.5 text-sm text-[#4a5160]">
                 {t("description")}
               </p>
             </div>
@@ -169,7 +167,6 @@ export function ContactModal() {
               noValidate
               className="mt-6 space-y-4"
             >
-              {/* Honeypot anti-spam field */}
               <input
                 type="text"
                 tabIndex={-1}
@@ -183,7 +180,7 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--text)]"
+                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
                   >
                     {t("nameLabel")}
                   </label>
@@ -192,13 +189,13 @@ export function ContactModal() {
                     type="text"
                     placeholder={t("namePlaceholder")}
                     className={cn(
-                      "w-full rounded-xl border bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.name ? "border-red-500" : "border-[var(--border)]"
+                      "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
+                      errors.name ? "border-red-500" : "border-[#0d0f14]/15"
                     )}
                     {...register("name")}
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs text-red-500">
+                    <p className="mt-1 text-xs text-red-600">
                       {translateValidation(errors.name.message)}
                     </p>
                   )}
@@ -207,7 +204,7 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--text)]"
+                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
                   >
                     {t("phoneLabel")}
                   </label>
@@ -216,13 +213,13 @@ export function ContactModal() {
                     type="tel"
                     placeholder={t("phonePlaceholder")}
                     className={cn(
-                      "w-full rounded-xl border bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.phone ? "border-red-500" : "border-[var(--border)]"
+                      "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
+                      errors.phone ? "border-red-500" : "border-[#0d0f14]/15"
                     )}
                     {...register("phone")}
                   />
                   {errors.phone && (
-                    <p className="mt-1 text-xs text-red-500">
+                    <p className="mt-1 text-xs text-red-600">
                       {translateValidation(errors.phone.message)}
                     </p>
                   )}
@@ -233,10 +230,10 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--text)]"
+                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
                   >
                     {t("emailLabel")}{" "}
-                    <span className="font-normal text-[var(--text-subtle)]">
+                    <span className="font-normal text-[#6f7685]">
                       {t("optional")}
                     </span>
                   </label>
@@ -245,13 +242,13 @@ export function ContactModal() {
                     type="email"
                     placeholder={t("emailPlaceholder")}
                     className={cn(
-                      "w-full rounded-xl border bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.email ? "border-red-500" : "border-[var(--border)]"
+                      "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
+                      errors.email ? "border-red-500" : "border-[#0d0f14]/15"
                     )}
                     {...register("email")}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-500">
+                    <p className="mt-1 text-xs text-red-600">
                       {translateValidation(errors.email.message)}
                     </p>
                   )}
@@ -260,13 +257,13 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-topic"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--text)]"
+                    className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
                   >
                     {t("topicLabel")}
                   </label>
                   <select
                     id="contact-topic"
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition-colors focus:border-[#065bf8]"
+                    className="w-full rounded-lg border border-[#0d0f14]/15 bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]"
                     {...register("topic")}
                   >
                     {SERVICE_TOPICS.map((topic) => (
@@ -281,7 +278,7 @@ export function ContactModal() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-semibold text-[var(--text)]"
+                  className="mb-1.5 block text-xs font-semibold text-[#0d0f14]"
                 >
                   {t("messageLabel")}
                 </label>
@@ -290,20 +287,20 @@ export function ContactModal() {
                   rows={4}
                   placeholder={t("messagePlaceholder")}
                   className={cn(
-                    "w-full resize-none rounded-xl border bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition-colors focus:border-[#065bf8]",
-                    errors.message ? "border-red-500" : "border-[var(--border)]"
+                    "w-full resize-none rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0d0f14] outline-none transition-colors focus:border-[#065bf8]",
+                    errors.message ? "border-red-500" : "border-[#0d0f14]/15"
                   )}
                   {...register("message")}
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs text-red-500">
+                  <p className="mt-1 text-xs text-red-600">
                     {translateValidation(errors.message.message)}
                   </p>
                 )}
               </div>
 
               {serverError && (
-                <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-600 dark:text-red-400">
+                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-700">
                   {serverError}
                 </div>
               )}

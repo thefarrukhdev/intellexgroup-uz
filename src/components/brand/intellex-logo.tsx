@@ -4,16 +4,22 @@ import { cn } from "@/lib/utils";
 interface IntellexLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
+  tone?: "light" | "dark";
 }
 
 const SIZE_MAP = {
-  sm: { img: 36, wordmark: "text-lg", sub: "text-[0.42rem]" },
-  md: { img: 46, wordmark: "text-xl", sub: "text-[0.46rem]" },
-  lg: { img: 54, wordmark: "text-2xl", sub: "text-[0.52rem]" },
+  sm: { img: 34, wordmark: "text-lg", sub: "text-[0.42rem]" },
+  md: { img: 42, wordmark: "text-xl", sub: "text-[0.46rem]" },
+  lg: { img: 50, wordmark: "text-2xl", sub: "text-[0.52rem]" },
 } as const;
 
-export function IntellexLogo({ className, size = "md" }: IntellexLogoProps) {
+export function IntellexLogo({
+  className,
+  size = "md",
+  tone = "dark",
+}: IntellexLogoProps) {
   const dims = SIZE_MAP[size];
+  const isLightText = tone === "light";
 
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
@@ -23,28 +29,48 @@ export function IntellexLogo({ className, size = "md" }: IntellexLogoProps) {
         width={dims.img}
         height={dims.img}
         priority
-        className="object-contain shrink-0 dark:brightness-125 dark:drop-shadow-[0_0_10px_rgba(96,165,250,0.45)]"
+        className={cn(
+          "object-contain shrink-0",
+          isLightText && "brightness-125 drop-shadow-[0_0_10px_rgba(96,165,250,0.4)]"
+        )}
       />
       <span className="flex flex-col justify-center">
         <span
           className={cn(
             dims.wordmark,
-            "font-extrabold tracking-[0.15em] text-[var(--text)] leading-none mt-0.5"
+            "font-extrabold tracking-[0.15em] leading-none mt-0.5",
+            isLightText ? "text-white" : "text-[#0d0f14]"
           )}
         >
-          INTELLE<span className="text-[#065bf8] dark:text-[#3b82f6]">X</span>
+          INTELLE
+          <span className={isLightText ? "text-[#3b82f6]" : "text-[#065bf8]"}>
+            X
+          </span>
         </span>
         <span className="flex items-center gap-1.5 mt-1 opacity-90">
-          <span className="h-[1.5px] flex-1 bg-[var(--text)]" aria-hidden="true" />
+          <span
+            className={cn(
+              "h-[1.5px] flex-1",
+              isLightText ? "bg-white/80" : "bg-[#0d0f14]"
+            )}
+            aria-hidden="true"
+          />
           <span
             className={cn(
               dims.sub,
-              "font-bold tracking-[0.4em] text-[var(--text)] leading-none"
+              "font-bold tracking-[0.4em] leading-none",
+              isLightText ? "text-white/90" : "text-[#0d0f14]"
             )}
           >
             GROUP
           </span>
-          <span className="h-[1.5px] flex-1 bg-[var(--text)]" aria-hidden="true" />
+          <span
+            className={cn(
+              "h-[1.5px] flex-1",
+              isLightText ? "bg-white/80" : "bg-[#0d0f14]"
+            )}
+            aria-hidden="true"
+          />
         </span>
       </span>
     </span>

@@ -15,21 +15,21 @@ export function PartnershipSection() {
   return (
     <section
       id="partnership"
-      className="scroll-mt-20 bg-[var(--surface)] py-20 sm:py-24"
+      className="scroll-mt-20 bg-[#08090c] py-20 text-white sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="grid items-center gap-10 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
+          <div className="grid items-center gap-10 rounded-2xl border border-white/10 bg-[#111319] p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#065bf8] dark:text-[#60a5fa]">
+              <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#60a5fa]">
                 {t("indexLabel")}
               </p>
 
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
                 {t("title")}
               </h2>
 
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
                 {t("description")}
               </p>
 
@@ -47,7 +47,7 @@ export function PartnershipSection() {
                   href={COMPANY.socials.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-tactile inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]/30"
+                  className="btn-tactile inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:border-white/30 hover:bg-white/[0.08]"
                 >
                   <Send className="h-4 w-4" />
                   <span>{t("telegramCta")}</span>
@@ -55,8 +55,8 @@ export function PartnershipSection() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-5">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
+            <div className="rounded-xl border border-white/10 bg-[#08090c] p-5 lg:col-span-5">
+              <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-slate-400">
                 {t("quickLabel")}
               </p>
               <div className="mt-3.5 flex flex-wrap gap-2">
@@ -65,7 +65,7 @@ export function PartnershipSection() {
                     key={topic}
                     type="button"
                     onClick={() => openModal(topic)}
-                    className="cursor-pointer rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[#065bf8] hover:text-[#065bf8] dark:hover:text-[#60a5fa]"
+                    className="cursor-pointer rounded-md border border-white/15 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#3b82f6] hover:bg-[#065bf8] hover:text-white"
                   >
                     {tModal(`topics.${topic}`)}
                   </button>

@@ -24,75 +24,84 @@ export const COMPANY = {
   foundedYear: 2024,
 } as const;
 
-export interface StatItem {
-  id: "projects" | "clients" | "years" | "experts";
-  value: number;
-  suffix: string;
-}
-
-export const STATS: readonly StatItem[] = [
-  { id: "projects", value: 10, suffix: "+" },
-  { id: "clients", value: 5, suffix: "+" },
-  { id: "years", value: 2, suffix: "+" },
-  { id: "experts", value: 15, suffix: "+" },
-] as const;
-
 export interface ServiceItem {
   id: Exclude<ServiceTopic, "partnership">;
-  iconName:
-    | "Globe"
-    | "Smartphone"
-    | "Bot"
-    | "Users"
-    | "Briefcase"
-    | "Workflow";
+  code: string;
   tags: readonly string[];
 }
 
 export const SERVICES: readonly ServiceItem[] = [
-  { id: "web", iconName: "Globe", tags: ["Next.js", "TypeScript", "SEO"] },
+  {
+    id: "web",
+    code: "01",
+    tags: ["Next.js", "React 19", "TypeScript", "SEO"],
+  },
   {
     id: "mobile",
-    iconName: "Smartphone",
-    tags: ["iOS", "Android", "React Native"],
+    code: "02",
+    tags: ["iOS", "Android", "React Native", "Push / Maps"],
   },
-  { id: "bot", iconName: "Bot", tags: ["Payments", "Mini Apps", "CRM"] },
-  { id: "crm", iconName: "Users", tags: ["Sales", "Analytics", "Roles"] },
-  { id: "erp", iconName: "Briefcase", tags: ["Finance", "Stock", "Audit"] },
+  {
+    id: "bot",
+    code: "03",
+    tags: ["Telegram Mini Apps", "Payme / Click / Uzum", "Webhooks"],
+  },
+  {
+    id: "crm",
+    code: "04",
+    tags: ["Sales Pipeline", "Role Access", "Analytics"],
+  },
+  {
+    id: "erp",
+    code: "05",
+    tags: ["Inventory", "Finance & Billing", "Audit Logs"],
+  },
   {
     id: "automation",
-    iconName: "Workflow",
-    tags: ["AI Agents", "APIs", "Webhooks"],
+    code: "06",
+    tags: ["FastAPI / NestJS", "1C / Bank APIs", "AI Workflows"],
   },
 ] as const;
 
+export interface VentureScreen {
+  key: string;
+  src: string;
+}
+
 export interface VentureProduct {
   id: "safaar" | "baito";
+  code: string;
   name: string;
   url: string;
   domainLabel: string;
   stack: readonly string[];
-  accentColor: string;
-  image?: string;
+  screens: readonly [VentureScreen, VentureScreen];
 }
 
 export const VENTURES: readonly VentureProduct[] = [
   {
     id: "safaar",
+    code: "01",
     name: "Safaar",
     url: "https://www.safaar.uz/",
     domainLabel: "safaar.uz",
-    stack: ["Next.js 15", "NestJS", "PostgreSQL", "Uzum / Payme / Click"],
-    accentColor: "#065bf8",
-    image: "/images/safaar-main.jpg",
+    stack: ["Next.js 15", "NestJS", "PostgreSQL", "Uzum · Payme · Click"],
+    screens: [
+      { key: "home", src: "/images/safaar-main.jpg" },
+      { key: "catalog", src: "/images/safaar-hotels.jpg" },
+    ],
   },
   {
     id: "baito",
+    code: "02",
     name: "Baito",
     url: "https://baito.uz/",
     domainLabel: "baito.uz",
-    stack: ["React", "TypeScript", "Geo-Map", "Gemini AI"],
-    accentColor: "#4f39f6",
+    stack: ["React 19", "FastAPI", "PostgreSQL", "Leaflet / OpenStreetMap"],
+    screens: [
+      { key: "home", src: "/images/baito-main.jpeg" },
+      { key: "map", src: "/images/baito-map.jpeg" },
+    ],
   },
 ] as const;
 
@@ -103,9 +112,9 @@ export const PROCESS_STEPS = [
   { id: "launch", number: "04" },
 ] as const;
 
-export const ECOSYSTEM_PILLARS = [
-  { id: "fintech", label: "Uzum · Payme · Click · Humo/Uzcard" },
-  { id: "frontend", label: "Next.js 15 · React 19 · TypeScript" },
-  { id: "backend", label: "NestJS · PostgreSQL · Node.js" },
-  { id: "ai", label: "AI Workflows · Automation · Bots" },
+export const INFRASTRUCTURE_STACK = [
+  { label: "Payments & Fiscal", value: "Uzum Checkout · Payme · Click · Humo/Uzcard" },
+  { label: "Frontend", value: "Next.js 15/16 · React 19 · TypeScript" },
+  { label: "Backend & Data", value: "NestJS · Python FastAPI · PostgreSQL · Redis" },
+  { label: "Maps & Ops", value: "Leaflet · OpenStreetMap · Docker · CI/CD" },
 ] as const;

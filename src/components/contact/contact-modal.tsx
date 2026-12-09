@@ -118,12 +118,12 @@ export function ContactModal() {
       />
 
       {/* Panel */}
-      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-2xl sm:p-8">
+      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={handleClose}
           aria-label={t("close")}
-          className="cursor-pointer absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -145,7 +145,7 @@ export function ContactModal() {
             <button
               type="button"
               onClick={handleClose}
-              className="btn-tactile cursor-pointer mt-7 inline-flex items-center justify-center rounded-full bg-[#065bf8] px-7 py-3 text-sm font-semibold text-white hover:bg-[#0047d4]"
+              className="btn-tactile cursor-pointer mt-7 inline-flex items-center justify-center rounded-lg bg-[#065bf8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0047d4]"
             >
               {t("close")}
             </button>
@@ -311,7 +311,7 @@ export function ContactModal() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-tactile cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#065bf8] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(6,91,248,0.5)] hover:bg-[#0047d4] disabled:cursor-not-allowed disabled:opacity-70"
+                className="btn-tactile cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#065bf8] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0047d4] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>

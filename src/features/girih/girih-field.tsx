@@ -9,15 +9,13 @@ import {
   createGirihRenderer,
   type GirihRenderer,
 } from "@/features/girih/renderer";
-import { createReadoutThrottle, sceneAt } from "@/features/girih/scene";
+import { sceneAt } from "@/features/girih/scene";
 import { cn } from "@/lib/cn";
 
 const MAX_DPR = 1.75;
 
 interface GirihFieldProps {
   className?: string;
-  /** Receives a short live description of the geometry, ~6×/second. */
-  onReadout?: (text: string) => void;
 }
 
 /** 0 while the field is fully in view, 1 once it has scrolled out the top. */
@@ -32,15 +30,10 @@ function scrollProgress(element: HTMLElement): number {
  * unavailable or the context is lost; renders a single still frame when the
  * user prefers reduced motion.
  */
-export function GirihField({ className, onReadout }: GirihFieldProps) {
+export function GirihField({ className }: GirihFieldProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fallbackRef = useRef<HTMLDivElement>(null);
-  const readoutRef = useRef(onReadout);
-
-  useEffect(() => {
-    readoutRef.current = onReadout;
-  }, [onReadout]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -80,7 +73,6 @@ export function GirihField({ className, onReadout }: GirihFieldProps) {
     let running = false;
     let disposed = false;
     let raf = 0;
-    const nextReadout = createReadoutThrottle();
 
     const draw = (now: number) => {
       const exit = scrollProgress(container);
@@ -96,10 +88,6 @@ export function GirihField({ className, onReadout }: GirihFieldProps) {
         exit,
         lamp: reduced ? { ...light, on: 0 } : light,
       });
-
-      const report = readoutRef.current;
-      const text = report ? nextReadout(now, inner) : null;
-      if (report && text !== null) report(text);
     };
 
     // Set once the GPU drops the context; nothing may draw after that.

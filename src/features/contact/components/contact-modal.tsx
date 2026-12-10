@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Loader2, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import {
   contactPayloadSchema,
   isValidationCode,
@@ -12,20 +12,34 @@ import {
   type ContactPayload,
 } from "@/features/contact/schema";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
+import {
+  CONTACT_CONTROL_CLASS,
+  ContactField,
+  controlA11y,
+} from "@/features/contact/components/contact-field";
 import { GlideSelect, type GlideSelectOption } from "@/components/ui/glide-select";
+import { PillButton } from "@/components/ui/pill";
 import { cn } from "@/lib/cn";
 
-const fieldControlClass = (hasError: boolean) =>
-  cn(
-    "w-full rounded-lg border bg-paper px-3 py-2 text-sm text-ink transition-colors outline-none focus:border-lapis",
-    hasError ? "border-red-500" : "border-ink/10",
-  );
+const TITLE_ID = "contact-modal-title";
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const emptyValues = (topic: ContactPayload["topic"]): ContactPayload => ({
+  name: "",
+  phone: "",
+  email: "",
+  topic,
+  message: "",
+  website: "",
+});
 
 export function ContactModal() {
   const t = useTranslations("ContactModal");
   const { isOpen, initialTopic, closeModal } = useContactModal();
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
@@ -36,24 +50,13 @@ export function ContactModal() {
     formState: { errors, isSubmitting },
   } = useForm<ContactPayload>({
     resolver: zodResolver(contactPayloadSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      email: "",
-      topic: initialTopic,
-      message: "",
-      website: "",
-    },
+    defaultValues: emptyValues(initialTopic),
   });
 
   const selectedTopic = useWatch({ control, name: "topic" }) ?? initialTopic;
 
   const topicOptions = useMemo<readonly GlideSelectOption<ContactPayload["topic"]>[]>(
-    () =>
-      SERVICE_TOPICS.map((topic) => ({
-        value: topic,
-        label: t(`topics.${topic}`),
-      })),
+    () => SERVICE_TOPICS.map((topic) => ({ value: topic, label: t(`topics.${topic}`) })),
     [t],
   );
 
@@ -61,34 +64,46 @@ export function ContactModal() {
     setValue("topic", initialTopic);
   }, [initialTopic, setValue]);
 
-  const previousFocusRef = useRef<HTMLElement | null>(null);
-
   useEffect(() => {
     if (!isOpen) return;
-    previousFocusRef.current =
+    const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-    const prevOverflow = document.body.style.overflow;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
       document.getElementById("contact-name")?.focus();
     }, 10);
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeModal();
-      }
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") closeModal();
     };
-
     window.addEventListener("keydown", onKeyDown);
+
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      previousFocusRef.current?.focus();
+      previouslyFocused?.focus();
     };
   }, [isOpen, closeModal]);
+
+  /** Keeps Tab / Shift+Tab inside the dialog. */
+  const trapFocus = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !panelRef.current) return;
+    const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!first || !last) return;
+    const active = document.activeElement;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }, []);
 
   const handleClose = () => {
     closeModal();
@@ -101,26 +116,17 @@ export function ContactModal() {
   const onSubmit = async (data: ContactPayload) => {
     setServerError(null);
     try {
-      const res = await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-
-      if (!res.ok) {
+      if (!response.ok) {
         setServerError(t("errorGeneric"));
         return;
       }
-
       setSubmitted(true);
-      reset({
-        name: "",
-        phone: "",
-        email: "",
-        topic: initialTopic,
-        message: "",
-        website: "",
-      });
+      reset(emptyValues(initialTopic));
     } catch {
       setServerError(t("errorGeneric"));
     }
@@ -128,60 +134,64 @@ export function ContactModal() {
 
   if (!isOpen) return null;
 
-  const translateValidation = (code?: string): string | undefined =>
+  const message = (code?: string): string | undefined =>
     isValidationCode(code) ? t(`validation.${code}`) : undefined;
 
   return (
     <div
       role="dialog"
-      data-lenis-prevent=""
       aria-modal="true"
-      aria-labelledby="contact-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      aria-labelledby={TITLE_ID}
+      data-lenis-prevent=""
+      onKeyDown={trapFocus}
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4"
     >
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-[2px]"
-        onClick={handleClose}
         aria-hidden="true"
+        onClick={handleClose}
+        className="modal-backdrop fixed inset-0 bg-ink/75 backdrop-blur-sm"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-xl border border-ink/10 bg-paper p-6 text-ink shadow-xl sm:p-7">
+      <div
+        ref={panelRef}
+        className="modal-panel relative z-10 my-auto w-full max-w-lg rounded-md border border-[var(--line-dark)] bg-ink p-6 text-paper sm:p-8"
+      >
         <button
           type="button"
           onClick={handleClose}
           aria-label={t("close")}
-          className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-stone transition-colors hover:bg-paper-2 hover:text-ink"
+          className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-paper/60 transition-colors hover:bg-paper/10 hover:text-paper"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {submitted ? (
-          <div className="py-6 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <Check className="h-6 w-6" />
-            </div>
-            <h3 id="contact-modal-title" className="mt-4 text-xl font-bold text-ink">
+          <div className="py-8">
+            <span className="flex h-11 w-11 items-center justify-center rounded-md border border-lapis-bright text-lapis-bright">
+              <Check className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h2 id={TITLE_ID} className="mt-6 text-3xl display">
               {t("successTitle")}
-            </h3>
-            <p className="mt-2 text-sm text-stone-dark">{t("successDesc")}</p>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="mt-6 inline-flex cursor-pointer rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-lapis"
-            >
+            </h2>
+            <p className="mt-3 max-w-sm text-paper/70">{t("successDesc")}</p>
+            <PillButton surface="dark" variant="outline" onClick={handleClose} className="mt-8">
               {t("close")}
-            </button>
+            </PillButton>
           </div>
         ) : (
           <>
-            <div className="pr-8">
-              <h3 id="contact-modal-title" className="text-xl font-bold tracking-tight text-ink">
+            <header className="pr-10">
+              <p className="flex items-center gap-3 label text-paper/60">
+                <span aria-hidden="true" className="h-px w-8 bg-lapis-bright" />
+                INTELLEX GROUP
+              </p>
+              <h2 id={TITLE_ID} className="mt-4 text-3xl display">
                 {t("title")}
-              </h3>
-              <p className="mt-1 text-sm text-stone-dark">{t("description")}</p>
-            </div>
+              </h2>
+              <p className="mt-2 text-paper/70">{t("description")}</p>
+            </header>
 
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-5 space-y-3.5">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-7 space-y-5">
               <input
                 type="text"
                 tabIndex={-1}
@@ -191,80 +201,56 @@ export function ContactModal() {
                 {...register("website")}
               />
 
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-name" className="mb-1 block text-xs font-medium text-ink">
-                    {t("nameLabel")}
-                  </label>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <ContactField
+                  id="contact-name"
+                  label={t("nameLabel")}
+                  error={message(errors.name?.message)}
+                >
                   <input
-                    id="contact-name"
                     type="text"
                     autoComplete="name"
                     placeholder={t("namePlaceholder")}
-                    className={fieldControlClass(Boolean(errors.name))}
+                    className={cn(CONTACT_CONTROL_CLASS, "h-11")}
+                    {...controlA11y("contact-name", Boolean(errors.name))}
                     {...register("name")}
                   />
-                  {errors.name && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {translateValidation(errors.name.message)}
-                    </p>
-                  )}
-                </div>
+                </ContactField>
 
-                <div>
-                  <label
-                    htmlFor="contact-phone"
-                    className="mb-1 block text-xs font-medium text-ink"
-                  >
-                    {t("phoneLabel")}
-                  </label>
+                <ContactField
+                  id="contact-phone"
+                  label={t("phoneLabel")}
+                  error={message(errors.phone?.message)}
+                >
                   <input
-                    id="contact-phone"
                     type="tel"
                     autoComplete="tel"
                     placeholder={t("phonePlaceholder")}
-                    className={fieldControlClass(Boolean(errors.phone))}
+                    className={cn(CONTACT_CONTROL_CLASS, "h-11")}
+                    {...controlA11y("contact-phone", Boolean(errors.phone))}
                     {...register("phone")}
                   />
-                  {errors.phone && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {translateValidation(errors.phone.message)}
-                    </p>
-                  )}
-                </div>
+                </ContactField>
               </div>
 
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="mb-1 block text-xs font-medium text-ink"
-                  >
-                    {t("emailLabel")}{" "}
-                    <span className="font-normal text-stone">{t("optional")}</span>
-                  </label>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <ContactField
+                  id="contact-email"
+                  label={t("emailLabel")}
+                  hint={t("optional")}
+                  error={message(errors.email?.message)}
+                >
                   <input
-                    id="contact-email"
                     type="email"
                     autoComplete="email"
                     placeholder={t("emailPlaceholder")}
-                    className={fieldControlClass(Boolean(errors.email))}
+                    className={cn(CONTACT_CONTROL_CLASS, "h-11")}
+                    {...controlA11y("contact-email", Boolean(errors.email))}
                     {...register("email")}
                   />
-                  {errors.email && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {translateValidation(errors.email.message)}
-                    </p>
-                  )}
-                </div>
+                </ContactField>
 
-                <div>
-                  <label
-                    htmlFor="contact-topic"
-                    className="mb-1 block text-xs font-medium text-ink"
-                  >
-                    {t("topicLabel")}
-                  </label>
+                <ContactField id="contact-topic" label={t("topicLabel")}>
                   <GlideSelect
                     id="contact-topic"
                     ariaLabel={t("topicLabel")}
@@ -274,53 +260,44 @@ export function ContactModal() {
                     fullWidth
                     align="left"
                     menuWidth="trigger"
-                    itemHeight={34}
-                    triggerClassName="!h-[38px] !rounded-lg !px-3 !text-sm !font-normal"
+                    itemHeight={36}
+                    className="glide-select--on-dark glide-select--field"
                   />
-                </div>
+                </ContactField>
               </div>
 
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="mb-1 block text-xs font-medium text-ink"
-                >
-                  {t("messageLabel")}
-                </label>
+              <ContactField
+                id="contact-message"
+                label={t("messageLabel")}
+                error={message(errors.message?.message)}
+              >
                 <textarea
-                  id="contact-message"
-                  rows={3}
+                  rows={4}
                   placeholder={t("messagePlaceholder")}
-                  className={cn(fieldControlClass(Boolean(errors.message)), "resize-none")}
+                  className={cn(CONTACT_CONTROL_CLASS, "resize-none py-3")}
+                  {...controlA11y("contact-message", Boolean(errors.message))}
                   {...register("message")}
                 />
-                {errors.message && (
-                  <p className="mt-1 text-xs text-red-600">
-                    {translateValidation(errors.message.message)}
-                  </p>
-                )}
-              </div>
+              </ContactField>
 
-              {serverError && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              {serverError ? (
+                <p
+                  role="alert"
+                  className="rounded-md border border-alert/40 px-3.5 py-3 text-sm text-alert"
+                >
                   {serverError}
-                </div>
-              )}
+                </p>
+              ) : null}
 
-              <button
+              <PillButton
                 type="submit"
+                surface="dark"
+                arrow={!isSubmitting}
                 disabled={isSubmitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-lapis px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60"
+                className="w-full disabled:cursor-progress disabled:opacity-60"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>{t("submitting")}</span>
-                  </>
-                ) : (
-                  <span>{t("submit")}</span>
-                )}
-              </button>
+                {isSubmitting ? t("submitting") : t("submit")}
+              </PillButton>
             </form>
           </>
         )}

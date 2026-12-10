@@ -1,7 +1,6 @@
 import { ViewTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { sectionNumber } from "@/config/navigation";
 import { VENTURES } from "@/content/ventures";
 import { BrowserFrame } from "@/features/work/components/browser-frame";
 import { coverTransitionName } from "@/features/work/transitions";
@@ -10,7 +9,6 @@ import { MetaList } from "@/components/ui/meta-list";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { formatIndex } from "@/lib/format";
 
 export function WorkSection() {
   const t = useTranslations("Work");
@@ -19,7 +17,6 @@ export function WorkSection() {
     <Section id="work" tone="light" className="pb-28 sm:pb-40">
       <div className="shell">
         <SectionHeader
-          number={sectionNumber("work")}
           kicker={t("kicker")}
           title={t("title")}
           subtitle={t("subtitle")}
@@ -27,17 +24,14 @@ export function WorkSection() {
         />
 
         <div className="mt-20 space-y-28 sm:mt-28 sm:space-y-40">
-          {VENTURES.map((venture, index) => {
+          {VENTURES.map((venture) => {
             const [cover, detail] = venture.screens;
             const caseStudyHref = `/work/${venture.id}`;
             return (
               <article key={venture.id} className="grid gap-8 md:grid-cols-12">
                 <div className="md:col-span-3">
                   <div className="md:sticky md:top-24">
-                    <p className="font-mono text-xs text-stone-dark">
-                      {formatIndex(index + 1)} / {formatIndex(VENTURES.length)}
-                    </p>
-                    <h3 className="mt-3 text-5xl display sm:text-6xl">{venture.name}</h3>
+                    <h3 className="text-5xl display sm:text-6xl">{venture.name}</h3>
                     <p className="mt-2 font-serif text-xl text-stone-dark italic">
                       {t(`items.${venture.id}.category`)}
                     </p>

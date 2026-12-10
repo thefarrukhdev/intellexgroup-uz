@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { sectionNumber } from "@/config/navigation";
 import { PROCESS_STEP_IDS } from "@/content/process";
 import { DashList } from "@/components/ui/dash-list";
 import { Reveal } from "@/components/ui/reveal";
@@ -13,12 +12,7 @@ export function ProcessSection() {
   return (
     <Section id="process" tone="light" className="py-28 sm:py-40">
       <div className="shell">
-        <SectionHeader
-          number={sectionNumber("process")}
-          kicker={t("kicker")}
-          title={t("title")}
-          subtitle={t("subtitle")}
-        />
+        <SectionHeader kicker={t("kicker")} title={t("title")} subtitle={t("subtitle")} />
 
         <div className="relative mt-16 sm:mt-24">
           <div className="h-px w-full bg-[var(--line-light)]" />

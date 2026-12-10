@@ -1,6 +1,5 @@
 "use client";
 
-import { useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { COMPANY } from "@/config/site";
 import { VENTURES } from "@/content/ventures";
@@ -19,13 +18,6 @@ export function HeroSection() {
   const t = useTranslations("Hero");
   const { openModal } = useContactModal();
   const navigateToSection = useSectionNavigation();
-  const readoutRef = useRef<HTMLSpanElement>(null);
-
-  // Written straight to the DOM: no React render per animation frame.
-  const onReadout = useCallback((text: string) => {
-    if (readoutRef.current) readoutRef.current.textContent = text;
-  }, []);
-
   const meta = [
     { label: t("metaEntity"), value: COMPANY.legalShort },
     { label: t("metaFounded"), value: `${COMPANY.founded} · ${COMPANY.city}` },
@@ -49,7 +41,7 @@ export function HeroSection() {
       aria-labelledby={TITLE_ID}
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
     >
-      <GirihField className="-z-10" onReadout={onReadout} />
+      <GirihField className="-z-10" />
 
       <div className="shell flex flex-1 flex-col justify-end pt-32 pb-10 sm:pb-14">
         <p className="flex items-center gap-3 label text-paper/60">
@@ -63,7 +55,7 @@ export function HeroSection() {
           lines={t.raw("lines") as string[]}
           accentLine={1}
           delayMs={250}
-          className="mt-6 max-w-[14ch] text-[clamp(2.9rem,8.4vw,8.25rem)] display"
+          className="mt-6 max-w-[14ch] text-[clamp(2.25rem,12vw,3.5rem)] display sm:text-[clamp(3.5rem,8.4vw,8.25rem)]"
         />
 
         <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
@@ -82,14 +74,8 @@ export function HeroSection() {
       </div>
 
       <div className="border-t border-[var(--line-dark)]">
-        <div className="shell grid grid-cols-2 gap-y-4 py-5 text-xs md:grid-cols-4">
+        <div className="shell grid grid-cols-2 gap-y-4 py-5 text-xs md:grid-cols-3">
           <MetaList surface="dark" items={meta} className="contents" />
-          <div className="hidden md:block md:text-right">
-            <p className="label text-paper/60">{t("readoutLabel")}</p>
-            <p aria-hidden="true" className="mt-1.5 font-mono text-paper/85">
-              <span ref={readoutRef}>r/R 0.765 · {"{8/2}"}</span>
-            </p>
-          </div>
         </div>
       </div>
     </Section>

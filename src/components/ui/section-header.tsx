@@ -1,12 +1,9 @@
 import type { ReactNode } from "react";
 import { SplitLines } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
-import { formatIndex } from "@/lib/format";
 import type { Surface } from "@/components/ui/surface";
 
 interface SectionHeaderProps {
-  /** Ordinal shown before the kicker ("01 — Work"). */
-  number?: number;
   kicker: string;
   title: string;
   subtitle?: ReactNode;
@@ -18,7 +15,6 @@ interface SectionHeaderProps {
 
 /** Kicker on the left three columns, headline and lede on the right nine. */
 export function SectionHeader({
-  number,
   kicker,
   title,
   subtitle,
@@ -29,9 +25,7 @@ export function SectionHeader({
   const dark = surface === "dark";
   return (
     <header className={cn("grid gap-6 md:grid-cols-12", className)}>
-      <p className={cn("label md:col-span-3", dark ? "text-stone" : "text-stone-dark")}>
-        {number === undefined ? kicker : `${formatIndex(number)} — ${kicker}`}
-      </p>
+      <p className={cn("label md:col-span-3", dark ? "text-stone" : "text-stone-dark")}>{kicker}</p>
       <div className="md:col-span-9">
         <SplitLines
           lines={[title]}

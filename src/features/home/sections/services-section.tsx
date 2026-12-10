@@ -2,14 +2,12 @@
 
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { sectionNumber } from "@/config/navigation";
 import { SERVICES, type ServiceId } from "@/content/services";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
 import { DashList } from "@/components/ui/dash-list";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { cn } from "@/lib/cn";
-import { formatIndex } from "@/lib/format";
 
 /** Accordion index of services: one row open at a time. */
 export function ServicesSection() {
@@ -23,14 +21,13 @@ export function ServicesSection() {
       <div className="shell">
         <SectionHeader
           surface="dark"
-          number={sectionNumber("services")}
           kicker={t("kicker")}
           title={t("title")}
           subtitle={t("subtitle")}
         />
 
         <ul className="mt-16 border-t border-[var(--line-dark)] sm:mt-24">
-          {SERVICES.map((service, index) => {
+          {SERVICES.map((service) => {
             const open = openId === service.id;
             const panelId = `${baseId}-${service.id}`;
             const buttonId = `${panelId}-button`;
@@ -44,14 +41,11 @@ export function ServicesSection() {
                     aria-expanded={open}
                     aria-controls={panelId}
                     onClick={() => setOpenId(open ? null : service.id)}
-                    className="group grid w-full cursor-pointer grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-12 md:gap-6"
+                    className="group grid w-full cursor-pointer grid-cols-[1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-12 md:gap-6"
                   >
-                    <span className="font-mono text-xs text-stone md:col-span-3">
-                      {formatIndex(index + 1)}
-                    </span>
                     <span
                       className={cn(
-                        "text-[clamp(1.5rem,3vw,2.5rem)] display transition-colors duration-300 md:col-span-5",
+                        "text-[clamp(1.5rem,3vw,2.5rem)] display transition-colors duration-300 md:col-span-8",
                         open ? "text-paper" : "text-paper/55 group-hover:text-paper",
                       )}
                     >
@@ -84,15 +78,12 @@ export function ServicesSection() {
                 >
                   <div className="overflow-hidden">
                     <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-6">
-                      <div className="md:col-span-4 md:col-start-4">
+                      <div className="md:col-span-5">
                         <p className="text-base leading-relaxed text-paper/75">
                           {t(`items.${service.id}.desc`)}
                         </p>
-                        <p className="mt-6 font-mono text-[0.6875rem] text-paper/60">
-                          {service.endpoint}
-                        </p>
                       </div>
-                      <div className="md:col-span-5">
+                      <div className="md:col-span-6 md:col-start-7">
                         <p className="label text-stone">{t("deliverablesLabel")}</p>
                         <DashList
                           items={t.raw(`items.${service.id}.deliverables`) as string[]}

@@ -14,6 +14,7 @@
   --color-stone-dark: #5b5750;
   --color-lapis: #2347d8;
   --color-lapis-bright: #4c6dff;
+  --color-alert: #ff8a7a;
 
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
@@ -32,6 +33,9 @@
 
 @layer base {
   html {
+    /* Page scrollbar: ink track, quiet stone thumb (the site is mostly dark). */
+    scrollbar-width: thin;
+    scrollbar-color: #4a4d56 var(--color-ink);
     font-family: var(--font-sans);
     background-color: var(--color-ink);
     color: var(--color-ink);
@@ -654,6 +658,45 @@ html.lenis body {
 
 .glide-select--on-dark .glide-select__option {
   color: rgb(244 241 234 / 0.62);
+}
+
+/* Form-field variant (contact modal): looks like the neighbouring inputs. */
+.glide-select--field .glide-select__trigger {
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 6px;
+  background: var(--color-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.glide-select--field .glide-select__menu {
+  border-radius: 8px;
+}
+
+/* Contact modal entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-backdrop {
+    animation: modal-fade 220ms ease-out both;
+  }
+
+  .modal-panel {
+    animation: modal-rise 380ms var(--ease-out-quint) both;
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -53,7 +53,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const [, { slug }] = await Promise.all([setPageLocale(params), params]);
   if (!isVentureId(slug)) notFound();
 
-  const { venture, next, index } = getVentureWithNext(slug);
+  const { venture, next } = getVentureWithNext(slug);
   const [cover] = venture.screens;
   const t = await getTranslations("Work");
   const features = t.raw(`items.${slug}.features`) as Feature[];
@@ -82,9 +82,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <Link href="/#work" className="link-draw label text-paper/60">
             ← {t("back")}
           </Link>
-          <p className="mt-12 label text-stone">
-            {formatIndex(index + 1)} — {venture.domain}
-          </p>
+          <p className="mt-12 label text-stone">{venture.domain}</p>
           <SplitLines
             as="h1"
             lines={[venture.name]}

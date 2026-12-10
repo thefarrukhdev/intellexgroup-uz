@@ -73,19 +73,6 @@ export function girihTile(size: number, inner = GIRIH_INNER_CLASSIC): GirihTile 
   };
 }
 
-/** Name of the star family for an inner/outer radius ratio (r/R). */
-export function starName(ratio: number): string {
-  if (ratio < 0.56) return "{8/3}";
-  if (ratio < 0.84) return "{8/2}";
-  return "≈ octagon";
-}
-
-/** Short live description of the star shape, e.g. "r/R 0.765 · {8/2}". */
-export function girihReadout(inner: number): string {
-  const ratio = inner / GIRIH_OUTER;
-  return `r/R ${ratio.toFixed(3)} · ${starName(ratio)}`;
-}
-
 /** Live-field cell size in CSS pixels for a given field width. */
 export function girihCellSize(width: number): number {
   if (width < 640) return 64;

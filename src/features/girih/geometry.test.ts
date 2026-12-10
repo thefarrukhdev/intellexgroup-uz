@@ -6,10 +6,8 @@ import {
   GIRIH_OUTER,
   girihCellSize,
   girihInnerAt,
-  girihReadout,
   girihTile,
   octagramPath,
-  starName,
 } from "@/features/girih/geometry";
 
 function vertices(path: string): Array<[number, number]> {
@@ -88,26 +86,6 @@ describe("girihInnerAt", () => {
   it("clamps scroll outside [0, 1]", () => {
     expect(girihInnerAt(3, -5)).toBe(girihInnerAt(3, 0));
     expect(girihInnerAt(3, 5)).toBe(girihInnerAt(3, 1));
-  });
-});
-
-describe("starName", () => {
-  it.each([
-    [0.42, "{8/3}"],
-    [0.5599, "{8/3}"],
-    [0.56, "{8/2}"],
-    [GIRIH_INNER_CLASSIC / GIRIH_OUTER, "{8/2}"],
-    [0.8399, "{8/2}"],
-    [0.84, "≈ octagon"],
-    [0.88, "≈ octagon"],
-  ])("ratio %d → %s", (ratio, name) => {
-    expect(starName(ratio)).toBe(name);
-  });
-});
-
-describe("girihReadout", () => {
-  it("formats r/R with three decimals and the star family", () => {
-    expect(girihReadout(GIRIH_INNER_CLASSIC)).toBe("r/R 0.765 · {8/2}");
   });
 });
 

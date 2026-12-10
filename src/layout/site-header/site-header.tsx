@@ -10,7 +10,6 @@ import { setScrollPaused } from "@/lib/scroll";
 import { LocaleSelect } from "@/layout/locale-select";
 import { PillButton } from "@/components/ui/pill";
 import { cn } from "@/lib/cn";
-import { formatIndex } from "@/lib/format";
 import { MobileMenu } from "./mobile-menu";
 import { useHeaderState } from "./use-header-state";
 import { useSectionNavigation } from "@/hooks/use-section-navigation";
@@ -82,16 +81,13 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-            {HOME_SECTIONS.map((section, index) => (
+            {HOME_SECTIONS.map((section) => (
               <button
                 key={section}
                 type="button"
                 onClick={() => goTo(section)}
-                className="flex cursor-pointer items-baseline gap-1.5 text-[0.8125rem] font-medium"
+                className="flex cursor-pointer items-baseline gap-1.5 text-[0.9375rem] font-medium"
               >
-                <span className="font-mono text-[0.625rem] opacity-45">
-                  {formatIndex(index + 1)}
-                </span>
                 <span className="link-draw">{t(section)}</span>
               </button>
             ))}

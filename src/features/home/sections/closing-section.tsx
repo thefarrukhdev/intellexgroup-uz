@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { sectionNumber } from "@/config/navigation";
 import { COMPANY } from "@/config/site";
 import { GirihPattern } from "@/features/girih/girih-pattern";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
@@ -10,7 +9,6 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { PillButton } from "@/components/ui/pill";
 import { SplitLines } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
-import { formatIndex } from "@/lib/format";
 
 export function ClosingSection() {
   const t = useTranslations("Closing");
@@ -37,9 +35,7 @@ export function ClosingSection() {
       />
 
       <div className="shell">
-        <p className="label text-stone">
-          {formatIndex(sectionNumber("closing"))} — {t("kicker")}
-        </p>
+        <p className="label text-stone">{t("kicker")}</p>
         <SplitLines
           lines={t.raw("lines") as string[]}
           accentLine={1}

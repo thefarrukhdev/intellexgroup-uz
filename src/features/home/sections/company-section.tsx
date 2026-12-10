@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { sectionNumber } from "@/config/navigation";
 import { COMPANY } from "@/config/site";
 import { COMPANY_METRICS } from "@/content/metrics";
 import { MetaList } from "@/components/ui/meta-list";
@@ -22,7 +21,7 @@ export function CompanySection() {
   return (
     <Section id="company" tone="light" className="py-28 sm:py-40">
       <div className="shell">
-        <SectionHeader number={sectionNumber("company")} kicker={t("kicker")} title={t("title")}>
+        <SectionHeader kicker={t("kicker")} title={t("title")}>
           <div className="mt-8 grid gap-6 text-base leading-relaxed text-stone-dark sm:grid-cols-2">
             <p>{t("p1")}</p>
             <p>{t("p2")}</p>

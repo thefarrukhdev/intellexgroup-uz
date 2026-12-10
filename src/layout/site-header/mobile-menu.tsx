@@ -5,7 +5,6 @@ import { HOME_SECTIONS, type HomeSectionId } from "@/config/navigation";
 import { LocaleSwitcher } from "@/layout/locale-switcher";
 import { PillButton } from "@/components/ui/pill";
 import { cn } from "@/lib/cn";
-import { formatIndex } from "@/lib/format";
 
 interface MobileMenuProps {
   id: string;
@@ -30,14 +29,13 @@ export function MobileMenu({ id, open, onNavigate, onContact, onClose }: MobileM
       )}
     >
       <nav aria-label={t("menuOpen")} className="flex flex-1 flex-col justify-center gap-1">
-        {HOME_SECTIONS.map((section, index) => (
+        {HOME_SECTIONS.map((section) => (
           <button
             key={section}
             type="button"
             onClick={() => onNavigate(section)}
             className="flex cursor-pointer items-baseline gap-4 border-b border-[var(--line-dark)] py-4 text-left"
           >
-            <span className="font-mono text-xs text-stone">{formatIndex(index + 1)}</span>
             <span className="text-4xl display">{t(section)}</span>
           </button>
         ))}

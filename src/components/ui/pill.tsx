@@ -15,7 +15,7 @@ interface PillStyle {
 }
 
 const SIZE: Record<Size, { base: string; arrowPad: string; disc: string }> = {
-  sm: { base: "h-9 px-4 text-[0.8125rem]", arrowPad: "pl-4 pr-1.5", disc: "h-6 w-6" },
+  sm: { base: "h-10 px-5 text-sm", arrowPad: "pl-4 pr-1.5", disc: "h-6 w-6" },
   md: { base: "h-12 px-6 text-sm", arrowPad: "pl-6 pr-2", disc: "h-8 w-8" },
   lg: { base: "h-14 px-7 text-base", arrowPad: "pl-7 pr-2", disc: "h-10 w-10" },
 };
@@ -65,7 +65,7 @@ function PillContent({ children, style }: { children: ReactNode; style: PillStyl
   );
 }
 
-type PillButtonProps = PillStyle & Omit<ComponentProps<"button">, "type">;
+type PillButtonProps = PillStyle & ComponentProps<"button">;
 
 export function PillButton({
   surface,

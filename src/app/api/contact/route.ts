@@ -8,13 +8,32 @@ interface RateLimitEntry {
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
+const MAX_RATE_LIMIT_ENTRIES = 1000;
+const TELEGRAM_TIMEOUT_MS = 8000;
+
 const rateLimitStore = new Map<string, RateLimitEntry>();
+
+function pruneRateLimitStore(now: number): void {
+  for (const [key, entry] of rateLimitStore.entries()) {
+    if (now > entry.resetAt) {
+      rateLimitStore.delete(key);
+    }
+  }
+  while (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = rateLimitStore.keys().next().value;
+    if (!oldestKey) break;
+    rateLimitStore.delete(oldestKey);
+  }
+}
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
   const entry = rateLimitStore.get(ip);
 
   if (!entry || now > entry.resetAt) {
+    if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+      pruneRateLimitStore(now);
+    }
     rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
     return false;
   }
@@ -34,33 +53,33 @@ function escapeHtml(value: string): string {
     .replaceAll(">", "&gt;");
 }
 
+function jsonError(error: string, status: number): NextResponse {
+  return NextResponse.json({ ok: false, error }, { status });
+}
+
 export async function POST(request: NextRequest) {
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    return jsonError("Unsupported content type", 415);
+  }
+
   const clientIp =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 
   if (isRateLimited(clientIp)) {
-    return NextResponse.json(
-      { ok: false, error: "Too many requests" },
-      { status: 429 }
-    );
+    return jsonError("Too many requests", 429);
   }
 
   let rawBody: unknown;
   try {
     rawBody = await request.json();
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "Invalid JSON payload" },
-      { status: 400 }
-    );
+    return jsonError("Invalid JSON payload", 400);
   }
 
   const parsed = contactPayloadSchema.safeParse(rawBody);
   if (!parsed.success) {
-    return NextResponse.json(
-      { ok: false, error: "Validation failed" },
-      { status: 400 }
-    );
+    return jsonError("Validation failed", 400);
   }
 
   const { name, phone, email, topic, message, website } = parsed.data;
@@ -85,25 +104,27 @@ export async function POST(request: NextRequest) {
       `<b>Xabar:</b>\n${escapeHtml(message)}`,
     ].join("\n");
 
-    const tgRes = await fetch(
-      `https://api.telegram.org/bot${botToken}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: "HTML",
-          disable_web_page_preview: true,
-        }),
-      }
-    );
-
-    if (!tgRes.ok) {
-      return NextResponse.json(
-        { ok: false, error: "Failed to deliver lead" },
-        { status: 502 }
+    try {
+      const tgRes = await fetch(
+        `https://api.telegram.org/bot${botToken}/sendMessage`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
+          body: JSON.stringify({
+            chat_id: chatId,
+            text,
+            parse_mode: "HTML",
+            disable_web_page_preview: true,
+          }),
+        },
       );
+
+      if (!tgRes.ok) {
+        return jsonError("Failed to deliver lead", 502);
+      }
+    } catch {
+      return jsonError("Lead delivery timed out", 504);
     }
   } else {
     console.info("[contact-lead]", {

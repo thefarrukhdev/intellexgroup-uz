@@ -7,27 +7,27 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#eaeaea] bg-white text-[#888888]">
-      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs sm:flex-row sm:items-center sm:px-6">
+    <footer className="relative z-10 border-t border-white/10 bg-[#09090b] text-zinc-400">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs sm:flex-row sm:items-center sm:px-6">
         <p>
           © {currentYear} {COMPANY.legalShort} · {t("tinLabel")}: {COMPANY.tin}. {t("rights")}
         </p>
 
         <div className="flex flex-wrap items-center gap-5">
-          <Link href="/faq" className="hover:text-[#111111]">
+          <Link href="/faq" className="transition-colors hover:text-white">
             {t("faq")}
           </Link>
-          <Link href="/terms" className="hover:text-[#111111]">
+          <Link href="/terms" className="transition-colors hover:text-white">
             {t("terms")}
           </Link>
-          <Link href="/privacy" className="hover:text-[#111111]">
+          <Link href="/privacy" className="transition-colors hover:text-white">
             {t("privacy")}
           </Link>
           <a
             href={COMPANY.socials.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#111111]"
+            className="transition-colors hover:text-white"
           >
             Telegram
           </a>
@@ -35,7 +35,7 @@ export function SiteFooter() {
             href={COMPANY.socials.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#111111]"
+            className="transition-colors hover:text-white"
           >
             Instagram
           </a>

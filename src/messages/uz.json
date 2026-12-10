@@ -13,6 +13,7 @@
     "home": "Bosh sahifa",
     "products": "Mahsulotlar",
     "services": "Xizmatlar",
+    "process": "Jarayon",
     "about": "Kompaniya",
     "contact": "Bog'lanish",
     "language": "Til",
@@ -20,14 +21,23 @@
     "menuClose": "Yopish"
   },
   "Hero": {
-    "title": "Biznes uchun sodda va ishonchli IT tizimlar.",
-    "description": "Veb-platformalar, mobil ilovalar, CRM/ERP va to'lov integratsiyalarini quramiz. Safaar va Baito mahsulotlari ortidagi muhandislik jamoasi.",
-    "ctaPrimary": "Loyiha boshlash",
-    "ctaSecondary": "Mahsulotlar"
+    "eyebrow": "SAMARQAND · O'ZBEKISTON · EST. 2024",
+    "titleBefore": "Biznes uchun ishonchli ",
+    "titleEmphasis": "raqamli tizimlar",
+    "titleAfter": " muhandisligi.",
+    "title": "Biznes uchun ishonchli raqamli tizimlar muhandisligi.",
+    "description": "Yuqori yuklamali veb-platformalar, mobil ilovalar, CRM/ERP va to'lov integratsiyalarini loyihalaymiz. Safaar va Baito platformalari muallifi.",
+    "ctaPrimary": "Loyihani muhokama qilish",
+    "ctaSecondary": "Mahsulotlar",
+    "ecosystemLabel": "TEXNOLOGIK STEK VA MAHALLIY INTEGRATSIYALAR"
   },
   "Products": {
-    "title": "Mahsulotlar",
-    "subtitle": "Jamoamiz tomonidan yaratilgan va hozir ishlayotgan ikki platforma.",
+    "kicker": "01 / MAHSULOTLAR",
+    "titleBefore": "O'zimiz yaratgan ",
+    "titleEmphasis": "va boshqarayotgan",
+    "titleAfter": " tizimlar",
+    "title": "O'zimiz yaratgan va boshqarayotgan tizimlar",
+    "subtitle": "Nazariy loyihalar emas — har kuni real foydalanuvchilar bilan ishlayotgan ikki platforma.",
     "visit": "Saytni ochish",
     "screens": {
       "home": "Asosiy",
@@ -36,49 +46,149 @@
     },
     "items": {
       "safaar": {
-        "description": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish platformasi. Uzum, Payme, Click va fiskalizatsiya bilan ulangan.",
+        "highlight": "Uzum · Payme · Click · Soliq OFD",
+        "description": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish platformasi. Ko'p tilli katalog, hamkor kabineti va avtomatik fiskalizatsiya bilan.",
         "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
       },
       "baito": {
-        "description": "Kunlik va soatlik ishlar uchun tezkor platforma. 13 hudud va 14 yo'nalish bo'yicha jonli xarita hamda ID tasdiqlash tizimi.",
+        "highlight": "13 hudud · 14 yo'nalish · ID tasdiqlash",
+        "description": "Kunlik va soatlik ishlar uchun tezkor platforma. Jonli Leaflet xarita, ijrochi profilini hujjat asosida tasdiqlash va tezkor buyurtma taqsimoti.",
         "stack": "React · FastAPI · PostgreSQL · Leaflet"
       }
     }
   },
   "Services": {
-    "title": "Xizmatlar",
-    "subtitle": "Aniq vazifa asosida tayyor mahsulotgacha.",
+    "kicker": "02 / XIZMATLAR",
+    "title": "Muhandislik yo'nalishlari",
+    "subtitle": "Yo'nalishni tanlang — tarkibiy rejani va muddatni ko'ring.",
+    "timelineLabel": "O'rtacha muddat",
+    "stackLabel": "Asosiy stek",
+    "deliverablesLabel": "Nimalar topshiriladi",
+    "cta": "Ushbu yo'nalish bo'yicha hisoblash",
     "items": {
       "web": {
         "title": "Veb-platformalar",
-        "desc": "Korporativ saytlar, shaxsiy kabinetlar va yuqori yuklamali veb-ilovalar."
+        "desc": "Korporativ saytlar, shaxsiy kabinetlar va yuqori yuklamali veb-ilovalar.",
+        "timeline": "3–6 hafta",
+        "deliverables": [
+          "SEO va ko'p tilli Next.js arxitekturasi",
+          "Foydalanuvchi kabineti va admin panel",
+          "Avtomatik CI/CD va server monitoringi"
+        ]
       },
       "mobile": {
         "title": "Mobil ilovalar",
-        "desc": "Xarita, bildirishnoma va onlayn to'lovli iOS hamda Android ilovalar."
+        "desc": "Xarita, bildirishnoma va onlayn to'lovli iOS hamda Android ilovalar.",
+        "timeline": "5–8 hafta",
+        "deliverables": [
+          "App Store va Google Play'ga tayyor reliz",
+          "Geolokatsiya, Push va biometrik kirish",
+          "Payme, Click va Uzum SDK integratsiyasi"
+        ]
       },
       "bot": {
         "title": "Telegram-botlar va Mini Apps",
-        "desc": "Buyurtma qabul qilish, katalog va Payme/Click/Uzum to'lov integratsiyasi."
+        "desc": "Buyurtma qabul qilish, katalog va Payme/Click/Uzum to'lov integratsiyasi.",
+        "timeline": "2–3 hafta",
+        "deliverables": [
+          "Telegram WebApp ichidagi to'liq do'kon/servis",
+          "Tezkor chek va buyurtma bildirishnomalari",
+          "CRM va menejer guruhi bilan sinxronizatsiya"
+        ]
       },
       "crm": {
         "title": "CRM tizimlari",
-        "desc": "Sotuv voronkasi, lidlar hisobi va menejerlar ishini nazorat qilish."
+        "desc": "Sotuv voronkasi, lidlar hisobi va menejerlar ishini nazorat qilish.",
+        "timeline": "4–7 hafta",
+        "deliverables": [
+          "Rollar (RBAC) va bo'limlar bo'yicha ruxsatlar",
+          "Sayt, Telegram va qo'ng'iroqlardan avtomatik lid",
+          "Sotuv tahlili va KPI dashboardlari"
+        ]
       },
       "erp": {
         "title": "ERP va Ombor",
-        "desc": "Ombor, moliya, kassa va filiallar hisobotini yagona tizimda yuritish."
+        "desc": "Ombor, moliya, kassa va filiallar hisobotini yagona tizimda yuritish.",
+        "timeline": "6–12 hafta",
+        "deliverables": [
+          "Filiallararo kirim-chiqim va inventarizatsiya",
+          "Moliyaviy ledger va kunlik kassa nazorati",
+          "1C hamda Excel hisobotlar bilan almashinuv"
+        ]
       },
       "automation": {
         "title": "API va Avtomatlashtirish",
-        "desc": "1C, bank API'lari, OFD fiskalizatsiya va ichki jarayonlarni avtomatlashtirish."
+        "desc": "1C, bank API'lari, OFD fiskalizatsiya va ichki jarayonlarni avtomatlashtirish.",
+        "timeline": "2–4 hafta",
+        "deliverables": [
+          "Payme / Click / Uzum to'lov webhooklari",
+          "Soliq OFD va elektron faktura ulanishi",
+          "Xatolik loglari va qayta urinish (retry) mexanizmi"
+        ]
+      }
+    }
+  },
+  "Process": {
+    "kicker": "03 / ISH JARAYONI",
+    "title": "Shartnomadan relizgacha aniq tartib",
+    "subtitle": "Har bir bosqich hujjatlashtiriladi, muddat va natija oldindan kelishiladi.",
+    "deliverableLabel": "Bosqich natijasi",
+    "prev": "Oldingi bosqich",
+    "next": "Keyingi bosqich",
+    "steps": {
+      "discovery": {
+        "title": "Tahlil va Texnik Topshiriq",
+        "duration": "3–5 kun",
+        "summary": "Biznes jarayonlaringizni o'rganamiz, keraksiz funksiyalarni kesib tashlab, aniq arxitektura, smeta va kalendar rejani tuzamiz.",
+        "deliverable": "Tasdiqlangan TZ va rasmiy shartnoma",
+        "points": [
+          "Ma'lumotlar bazasi va API integratsiya xaritasi",
+          "Aniq bosqichli byudjet va yakuniy muddat"
+        ]
+      },
+      "design": {
+        "title": "UX Oqimi va Interfeys",
+        "duration": "1–2 hafta",
+        "summary": "Mijoz va xodim eng kam bosishda vazifani bajaradigan minimalistik Figma dizayn tizimi yaratiladi.",
+        "deliverable": "Interaktiv Figma prototip",
+        "points": [
+          "Desktop, mobil va admin rollar uchun ekranlar",
+          "Haqiqiy matnlar va holatlar (xato, bo'sh, yuklanish)"
+        ]
+      },
+      "engineering": {
+        "title": "Muhandislik va Integratsiya",
+        "duration": "2–8 hafta",
+        "summary": "Backend API, frontend va mahalliy to'lov / OFD / 1C modullari haftalik demo ko'rsatuvlar bilan yig'iladi.",
+        "deliverable": "Test serverida ishlaydigan tizim",
+        "points": [
+          "Toza modul arxitektura va xavfsizlik tekshiruvi",
+          "Har juma staging havola orqali jonli tekshiruv"
+        ]
+      },
+      "launch": {
+        "title": "Reliz va Texnik Kuzatuv",
+        "duration": "Doimiy SLA",
+        "summary": "Yuklama testlari o'tkaziladi, SSL/zaxira nusxa sozlanadi va jamoangizga tizimdan foydalanish bo'yicha o'quv o'tkaziladi.",
+        "deliverable": "Production tizim + manba kodi",
+        "points": [
+          "24/7 uptime monitoringi va tezkor qo'llab-quvvatlash",
+          "To'liq repository va texnik hujjat topshirilishi"
+        ]
       }
     }
   },
   "About": {
-    "title": "Kompaniya",
-    "p1": "INTELLEX GROUP — Samarqandda joylashgan muhandislik jamoasi. Tashqi bizneslar uchun buyurtma dasturlar yaratish bilan birga, o'zimizning Safaar va Baito mahsulotlarimizni rivojlantiramiz.",
-    "p2": "Barcha loyihalar rasmiy shartnoma, aniq muddat va relizdan keyingi texnik kuzatuv bilan topshiriladi.",
+    "kicker": "04 / KOMPANIYA",
+    "title": "Samarqanddagi mustaqil muhandislik jamoasi",
+    "p1": "INTELLEX GROUP — buyurtma asosida biznes dasturlari yaratish bilan birga, o'zining Safaar va Baito mahsulotlarini ishlab chiqib boshqarayotgan texnologik kompaniya.",
+    "p2": "Biz chiroyli slaydlar emas, real to'lov, yuklama va soliq integratsiyalari bilan ishlaydigan barqaror tizimlar topshiramiz.",
+    "metrics": {
+      "platforms": "Ishlab turgan shaxsiy platforma",
+      "payments": "To'lov va OFD integratsiyasi",
+      "regions": "Baito tizimidagi faol hududlar",
+      "contract": "Rasmiy shartnoma va shaffof smeta"
+    },
     "legalNameLabel": "Tashkilot",
     "tinLabel": "STIR",
     "addressLabel": "Manzil",
@@ -86,6 +196,10 @@
     "emailLabel": "Email"
   },
   "Partnership": {
+    "kicker": "05 / HAMKORLIK",
+    "titleBefore": "Loyihangizni ",
+    "titleEmphasis": "muhokama",
+    "titleAfter": " qilamizmi?",
     "title": "Loyihangizni muhokama qilamizmi?",
     "description": "Qisqacha yozing — texnik yechim va muddat bo'yicha javob beramiz.",
     "cta": "Bog'lanish",

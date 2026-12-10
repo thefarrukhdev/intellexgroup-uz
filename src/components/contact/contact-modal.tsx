@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, X } from "lucide-react";
 import {
@@ -11,7 +11,14 @@ import {
   type ContactPayload,
 } from "@/lib/contact-schema";
 import { useContactModal } from "@/components/providers/contact-modal-provider";
+import { GlideSelect, type GlideSelectOption } from "@/components/ui/glide-select";
 import { cn } from "@/lib/utils";
+
+const fieldControlClass = (hasError: boolean) =>
+  cn(
+    "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
+    hasError ? "border-red-500" : "border-[#eaeaea]",
+  );
 
 export function ContactModal() {
   const t = useTranslations("ContactModal");
@@ -21,6 +28,7 @@ export function ContactModal() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     setValue,
@@ -37,14 +45,36 @@ export function ContactModal() {
     },
   });
 
+  const selectedTopic = useWatch({ control, name: "topic" }) ?? initialTopic;
+
+  const topicOptions = useMemo<readonly GlideSelectOption<ContactPayload["topic"]>[]>(
+    () =>
+      SERVICE_TOPICS.map((topic) => ({
+        value: topic,
+        label: t(`topics.${topic}`),
+      })),
+    [t],
+  );
+
   useEffect(() => {
     setValue("topic", initialTopic);
   }, [initialTopic, setValue]);
 
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!isOpen) return;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      document.getElementById("contact-name")?.focus();
+    }, 10);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -54,8 +84,10 @@ export function ContactModal() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      previousFocusRef.current?.focus();
     };
   }, [isOpen, closeModal]);
 
@@ -116,7 +148,7 @@ export function ContactModal() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-xl border border-[#eaeaea] bg-white p-6 text-[#111111] shadow-xl sm:p-7">
+      <div className="relative z-10 w-full max-w-md rounded-xl border border-[#eaeaea] bg-white p-6 text-[#111111] shadow-xl sm:p-7">
         <button
           type="button"
           onClick={handleClose}
@@ -183,11 +215,9 @@ export function ContactModal() {
                   <input
                     id="contact-name"
                     type="text"
+                    autoComplete="name"
                     placeholder={t("namePlaceholder")}
-                    className={cn(
-                      "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.name ? "border-red-500" : "border-[#eaeaea]"
-                    )}
+                    className={fieldControlClass(Boolean(errors.name))}
                     {...register("name")}
                   />
                   {errors.name && (
@@ -207,11 +237,9 @@ export function ContactModal() {
                   <input
                     id="contact-phone"
                     type="tel"
+                    autoComplete="tel"
                     placeholder={t("phonePlaceholder")}
-                    className={cn(
-                      "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.phone ? "border-red-500" : "border-[#eaeaea]"
-                    )}
+                    className={fieldControlClass(Boolean(errors.phone))}
                     {...register("phone")}
                   />
                   {errors.phone && (
@@ -236,11 +264,9 @@ export function ContactModal() {
                   <input
                     id="contact-email"
                     type="email"
+                    autoComplete="email"
                     placeholder={t("emailPlaceholder")}
-                    className={cn(
-                      "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
-                      errors.email ? "border-red-500" : "border-[#eaeaea]"
-                    )}
+                    className={fieldControlClass(Boolean(errors.email))}
                     {...register("email")}
                   />
                   {errors.email && (
@@ -257,17 +283,18 @@ export function ContactModal() {
                   >
                     {t("topicLabel")}
                   </label>
-                  <select
+                  <GlideSelect
                     id="contact-topic"
-                    className="w-full rounded-lg border border-[#eaeaea] bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]"
-                    {...register("topic")}
-                  >
-                    {SERVICE_TOPICS.map((topic) => (
-                      <option key={topic} value={topic}>
-                        {t(`topics.${topic}`)}
-                      </option>
-                    ))}
-                  </select>
+                    ariaLabel={t("topicLabel")}
+                    options={topicOptions}
+                    value={selectedTopic}
+                    onChange={(nextTopic) => setValue("topic", nextTopic, { shouldDirty: true })}
+                    fullWidth
+                    align="left"
+                    menuWidth="trigger"
+                    itemHeight={34}
+                    triggerClassName="!h-[38px] !rounded-lg !px-3 !text-sm !font-normal"
+                  />
                 </div>
               </div>
 
@@ -282,10 +309,7 @@ export function ContactModal() {
                   id="contact-message"
                   rows={3}
                   placeholder={t("messagePlaceholder")}
-                  className={cn(
-                    "w-full resize-none rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
-                    errors.message ? "border-red-500" : "border-[#eaeaea]"
-                  )}
+                  className={cn(fieldControlClass(Boolean(errors.message)), "resize-none")}
                   {...register("message")}
                 />
                 {errors.message && (

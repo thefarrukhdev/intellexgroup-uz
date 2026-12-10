@@ -29,8 +29,10 @@ export interface GlideSelectProps<T extends string = string> {
   prefixIcon?: ReactNode;
   align?: "left" | "right";
   placement?: "auto" | "bottom" | "top";
-  menuWidth?: number;
+  menuWidth?: number | "trigger";
   itemHeight?: number;
+  fullWidth?: boolean;
+  id?: string;
   className?: string;
   triggerClassName?: string;
 }
@@ -51,6 +53,8 @@ export function GlideSelect<T extends string = string>({
   placement = "auto",
   menuWidth = 176,
   itemHeight = 36,
+  fullWidth = false,
+  id,
   className,
   triggerClassName,
 }: GlideSelectProps<T>) {
@@ -183,15 +187,16 @@ export function GlideSelect<T extends string = string>({
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopPropagation();
         close(true);
       }
     };
 
     document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, { capture: true });
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, { capture: true });
     };
   }, [close, isShown]);
 
@@ -334,14 +339,18 @@ export function GlideSelect<T extends string = string>({
       ? `${listId}-opt-${activeIndex}`
       : undefined;
 
+  const menuWidthStyle =
+    menuWidth === "trigger" ? { width: "100%", minWidth: "100%" } : { width: `${menuWidth}px` };
+
   return (
     <div
       ref={rootRef}
       data-open={phase === "open"}
-      className={cn("glide-select", className)}
+      className={cn("glide-select", fullWidth && "w-full", className)}
     >
       <button
         ref={triggerRef}
+        id={id}
         type="button"
         role="combobox"
         aria-label={ariaLabel}
@@ -351,7 +360,11 @@ export function GlideSelect<T extends string = string>({
         aria-activedescendant={activeOptionId}
         onClick={() => (isShown ? close(false) : open(selectedIndex))}
         onKeyDown={handleTriggerKeyDown}
-        className={cn("glide-select__trigger", triggerClassName)}
+        className={cn(
+          "glide-select__trigger",
+          fullWidth && "w-full",
+          triggerClassName,
+        )}
       >
         <span className="glide-select__value">
           {prefixIcon}
@@ -371,7 +384,7 @@ export function GlideSelect<T extends string = string>({
           data-align={align}
           data-side={side}
           data-state={phase === "closing" ? "closing" : "open"}
-          style={{ width: `${menuWidth}px` }}
+          style={menuWidthStyle}
           className="glide-select__menu"
         >
           <ul

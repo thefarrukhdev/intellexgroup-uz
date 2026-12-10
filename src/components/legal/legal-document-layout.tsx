@@ -21,7 +21,7 @@ export function LegalDocumentLayout({
   const t = useTranslations("LegalPages");
 
   return (
-    <section className="bg-white py-16 text-[#111111] sm:py-24">
+    <section className="bg-white pb-16 pt-28 text-[#111111] sm:pb-24 sm:pt-32">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Link
           href="/"

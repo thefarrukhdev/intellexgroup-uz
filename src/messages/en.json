@@ -13,6 +13,7 @@
     "home": "Home",
     "products": "Products",
     "services": "Services",
+    "process": "Process",
     "about": "Company",
     "contact": "Contact",
     "language": "Language",
@@ -20,14 +21,23 @@
     "menuClose": "Close"
   },
   "Hero": {
-    "title": "Simple, reliable software systems for business.",
-    "description": "We build web platforms, mobile apps, CRM/ERP systems, and payment integrations — and operate Safaar and Baito.",
-    "ctaPrimary": "Start a project",
-    "ctaSecondary": "Products"
+    "eyebrow": "SAMARKAND · UZBEKISTAN · EST. 2024",
+    "titleBefore": "Reliable engineering for ",
+    "titleEmphasis": "digital systems",
+    "titleAfter": " built to scale.",
+    "title": "Reliable engineering for digital systems built to scale.",
+    "description": "We architect high-load web platforms, mobile apps, CRM/ERP workflows, and payment integrations — alongside operating Safaar and Baito.",
+    "ctaPrimary": "Discuss a project",
+    "ctaSecondary": "View products",
+    "ecosystemLabel": "CORE STACK & LOCAL ECOSYSTEM INTEGRATIONS"
   },
   "Products": {
-    "title": "Products",
-    "subtitle": "Two live platforms built and operated by our engineering team.",
+    "kicker": "01 / PRODUCTS",
+    "titleBefore": "Platforms we engineered ",
+    "titleEmphasis": "and operate",
+    "titleAfter": " daily",
+    "title": "Platforms we engineered and operate",
+    "subtitle": "Not slide decks — two live digital products serving active users in production.",
     "visit": "Visit site",
     "screens": {
       "home": "Home",
@@ -36,49 +46,149 @@
     },
     "items": {
       "safaar": {
-        "description": "Online reservation platform for hotels, cottages, and travel services across Uzbekistan. Integrated with Uzum, Payme, Click, and fiscalization.",
+        "highlight": "Uzum · Payme · Click · Soliq OFD",
+        "description": "Online reservation marketplace for hotels, cottages, and travel services across Uzbekistan with multilingual catalog, host portal, and automated fiscalization.",
         "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
       },
       "baito": {
-        "description": "On-demand hourly and daily work marketplace. Live map across 13 regions and 14 categories with ID verification.",
+        "highlight": "13 regions · 14 categories · KYC ID",
+        "description": "On-demand hourly and daily work platform featuring live Leaflet map discovery, identity verification, and rapid shift matching.",
         "stack": "React · FastAPI · PostgreSQL · Leaflet"
       }
     }
   },
   "Services": {
-    "title": "Services",
-    "subtitle": "From clear specification to production launch.",
+    "kicker": "02 / SERVICES",
+    "title": "Engineering capabilities",
+    "subtitle": "Select a discipline to inspect architecture scope, stack, and delivery window.",
+    "timelineLabel": "Typical delivery",
+    "stackLabel": "Core stack",
+    "deliverablesLabel": "Included deliverables",
+    "cta": "Estimate this scope",
     "items": {
       "web": {
         "title": "Web Platforms",
-        "desc": "Corporate sites, customer portals, and high-load web applications."
+        "desc": "Corporate sites, customer portals, and high-load web applications.",
+        "timeline": "3–6 weeks",
+        "deliverables": [
+          "SEO-ready multilingual Next.js architecture",
+          "Customer accounts and role-based admin panel",
+          "Automated CI/CD and production monitoring"
+        ]
       },
       "mobile": {
         "title": "Mobile Apps",
-        "desc": "iOS and Android apps integrated with maps, notifications, and payments."
+        "desc": "iOS and Android apps integrated with maps, notifications, and payments.",
+        "timeline": "5–8 weeks",
+        "deliverables": [
+          "Production releases for App Store & Google Play",
+          "Geolocation, Push notifications & biometrics",
+          "Native Payme, Click & Uzum payment checkout"
+        ]
       },
       "bot": {
         "title": "Telegram Bots & Mini Apps",
-        "desc": "Order flows, catalogs, and Payme, Click, and Uzum checkout."
+        "desc": "Order flows, catalogs, and Payme, Click, and Uzum checkout.",
+        "timeline": "2–3 weeks",
+        "deliverables": [
+          "Full interactive storefront inside Telegram WebApp",
+          "Automated payment receipts and status alerts",
+          "Direct sync with your CRM & sales team"
+        ]
       },
       "crm": {
         "title": "CRM Systems",
-        "desc": "Custom sales pipelines, lead tracking, and team oversight."
+        "desc": "Custom sales pipelines, lead tracking, and team oversight.",
+        "timeline": "4–7 weeks",
+        "deliverables": [
+          "Granular RBAC permissions across branches",
+          "Auto-capture leads from web, Telegram & calls",
+          "Real-time conversion & manager KPI dashboards"
+        ]
       },
       "erp": {
         "title": "ERP & Inventory",
-        "desc": "Unified tracking for warehouse stock, finance, and branches."
+        "desc": "Unified tracking for warehouse stock, finance, and branches.",
+        "timeline": "6–12 weeks",
+        "deliverables": [
+          "Multi-branch stock movements & audit trails",
+          "Double-entry financial ledger & daily cashflow",
+          "Bidirectional 1C & Excel reporting sync"
+        ]
       },
       "automation": {
         "title": "APIs & Automation",
-        "desc": "1C sync, banking APIs, OFD fiscalization, and workflow automation."
+        "desc": "1C sync, banking APIs, OFD fiscalization, and workflow automation.",
+        "timeline": "2–4 weeks",
+        "deliverables": [
+          "Idempotent Payme / Click / Uzum webhooks",
+          "Soliq OFD fiscalization & e-invoicing bridge",
+          "Structured telemetry, alerts & retry queues"
+        ]
+      }
+    }
+  },
+  "Process": {
+    "kicker": "03 / PROCESS",
+    "title": "Predictable delivery from contract to launch",
+    "subtitle": "Every phase has a clear deliverable, timeline, and formal sign-off.",
+    "deliverableLabel": "Phase output",
+    "prev": "Previous",
+    "next": "Next step",
+    "steps": {
+      "discovery": {
+        "title": "Discovery & Architecture Spec",
+        "duration": "3–5 days",
+        "summary": "We map your business operations, eliminate unnecessary bloat, and deliver a concrete technical spec, budget, and milestone schedule.",
+        "deliverable": "Signed spec & formal LLC agreement",
+        "points": [
+          "Database schema & third-party API integration map",
+          "Milestone-based budget and guaranteed launch date"
+        ]
+      },
+      "design": {
+        "title": "UX Flow & Interface System",
+        "duration": "1–2 weeks",
+        "summary": "Minimalist Figma UI system tailored so staff and customers finish tasks in the fewest steps possible.",
+        "deliverable": "Interactive Figma prototype",
+        "points": [
+          "Desktop, mobile, and admin permission views",
+          "Real copy plus loading, empty, and error states"
+        ]
+      },
+      "engineering": {
+        "title": "Engineering & Integrations",
+        "duration": "2–8 weeks",
+        "summary": "Modular backend API, frontend, and local payment / OFD / 1C integrations built with weekly live staging demos.",
+        "deliverable": "Verified staging environment",
+        "points": [
+          "Strictly typed modules and security checks",
+          "Weekly Friday review on a live preview URL"
+        ]
+      },
+      "launch": {
+        "title": "Production Launch & SLA",
+        "duration": "Ongoing SLA",
+        "summary": "Load testing, automated backups, SSL provisioning, and team onboarding backed by continuous uptime monitoring.",
+        "deliverable": "Production release & full source code",
+        "points": [
+          "24/7 uptime monitoring and priority incident support",
+          "Full repository ownership and technical docs"
+        ]
       }
     }
   },
   "About": {
-    "title": "Company",
-    "p1": "INTELLEX GROUP is an engineering team based in Samarkand. Alongside custom enterprise software, we build and operate our own products, Safaar and Baito.",
-    "p2": "Every project is delivered under a formal agreement, clear timeline, and post-launch support.",
+    "kicker": "04 / COMPANY",
+    "title": "Independent engineering studio in Samarkand",
+    "p1": "INTELLEX GROUP engineers custom enterprise software while building and operating our own commercial platforms, Safaar and Baito.",
+    "p2": "We deliver production systems built for real payment rails, high traffic, and formal compliance — never slideware.",
+    "metrics": {
+      "platforms": "Live proprietary platforms",
+      "payments": "Payment & OFD integrations",
+      "regions": "Active regions on Baito map",
+      "contract": "Formal contract & transparent scope"
+    },
     "legalNameLabel": "Entity",
     "tinLabel": "TIN",
     "addressLabel": "Address",
@@ -86,6 +196,10 @@
     "emailLabel": "Email"
   },
   "Partnership": {
+    "kicker": "05 / PARTNERSHIP",
+    "titleBefore": "Ready to ",
+    "titleEmphasis": "architect",
+    "titleAfter": " your project?",
     "title": "Have a project in mind?",
     "description": "Write a brief note — we’ll reply with a clear solution and timeline.",
     "cta": "Contact us",

@@ -36,15 +36,29 @@
 
 .reveal-item {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translate3d(0, 26px, 0);
   transition:
-    opacity 450ms var(--ease-out),
-    transform 450ms var(--ease-out);
+    opacity 620ms var(--ease-out),
+    transform 680ms var(--ease-out),
+    filter 620ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-variant="blur"] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(5px);
+}
+
+.reveal-item[data-variant="scale"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.965);
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -54,6 +68,7 @@
   .reveal-item {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }
@@ -313,5 +328,405 @@
   .glide-select__label[data-swap="true"] {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ReactBits RubberSegment micro-interaction (light minimalism) */
+.rubber-segment {
+  --rs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  align-items: center;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  border: 1px solid #eaeaea;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.rubber-segment__thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.06);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.rubber-segment__thumb[data-ready="true"] {
+  opacity: 1;
+  transition:
+    transform 260ms var(--rs-ease-out),
+    width 220ms var(--rs-ease-out);
+}
+
+.rubber-segment__thumb[data-dragging="true"] {
+  transition: none;
+}
+
+.rubber-segment__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #71717a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 160ms var(--rs-ease-out),
+    transform 120ms var(--rs-ease-out);
+}
+
+.rubber-segment__item:hover {
+  color: #111111;
+}
+
+.rubber-segment__item[aria-checked="true"] {
+  color: #111111;
+  font-weight: 600;
+  cursor: grab;
+}
+
+.rubber-segment[data-dragging="true"],
+.rubber-segment[data-dragging="true"] .rubber-segment__item {
+  cursor: grabbing;
+}
+
+.rubber-segment__item[data-pressed="true"] {
+  transform: scale(0.96);
+}
+
+/* ReactBits SpotlightCard (light minimalism) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+  background: #fafafa;
+  transition: border-color 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.spotlight-card:hover {
+  border-color: #d4d4d4;
+}
+
+.spotlight-card__edge,
+.spotlight-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.spotlight-card[data-active="true"] .spotlight-card__edge,
+.spotlight-card[data-active="true"] .spotlight-card__sheen {
+  opacity: 1;
+}
+
+.spotlight-card__sheen {
+  z-index: 2;
+  background: radial-gradient(
+    260px circle at var(--sc-x, 50%) var(--sc-y, 50%),
+    rgba(6, 91, 248, 0.045),
+    transparent 70%
+  );
+}
+
+.spotlight-card__edge {
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--sc-x, 50%) var(--sc-y, 50%),
+    rgba(6, 91, 248, 0.28),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ReactBits-style Gliding Highlight for Service Rows */
+.glide-list {
+  position: relative;
+}
+
+.glide-list__pill {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 0;
+  border-radius: 10px;
+  background: #fafafa;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, height, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rubber-segment__thumb,
+  .rubber-segment__item,
+  .spotlight-card,
+  .spotlight-card__edge,
+  .spotlight-card__sheen,
+  .glide-list__pill {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ReactBits LogoLoop (light minimalism) */
+.logo-loop {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.logo-loop__track {
+  display: flex;
+  width: max-content;
+  animation: logo-loop-scroll 34s linear infinite;
+}
+
+.logo-loop:hover .logo-loop__track {
+  animation-play-state: paused;
+}
+
+.logo-loop__group {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  margin: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.logo-loop__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #52525b;
+  white-space: nowrap;
+  user-select: none;
+}
+
+@keyframes logo-loop-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.panel-swap {
+  animation: panel-swap-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes panel-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-loop__track {
+    animation: none;
+  }
+  .panel-swap {
+    animation: none;
+  }
+}
+
+/* Enforce single-font typographic system (Manrope across UI, code, and tabular metrics) */
+.font-mono,
+code,
+pre {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark tone modifier for RubberSegment */
+.rubber-segment[data-tone="dark"] {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.rubber-segment[data-tone="dark"] .rubber-segment__thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.rubber-segment[data-tone="dark"] .rubber-segment__item {
+  color: #a1a1aa;
+}
+
+.rubber-segment[data-tone="dark"] .rubber-segment__item:hover,
+.rubber-segment[data-tone="dark"] .rubber-segment__item[aria-checked="true"] {
+  color: #ffffff;
+}
+
+/* ReactBits TiltedCard (spring perspective + specular sheen) */
+.tilted-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #eaeaea;
+  background: #ffffff;
+  box-shadow:
+    0 24px 50px -18px rgba(17, 17, 17, 0.14),
+    0 6px 16px -8px rgba(17, 17, 17, 0.06);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tc-rx, 0deg)) rotateY(var(--tc-ry, 0deg)) scale(var(--tc-scale, 1));
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tilted-card[data-active="true"] {
+  transition:
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tilted-card[data-tone="dark"] {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #111114;
+  box-shadow:
+    0 28px 60px -20px rgba(0, 0, 0, 0.75),
+    0 8px 20px -10px rgba(0, 0, 0, 0.45);
+}
+
+.tilted-card[data-tone="dark"]:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.tilted-card__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
+    rgba(255, 255, 255, 0.35),
+    transparent 60%
+  );
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tilted-card[data-tone="dark"] .tilted-card__glare {
+  background: radial-gradient(
+    380px circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 60%
+  );
+}
+
+.tilted-card[data-active="true"] .tilted-card__glare {
+  opacity: 1;
+}
+
+/* ReactBits StarBorder orbital perimeter highlight */
+.star-border {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: var(--sb-radius, 8px);
+  background: var(--sb-surface, #ffffff);
+  color: var(--sb-text, #111111);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.star-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--sb-thickness, 1px) var(--sb-track, #eaeaea);
+  pointer-events: none;
+}
+
+.star-border:active {
+  transform: scale(0.98);
+}
+
+.star-border:focus-visible {
+  outline: 2px solid #065bf8;
+  outline-offset: 2px;
+}
+
+.star-border__light {
+  position: absolute;
+  top: -48px;
+  left: -48px;
+  z-index: -1;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilted-card,
+  .tilted-card__glare,
+  .star-border {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

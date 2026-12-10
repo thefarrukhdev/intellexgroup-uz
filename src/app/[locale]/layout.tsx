@@ -10,6 +10,7 @@ import { ContactModalProvider } from "@/components/providers/contact-modal-provi
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactModal } from "@/components/contact/contact-modal";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 const fontSans = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -122,6 +123,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-screen flex-col bg-white text-[#111111]">
         <NextIntlClientProvider messages={messages}>
           <ContactModalProvider>
+            <ScrollProgress />
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />

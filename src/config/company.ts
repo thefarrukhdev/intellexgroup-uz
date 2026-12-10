@@ -23,18 +23,86 @@ export const COMPANY = {
   },
 } as const;
 
-export interface ServiceItem {
-  id: Exclude<ServiceTopic, "partnership">;
+export const INTEGRATIONS = [
+  "Next.js",
+  "NestJS",
+  "FastAPI",
+  "PostgreSQL",
+  "Uzum Bank",
+  "Payme",
+  "Click",
+  "Soliq OFD",
+  "1C Enterprise",
+  "Telegram Mini Apps",
+] as const;
+
+export const PROCESS_STEPS = [
+  { id: "discovery", code: "01" },
+  { id: "design", code: "02" },
+  { id: "engineering", code: "03" },
+  { id: "launch", code: "04" },
+] as const;
+
+export type ProcessStepId = (typeof PROCESS_STEPS)[number]["id"];
+
+export interface CompanyMetric {
+  id: "platforms" | "payments" | "regions" | "contract";
+  value: number;
+  suffix: string;
 }
 
-export const SERVICES: readonly ServiceItem[] = [
-  { id: "web" },
-  { id: "mobile" },
-  { id: "bot" },
-  { id: "crm" },
-  { id: "erp" },
-  { id: "automation" },
+export const COMPANY_METRICS: readonly CompanyMetric[] = [
+  { id: "platforms", value: 2, suffix: "" },
+  { id: "payments", value: 4, suffix: "+" },
+  { id: "regions", value: 13, suffix: "" },
+  { id: "contract", value: 100, suffix: "%" },
 ] as const;
+
+export interface ServiceItem {
+  id: Exclude<ServiceTopic, "partnership">;
+  code: string;
+  stack: string;
+  endpoint: string;
+}
+
+export const SERVICES = [
+  {
+    id: "web",
+    code: "01",
+    stack: "Next.js · TypeScript · PostgreSQL · Redis",
+    endpoint: "GET /api/v1/platform/health  · 200 OK · 18ms",
+  },
+  {
+    id: "mobile",
+    code: "02",
+    stack: "React Native · Expo · Maps · Push / FCM",
+    endpoint: "POST /api/v1/mobile/session  · JWT + Push OK",
+  },
+  {
+    id: "bot",
+    code: "03",
+    stack: "Telegram Bot API · WebApp SDK · Payme / Click",
+    endpoint: "POST /bot/webapp/checkout  · Invoice #9042",
+  },
+  {
+    id: "crm",
+    code: "04",
+    stack: "NestJS · RBAC · Webhooks · Analytics",
+    endpoint: "PATCH /crm/pipeline/lead-418  · Assigned",
+  },
+  {
+    id: "erp",
+    code: "05",
+    stack: "PostgreSQL Ledger · FastAPI · 1C Sync",
+    endpoint: "POST /erp/warehouse/transfer  · 1C Synced",
+  },
+  {
+    id: "automation",
+    code: "06",
+    stack: "REST / GraphQL · Soliq OFD · Bank APIs",
+    endpoint: "POST /ofd/fiscal/receipt  · Verified #UZ4821",
+  },
+] as const satisfies readonly ServiceItem[];
 
 export interface VentureScreen {
   key: string;

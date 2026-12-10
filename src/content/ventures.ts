@@ -9,6 +9,14 @@ interface VentureScreen {
   src: string;
 }
 
+/** A full-length page capture, panned by scroll in the case study. */
+interface TallScreenshot {
+  src: string;
+  /** Intrinsic pixel size, used for the aspect ratio and the pan distance. */
+  width: number;
+  height: number;
+}
+
 export interface Venture {
   id: VentureId;
   name: string;
@@ -18,6 +26,7 @@ export interface Venture {
   stack: string;
   /** First screen is the hero/cover image. */
   screens: readonly [VentureScreen, VentureScreen];
+  tall: TallScreenshot;
 }
 
 export const VENTURES: readonly Venture[] = [
@@ -31,6 +40,7 @@ export const VENTURES: readonly Venture[] = [
       { key: "home", src: "/images/safaar-main.jpg" },
       { key: "catalog", src: "/images/safaar-hotels.jpg" },
     ],
+    tall: { src: "/images/safaar-scroll.jpg", width: 1430, height: 1190 },
   },
   {
     id: "baito",
@@ -42,6 +52,7 @@ export const VENTURES: readonly Venture[] = [
       { key: "home", src: "/images/baito-main.jpeg" },
       { key: "map", src: "/images/baito-map.jpeg" },
     ],
+    tall: { src: "/images/baito-scroll.jpg", width: 1440, height: 2330 },
   },
 ];
 

@@ -9,6 +9,7 @@ import { VENTURE_IDS, getVentureWithNext, isVentureId } from "@/content/ventures
 import { GirihPattern } from "@/features/girih/girih-pattern";
 import { BrowserFrame } from "@/features/work/components/browser-frame";
 import { CaseStudyContact } from "@/features/work/components/case-study-contact";
+import { ScrollShowcase } from "@/features/work/components/scroll-showcase";
 import { coverTransitionName } from "@/features/work/transitions";
 import { MetaList } from "@/components/ui/meta-list";
 import { Reveal, SplitLines } from "@/components/ui/reveal";
@@ -149,6 +150,21 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               </li>
             ))}
           </ol>
+        </div>
+      </Section>
+
+      <Section tone="sand" className="py-24 sm:py-32">
+        <div className="shell">
+          <p className="label text-stone-dark">{t("inside")}</p>
+          <div className="mt-10">
+            <ScrollShowcase
+              src={venture.tall.src}
+              alt={`${venture.name} — ${t(`screenNames.${cover.key}`)}`}
+              domain={venture.domain}
+              width={venture.tall.width}
+              height={venture.tall.height}
+            />
+          </div>
         </div>
       </Section>
 

@@ -70,7 +70,7 @@ export function WorkSection() {
                 <div className="md:col-span-9">
                   <Link
                     href={caseStudyHref}
-                    aria-label={`${venture.name} — ${t("caseStudy")}`}
+                    aria-label={`${venture.domain} — ${venture.name}, ${t("caseStudy")}`}
                     className="group block"
                   >
                     <div className="scrub-open">

@@ -48,7 +48,7 @@ export function MetaList({
     <dl className={className}>
       {items.map((item) => (
         <div key={item.label} className={itemClassName}>
-          <dt className={cn("label", dark ? "text-paper/40" : "text-stone")}>{item.label}</dt>
+          <dt className={cn("label", dark ? "text-paper/60" : "text-stone-dark")}>{item.label}</dt>
           <dd className={cn(valueClassName, dark && "text-paper/85")}>
             <MetaValue item={item} />
           </dd>

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { HOME_SECTIONS, type HomeSectionId } from "@/config/navigation";
-import { COMPANY } from "@/config/site";
 import { IntellexLogo } from "@/components/brand/intellex-logo";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
 import { setScrollPaused } from "@/lib/scroll";
@@ -78,12 +77,7 @@ export function SiteHeader() {
         )}
       >
         <div className="shell flex h-16 items-center justify-between gap-6">
-          <Link
-            href="/"
-            aria-label={`${COMPANY.brandName} ${COMPANY.brandSub}`}
-            onClick={closeMenu}
-            className="shrink-0"
-          >
+          <Link href="/" onClick={closeMenu} className="shrink-0">
             <IntellexLogo size="sm" surface={surface} />
           </Link>
 

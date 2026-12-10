@@ -85,7 +85,7 @@ export function HeroSection() {
         <div className="shell grid grid-cols-2 gap-y-4 py-5 text-xs md:grid-cols-4">
           <MetaList surface="dark" items={meta} className="contents" />
           <div className="hidden md:block md:text-right">
-            <p className="label text-paper/40">{t("readoutLabel")}</p>
+            <p className="label text-paper/60">{t("readoutLabel")}</p>
             <p aria-hidden="true" className="mt-1.5 font-mono text-paper/85">
               <span ref={readoutRef}>r/R 0.765 · {"{8/2}"}</span>
             </p>

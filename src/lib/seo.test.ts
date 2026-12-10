@@ -40,7 +40,9 @@ describe("pageMetadata", () => {
       locale: "ru",
       type: "website",
     });
-    expect(meta.openGraph?.images).toHaveLength(1);
+    // The card image is supplied by opengraph-image files; an explicit
+    // `images` here would override them.
+    expect(meta.openGraph).not.toHaveProperty("images");
   });
 
   it("supports article pages", () => {

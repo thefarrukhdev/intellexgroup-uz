@@ -83,12 +83,15 @@ export function SiteFooter() {
       </div>
 
       <div aria-hidden="true" className="shell select-none">
-        <p className="translate-y-[0.18em] text-center text-[clamp(4rem,17.5vw,17rem)] display leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-paper/[0.06]">
+        <p
+          aria-hidden="true"
+          className="translate-y-[0.18em] text-center text-[clamp(4rem,17.5vw,17rem)] display leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-paper/[0.06]"
+        >
           {COMPANY.brandName}
         </p>
       </div>
 
-      <div className="relative shell flex flex-col gap-3 border-t border-[var(--line-dark)] py-6 font-mono text-[0.6875rem] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative shell flex flex-col gap-3 border-t border-[var(--line-dark)] py-6 font-mono text-[0.6875rem] text-paper/60 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {year} {COMPANY.legalShort} · {t("tinLabel")} {COMPANY.tin}
         </p>

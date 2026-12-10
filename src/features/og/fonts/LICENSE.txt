@@ -1,0 +1,3 @@
+Onest — Copyright 2021 The Onest Project Authors (https://github.com/simonrenoir/Onest).
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Static TTF instances (Regular 400, SemiBold 600) from Google Fonts, used only to render Open Graph images.

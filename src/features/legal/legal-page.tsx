@@ -12,7 +12,7 @@ interface LegalSection {
   body: string;
 }
 
-const META_KEYS = {
+export const LEGAL_META_KEYS = {
   faq: { title: "faqTitle", description: "faqDescription" },
   privacy: { title: "privacyTitle", description: "privacyDescription" },
   terms: { title: "termsTitle", description: "termsDescription" },
@@ -26,8 +26,8 @@ export function legalMetadata(route: LegalRoute) {
     return pageMetadata({
       locale,
       path: `/${route}`,
-      title: t(META_KEYS[route].title),
-      description: t(META_KEYS[route].description),
+      title: t(LEGAL_META_KEYS[route].title),
+      description: t(LEGAL_META_KEYS[route].description),
     });
   };
 }

@@ -88,7 +88,7 @@ export function ServicesSection() {
                         <p className="text-base leading-relaxed text-paper/75">
                           {t(`items.${service.id}.desc`)}
                         </p>
-                        <p className="mt-6 font-mono text-[0.6875rem] text-paper/40">
+                        <p className="mt-6 font-mono text-[0.6875rem] text-paper/60">
                           {service.endpoint}
                         </p>
                       </div>

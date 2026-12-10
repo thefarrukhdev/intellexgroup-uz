@@ -202,6 +202,51 @@
   }
 }
 
+/* Scroll showcase (features/work/components/scroll-showcase). Static by
+   default; pinned and panned only with scripts and motion. */
+/* Keep the whole 16:10 window (plus its 2rem chrome) inside the viewport
+   under the fixed header, whatever the screen's height. */
+.showcase__pin {
+  max-width: max(32rem, calc((100svh - 8rem) / 0.625));
+  margin-inline: auto;
+}
+
+.showcase__image {
+  transform: translate3d(0, calc(var(--p, 0) * var(--pan) * -100%), 0);
+  will-change: transform;
+}
+
+.showcase__progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--color-lapis);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  opacity: 0;
+}
+
+.showcase__spacer {
+  display: none;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .showcase__pin {
+    position: sticky;
+    top: 5rem;
+  }
+
+  .showcase__progress {
+    opacity: 1;
+  }
+
+  /* Scroll distance grows with how much of the capture there is to pan. */
+  .showcase__spacer {
+    display: block;
+    height: max(40svh, calc(var(--overflow) * 55svh));
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Scroll-driven enhancements (progressive: static where unsupported)  */
 /* ------------------------------------------------------------------ */
@@ -213,7 +258,7 @@
       view-timeline-name: --scrub;
     }
     .scrub-words .w {
-      opacity: 0.16;
+      opacity: 0.5;
       animation: word-on linear both;
       animation-timeline: --scrub;
       animation-range: cover calc(18% + var(--p) * 42%) cover calc(22% + var(--p) * 42%);

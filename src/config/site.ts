@@ -6,6 +6,9 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://www.intellexgroup.uz";
 
+/** Bare host for display (no scheme, no www). */
+export const SITE_HOST = new URL(SITE_URL).host.replace(/^www\./, "");
+
 const PHONE = "+998 90 449 08 93";
 const EMAIL = "info@intellexgroup.uz";
 const TELEGRAM_HANDLE = "intellex_group";

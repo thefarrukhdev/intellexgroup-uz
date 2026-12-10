@@ -44,7 +44,7 @@ export function LocaleSwitcher({ display = "code", className, onSelect }: Locale
               aria-current={current ? "page" : undefined}
               className={cn(
                 "transition-opacity",
-                current ? "opacity-100" : "opacity-45 hover:opacity-90",
+                current ? "opacity-100" : "opacity-65 hover:opacity-90",
               )}
             >
               {display === "code" ? loc : LOCALE_NAMES[loc]}

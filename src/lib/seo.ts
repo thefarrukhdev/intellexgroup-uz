@@ -2,12 +2,8 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { COMPANY, SITE_URL } from "@/config/site";
 
-const OG_IMAGE = {
-  url: "/images/logo-intellex.png",
-  width: 500,
-  height: 500,
-  alt: `${COMPANY.brandName} ${COMPANY.brandSub}`,
-} as const;
+const LOGO_PATH = "/images/logo-intellex.png";
+const SITE_NAME = `${COMPANY.brandName} ${COMPANY.brandSub}`;
 
 /** Absolute URL of `path` (e.g. "/work/baito") in `locale`. */
 export function localizedUrl(locale: string, path = ""): string {
@@ -34,7 +30,8 @@ interface PageMetadataInput {
 /**
  * Complete per-page metadata. Next merges metadata shallowly, so every page
  * must set its own `alternates` and `openGraph`; otherwise it silently
- * inherits the layout's (home) canonical URL and preview.
+ * inherits the layout's (home) canonical URL and preview. The share image
+ * comes from `opengraph-image.tsx` files, not from here.
  */
 export function pageMetadata({
   locale,
@@ -53,9 +50,10 @@ export function pageMetadata({
       url,
       title,
       description,
-      siteName: OG_IMAGE.alt,
+      siteName: SITE_NAME,
       locale,
-      images: [OG_IMAGE],
+      // No `images`: the opengraph-image file convention supplies a card per
+      // page (explicit images here would override it, see features/og).
     },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -69,7 +67,7 @@ export function organizationJsonLd() {
     name: COMPANY.legalShort,
     legalName: COMPANY.legalName,
     url: SITE_URL,
-    logo: `${SITE_URL}${OG_IMAGE.url}`,
+    logo: `${SITE_URL}${LOGO_PATH}`,
     email: COMPANY.email.display,
     telephone: COMPANY.phone.display,
     foundingDate: String(COMPANY.founded),

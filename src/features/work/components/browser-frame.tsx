@@ -1,27 +1,22 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 import type { Surface } from "@/components/ui/surface";
 
-interface BrowserFrameProps {
-  src: string;
-  alt: string;
+interface BrowserWindowProps {
   domain: string;
-  priority?: boolean;
-  sizes?: string;
+  children: ReactNode;
   className?: string;
   surface?: Surface;
 }
 
-/** Product screenshot in a restrained browser chrome. */
-export function BrowserFrame({
-  src,
-  alt,
+/** Restrained browser chrome around any 16:10 content. */
+export function BrowserWindow({
   domain,
-  priority = false,
-  sizes = "(min-width: 1024px) 66vw, 100vw",
+  children,
   className,
   surface = "light",
-}: BrowserFrameProps) {
+}: BrowserWindowProps) {
   const dark = surface === "dark";
   return (
     <figure
@@ -42,18 +37,38 @@ export function BrowserFrame({
           <span className="h-2 w-2 rounded-full bg-current opacity-20" />
           <span className="h-2 w-2 rounded-full bg-current opacity-20" />
         </span>
-        <span className="font-mono text-[0.6875rem] opacity-55">{domain}</span>
+        <span className="font-mono text-[0.6875rem] opacity-70">{domain}</span>
       </div>
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className="object-cover object-top"
-        />
-      </div>
+      <div className="relative aspect-[16/10] overflow-hidden">{children}</div>
     </figure>
+  );
+}
+
+interface BrowserFrameProps extends Omit<BrowserWindowProps, "children"> {
+  src: string;
+  alt: string;
+  priority?: boolean;
+  sizes?: string;
+}
+
+/** Product screenshot (top-cropped) in a browser window. */
+export function BrowserFrame({
+  src,
+  alt,
+  priority = false,
+  sizes = "(min-width: 1024px) 66vw, 100vw",
+  ...window
+}: BrowserFrameProps) {
+  return (
+    <BrowserWindow {...window}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={priority}
+        sizes={sizes}
+        className="object-cover object-top"
+      />
+    </BrowserWindow>
   );
 }

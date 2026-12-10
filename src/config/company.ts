@@ -13,6 +13,7 @@ export const COMPANY = {
   legalAddress:
     "Samarqand viloyati, Samarqand tumani, Pulimugob MFY, Umar Hayyom ko'chasi, 412-uy",
   city: "Samarqand, O'zbekiston",
+  founded: 2024,
   phoneDisplay: "+998 90 449 08 93",
   phoneHref: "tel:+998904490893",
   email: "info@intellexgroup.uz",
@@ -34,6 +35,24 @@ export const INTEGRATIONS = [
   "Soliq OFD",
   "1C Enterprise",
   "Telegram Mini Apps",
+] as const;
+
+export type IntegrationGroupId =
+  | "platform"
+  | "payments"
+  | "fiscal"
+  | "enterprise"
+  | "channels";
+
+export const INTEGRATION_GROUPS: readonly {
+  id: IntegrationGroupId;
+  items: readonly string[];
+}[] = [
+  { id: "platform", items: ["Next.js", "NestJS", "FastAPI", "PostgreSQL"] },
+  { id: "payments", items: ["Payme", "Click", "Uzum Bank"] },
+  { id: "fiscal", items: ["Soliq OFD"] },
+  { id: "enterprise", items: ["1C Enterprise"] },
+  { id: "channels", items: ["Telegram Mini Apps"] },
 ] as const;
 
 export const PROCESS_STEPS = [
@@ -115,6 +134,12 @@ export interface VentureProduct {
   url: string;
   domainLabel: string;
   screens: readonly [VentureScreen, VentureScreen];
+}
+
+export const VENTURE_IDS = ["safaar", "baito"] as const;
+
+export function isVentureId(value: string): value is VentureProduct["id"] {
+  return (VENTURE_IDS as readonly string[]).includes(value);
 }
 
 export const VENTURES: readonly VentureProduct[] = [

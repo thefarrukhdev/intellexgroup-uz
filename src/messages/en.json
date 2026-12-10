@@ -10,35 +10,32 @@
     "termsDescription": "INTELLEX GROUP LLC terms of use."
   },
   "Navigation": {
-    "home": "Home",
-    "products": "Products",
     "services": "Services",
     "process": "Process",
-    "about": "Company",
     "contact": "Contact",
     "language": "Language",
     "menuOpen": "Menu",
-    "menuClose": "Close"
+    "menuClose": "Close",
+    "work": "Work",
+    "company": "Company",
+    "skip": "Skip to content"
   },
   "Hero": {
-    "eyebrow": "SAMARKAND · UZBEKISTAN · EST. 2024",
-    "titleBefore": "Reliable engineering for ",
-    "titleEmphasis": "digital systems",
-    "titleAfter": " built to scale.",
-    "title": "Reliable engineering for digital systems built to scale.",
-    "description": "We architect high-load web platforms, mobile apps, CRM/ERP workflows, and payment integrations — alongside operating Safaar and Baito.",
+    "eyebrow": "Engineering studio · Samarkand",
+    "lines": [
+      "Software built",
+      "with the discipline",
+      "of geometry."
+    ],
+    "description": "We design, build and operate web platforms, mobile apps and CRM/ERP systems — including our own products, Safaar and Baito.",
     "ctaPrimary": "Discuss a project",
-    "ctaSecondary": "View products",
-    "ecosystemLabel": "CORE STACK & LOCAL ECOSYSTEM INTEGRATIONS"
+    "ctaSecondary": "See the work",
+    "metaEntity": "Entity",
+    "metaFounded": "Founded",
+    "metaLive": "Live products",
+    "readoutLabel": "Girih lattice · WebGL"
   },
   "Products": {
-    "kicker": "01 / PRODUCTS",
-    "titleBefore": "Platforms we engineered ",
-    "titleEmphasis": "and operate",
-    "titleAfter": " daily",
-    "title": "Platforms we engineered and operate",
-    "subtitle": "Not slide decks — two live digital products serving active users in production.",
-    "visit": "Visit site",
     "screens": {
       "home": "Home",
       "catalog": "Catalog",
@@ -58,7 +55,7 @@
     }
   },
   "Services": {
-    "kicker": "02 / SERVICES",
+    "kicker": "Services",
     "title": "Engineering capabilities",
     "subtitle": "Select a discipline to inspect architecture scope, stack, and delivery window.",
     "timelineLabel": "Typical delivery",
@@ -129,7 +126,7 @@
     }
   },
   "Process": {
-    "kicker": "03 / PROCESS",
+    "kicker": "Process",
     "title": "Predictable delivery from contract to launch",
     "subtitle": "Every phase has a clear deliverable, timeline, and formal sign-off.",
     "deliverableLabel": "Phase output",
@@ -179,7 +176,7 @@
     }
   },
   "About": {
-    "kicker": "04 / COMPANY",
+    "kicker": "Company",
     "title": "Independent engineering studio in Samarkand",
     "p1": "INTELLEX GROUP engineers custom enterprise software while building and operating our own commercial platforms, Safaar and Baito.",
     "p2": "We deliver production systems built for real payment rails, high traffic, and formal compliance — never slideware.",
@@ -194,16 +191,6 @@
     "addressLabel": "Address",
     "phoneLabel": "Phone",
     "emailLabel": "Email"
-  },
-  "Partnership": {
-    "kicker": "05 / PARTNERSHIP",
-    "titleBefore": "Ready to ",
-    "titleEmphasis": "architect",
-    "titleAfter": " your project?",
-    "title": "Have a project in mind?",
-    "description": "Write a brief note — we’ll reply with a clear solution and timeline.",
-    "cta": "Contact us",
-    "telegramCta": "Telegram"
   },
   "ContactModal": {
     "title": "Contact",
@@ -250,7 +237,13 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "tinLabel": "TIN",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "tagline": "An engineering studio in Samarkand. Web, mobile and enterprise systems.",
+    "navigate": "Navigate",
+    "contact": "Contact",
+    "legal": "Legal",
+    "language": "Language",
+    "backToTop": "Back to top"
   },
   "LegalPages": {
     "backHome": "Back",
@@ -314,5 +307,148 @@
         }
       ]
     }
+  },
+  "Manifesto": {
+    "kicker": "Approach",
+    "text": "Samarkand's masters raised domes that have stood for six centuries on rules simple enough to draw with a compass and a straightedge. We build software the same way: clear structure, honest materials, and details that hold up under load.",
+    "signature": "The INTELLEX GROUP engineering team"
+  },
+  "Work": {
+    "kicker": "Work",
+    "title": "Platforms we built and run every day",
+    "subtitle": "Not slide decks — real users, real payments, real load.",
+    "caseStudy": "Case study",
+    "visit": "Visit site",
+    "roleLabel": "Role",
+    "stackLabel": "Stack",
+    "scopeLabel": "Scope",
+    "categoryLabel": "Category",
+    "back": "All work",
+    "overview": "Overview",
+    "challenge": "Challenge",
+    "approach": "Approach",
+    "features": "What we built",
+    "architecture": "Architecture",
+    "screens": "Screens",
+    "next": "Next project",
+    "discussTitle": "Need a system like this?",
+    "discussCta": "Let's talk",
+    "items": {
+      "safaar": {
+        "category": "Travel marketplace",
+        "tagline": "Online booking for hotels, cottages and travel services across Uzbekistan.",
+        "role": "Product, design, engineering, operations",
+        "challenge": "Most hotel and cottage owners still run on phone calls and messengers: prices go stale, free rooms are invisible, and payments and receipts are handled by hand. Guests had no trustworthy way to compare and book in one place.",
+        "approach": "We joined catalog, booking, payment and fiscalization into one chain. Owners manage their property from a portal; guests search and compare in three languages and pay through local rails — the receipt goes to Soliq OFD automatically.",
+        "features": [
+          {
+            "title": "Multilingual catalog",
+            "body": "Hotels, cottages and travel services in UZ/RU/EN with filters and comparison."
+          },
+          {
+            "title": "Owner portal",
+            "body": "Owners manage the property, rooms, pricing and availability calendar themselves."
+          },
+          {
+            "title": "Local payments",
+            "body": "Uzum, Payme and Click checkout with idempotent webhooks."
+          },
+          {
+            "title": "Automatic fiscalization",
+            "body": "A Soliq OFD receipt is issued for every payment with no manual work."
+          }
+        ],
+        "architecture": [
+          {
+            "layer": "Client",
+            "tech": "Next.js · SSR/ISR · multilingual SEO"
+          },
+          {
+            "layer": "API",
+            "tech": "NestJS · modular domains · RBAC"
+          },
+          {
+            "layer": "Data",
+            "tech": "PostgreSQL · transactional booking"
+          },
+          {
+            "layer": "Integrations",
+            "tech": "Uzum · Payme · Click · Soliq OFD"
+          }
+        ]
+      },
+      "baito": {
+        "category": "On-demand work",
+        "tagline": "No résumés, no interviews — a fast way to find daily and hourly work.",
+        "role": "Product, design, engineering, operations",
+        "challenge": "The daily and hourly work market lives in Telegram groups and word of mouth: employers don't trust workers, and workers can't see jobs nearby. Résumés and interviews don't fit this market.",
+        "approach": "We put the work on a map and solved trust with documents. Workers verify their profile with an ID, employers post a job, and people see work in their area on the map and respond in a couple of taps.",
+        "features": [
+          {
+            "title": "Live map",
+            "body": "Jobs across 13 regions on a Leaflet map in real time."
+          },
+          {
+            "title": "ID verification",
+            "body": "Worker profiles are verified against a document — trust for employers."
+          },
+          {
+            "title": "14 categories",
+            "body": "Filter by discipline: moving, cleaning, construction and more."
+          },
+          {
+            "title": "Fast matching",
+            "body": "No résumé or interview: post, respond, agree — in minutes."
+          }
+        ],
+        "architecture": [
+          {
+            "layer": "Client",
+            "tech": "React · Leaflet · mobile-first UI"
+          },
+          {
+            "layer": "API",
+            "tech": "FastAPI · async endpoints"
+          },
+          {
+            "layer": "Data",
+            "tech": "PostgreSQL · geospatial queries"
+          },
+          {
+            "layer": "Trust",
+            "tech": "ID verification · moderation"
+          }
+        ]
+      }
+    }
+  },
+  "Stack": {
+    "kicker": "Integrations",
+    "title": "Fluent in local infrastructure",
+    "subtitle": "Payment, tax and accounting systems — integrations proven in production.",
+    "groups": {
+      "platform": "Platform",
+      "payments": "Payments",
+      "fiscal": "Tax",
+      "enterprise": "Accounting",
+      "channels": "Channels"
+    }
+  },
+  "Closing": {
+    "kicker": "Partnership",
+    "lines": [
+      "Let's build the",
+      "next system together."
+    ],
+    "description": "Describe the task in a few lines — within one business day we reply with a clear solution, timeline and estimate.",
+    "cta": "Start a conversation",
+    "telegram": "Telegram",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone"
+  },
+  "NotFound": {
+    "title": "This pattern is unfinished.",
+    "body": "The page you were looking for was not found or has moved.",
+    "home": "Back home"
   }
 }

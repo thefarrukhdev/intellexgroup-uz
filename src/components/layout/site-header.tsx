@@ -1,56 +1,35 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ElementType,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import {
-  Briefcase,
-  ChevronRight,
-  Globe,
-  Info,
-  Layers,
-  Menu,
-  Workflow,
-  X,
-} from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { IntellexLogo } from "@/components/brand/intellex-logo";
 import { useContactModal } from "@/components/providers/contact-modal-provider";
-import { GlideSelect, type GlideSelectOption } from "@/components/ui/glide-select";
+import { scrollToTarget, setSmoothScrollPaused } from "@/components/motion/smooth-scroll";
+import { COMPANY } from "@/config/company";
 import { cn } from "@/lib/utils";
 
-interface NavItem {
-  key: "products" | "services" | "process" | "about";
-  sectionId: string;
-  icon: ElementType;
+const NAV_ITEMS = [
+  { key: "work", sectionId: "work" },
+  { key: "services", sectionId: "services" },
+  { key: "process", sectionId: "process" },
+  { key: "company", sectionId: "company" },
+] as const;
+
+type Tone = "dark" | "light";
+
+/** Reads the tone of whatever section sits under the header bar. */
+function toneUnder(y: number): Tone {
+  const stack = document.elementsFromPoint(window.innerWidth / 2, y);
+  for (const el of stack) {
+    const host = el.closest<HTMLElement>("[data-tone]");
+    if (host && !host.closest("[data-site-header]")) {
+      return host.dataset.tone === "dark" ? "dark" : "light";
+    }
+  }
+  return "light";
 }
-
-const NAV_ITEMS: readonly NavItem[] = [
-  { key: "products", sectionId: "products", icon: Layers },
-  { key: "services", sectionId: "services", icon: Briefcase },
-  { key: "process", sectionId: "process", icon: Workflow },
-  { key: "about", sectionId: "about", icon: Info },
-];
-
-const LOCALE_LABELS: Record<AppLocale, string> = {
-  uz: "O'zbekcha",
-  ru: "Русский",
-  en: "English",
-};
-
-const LOCALE_OPTIONS: readonly GlideSelectOption<AppLocale>[] = routing.locales.map(
-  (loc) => ({
-    value: loc,
-    label: LOCALE_LABELS[loc],
-    tag: loc.toUpperCase(),
-  }),
-);
 
 export function SiteHeader() {
   const t = useTranslations("Navigation");
@@ -59,321 +38,230 @@ export function SiteHeader() {
   const router = useRouter();
   const { openModal } = useContactModal();
 
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [tone, setTone] = useState<Tone>("dark");
+  const [compact, setCompact] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const navPillRef = useRef<HTMLDivElement>(null);
-  const isHomePage = pathname === "/";
-
-  // RAF-gated scroll listener for floating pill state + active section spy
   useEffect(() => {
-    let ticking = false;
-
-    const syncScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      if (pathname === "/") {
-        let current: string | null = null;
-        for (const item of NAV_ITEMS) {
-          const el = document.getElementById(item.sectionId);
-          if (!el) continue;
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 240 && rect.bottom >= 160) {
-            current = item.sectionId;
-            break;
-          }
-        }
-        setActiveSection(current);
-      } else {
-        setActiveSection(null);
-      }
-      ticking = false;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setCompact(y > 24);
+      setHidden(y > 480 && y > lastY.current + 4);
+      if (y < lastY.current - 4 || y <= 480) setHidden(false);
+      lastY.current = y;
+      setTone(toneUnder(28));
     };
-
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(syncScroll);
-        ticking = true;
-      }
+      if (!frame) frame = requestAnimationFrame(sync);
     };
-
-    syncScroll();
+    sync();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [pathname]);
 
-  // Body scroll lock & Escape handler while mobile menu is open
   useEffect(() => {
-    if (!mobileOpen) return;
-    const prevOverflow = document.body.style.overflow;
+    if (!open) return;
+    setSmoothScrollPaused(true);
+    const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const onKeyDown = (event: KeyboardEvent) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMobileOpen(false);
+        setOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
-
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      setSmoothScrollPaused(false);
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
     };
-  }, [mobileOpen]);
+  }, [open]);
 
-  const moveHoverPill = (target: HTMLElement) => {
-    const pill = navPillRef.current;
-    if (!pill) return;
-    pill.style.opacity = "1";
-    pill.style.width = `${target.offsetWidth}px`;
-    pill.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
-  };
-
-  const hideHoverPill = () => {
-    const pill = navPillRef.current;
-    if (!pill) return;
-    pill.style.opacity = "0";
-  };
-
-  const navigateToSection = useCallback(
+  const goTo = useCallback(
     (sectionId: string) => {
-      const wasMobileOpen = mobileOpen;
-      setMobileOpen(false);
-
-      if (!isHomePage) {
+      setOpen(false);
+      if (pathname !== "/") {
         router.push(`/#${sectionId}`);
         return;
       }
-
-      const scroll = () => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-      };
-
-      if (wasMobileOpen) {
-        window.setTimeout(scroll, 180);
-      } else {
-        scroll();
+      const el = document.getElementById(sectionId);
+      if (el) {
+        // Wait for the overlay to release scrolling before moving.
+        requestAnimationFrame(() => scrollToTarget(el, -64));
+        history.replaceState(null, "", `#${sectionId}`);
       }
     },
-    [isHomePage, mobileOpen, router],
+    [pathname, router],
   );
 
-  const switchLocale = (nextLocale: AppLocale) => {
-    setMobileOpen(false);
-    if (nextLocale === locale) return;
-    router.replace(pathname, { locale: nextLocale });
-  };
-
-  const showSolidPill = isScrolled || mobileOpen;
+  const isDark = (tone === "dark" && !open) || open;
 
   return (
     <>
-      {mobileOpen && (
-        <div
-          aria-hidden="true"
-          onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-black/45 transition-opacity md:hidden"
-        />
-      )}
-
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-2.5 pt-2.5 sm:px-4">
-        <header
-          className={cn(
-            "pointer-events-auto w-full max-w-6xl border transition-[border-radius,background-color,border-color,box-shadow,padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            showSolidPill
-              ? cn(
-                  "border-[#eaeaea] bg-white/95 shadow-[0_14px_34px_-12px_rgba(17,17,17,0.14)] backdrop-blur-xl",
-                  mobileOpen
-                    ? "rounded-3xl px-4 py-2.5"
-                    : "rounded-full px-4 py-2 sm:px-5",
-                )
-              : "rounded-full border-transparent bg-transparent px-3 py-2.5 shadow-none sm:px-5",
-          )}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <Link
-              href="/"
-              aria-label="INTELLEX Group"
-              onClick={() => setMobileOpen(false)}
-              className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065bf8]"
-            >
-              <IntellexLogo size="sm" tone="dark" />
-            </Link>
-
-            <nav
-              aria-label="Primary navigation"
-              onMouseLeave={hideHoverPill}
-              className="relative hidden items-center gap-0.5 md:flex"
-            >
-              <div
-                ref={navPillRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-0 h-full rounded-full bg-[#065bf8]/8 opacity-0 transition-[transform,width,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              />
-
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.sectionId;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onMouseEnter={(e) => moveHoverPill(e.currentTarget)}
-                    onFocus={(e) => moveHoverPill(e.currentTarget)}
-                    onBlur={hideHoverPill}
-                    onClick={() => navigateToSection(item.sectionId)}
-                    className={cn(
-                      "relative z-[1] cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
-                      isActive
-                        ? "text-[#065bf8]"
-                        : "text-[#3f3f46] hover:text-[#111111]",
-                    )}
-                  >
-                    {t(item.key)}
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <div className="hidden items-center gap-2 md:flex">
-                <GlideSelect
-                  options={LOCALE_OPTIONS}
-                  value={locale}
-                  onChange={switchLocale}
-                  ariaLabel={t("language")}
-                  triggerLabel={locale.toUpperCase()}
-                  prefixIcon={
-                    <Globe
-                      className="h-3.5 w-3.5 text-[#555555]"
-                      aria-hidden="true"
-                    />
-                  }
-                  align="right"
-                  menuWidth={184}
-                  triggerClassName="!rounded-full !h-9"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => openModal("web")}
-                  className="cursor-pointer rounded-full bg-[#111111] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#065bf8] active:scale-[0.97]"
-                >
-                  {t("contact")}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-label={mobileOpen ? t("menuClose") : t("menuOpen")}
-                aria-expanded={mobileOpen}
-                className={cn(
-                  "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all active:scale-92 md:hidden",
-                  mobileOpen
-                    ? "bg-[#065bf8] text-white shadow-md"
-                    : "bg-[#111111]/6 text-[#111111] hover:bg-[#111111]/10",
-                )}
-              >
-                <span
-                  className={cn(
-                    "transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                    mobileOpen ? "rotate-90" : "rotate-0",
-                  )}
-                >
-                  {mobileOpen ? (
-                    <X className="h-5 w-5" />
-                  ) : (
-                    <Menu className="h-5 w-5" />
-                  )}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <div
-            className={cn(
-              "grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden",
-              mobileOpen
-                ? "grid-rows-[1fr] opacity-100"
-                : "grid-rows-[0fr] opacity-0 pointer-events-none",
-            )}
+      <header
+        data-site-header=""
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color,border-color] duration-500 ease-out-quint",
+          hidden && !open ? "-translate-y-full" : "translate-y-0",
+          isDark ? "text-paper" : "text-ink",
+          compact && !open
+            ? isDark
+              ? "border-b border-[var(--line-dark)] bg-ink/75 backdrop-blur-xl"
+              : "border-b border-[var(--line-light)] bg-paper/80 backdrop-blur-xl"
+            : "border-b border-transparent",
+        )}
+      >
+        <div className="shell flex h-16 items-center justify-between gap-6">
+          <Link
+            href="/"
+            aria-label={`${COMPANY.brandName} ${COMPANY.brandSub}`}
+            onClick={() => setOpen(false)}
+            className="shrink-0"
           >
-            <div className="overflow-hidden">
-              <div className="mt-2.5 flex flex-col gap-1.5 border-t border-[#eaeaea] pb-2 pt-3">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = activeSection === item.sectionId;
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={() => navigateToSection(item.sectionId)}
-                      className={cn(
-                        "flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition-all active:scale-[0.98]",
-                        isActive
-                          ? "border-[#065bf8]/20 bg-[#065bf8]/8 font-bold text-[#065bf8]"
-                          : "border-transparent bg-[#fafafa] font-medium text-[#111111] hover:bg-[#f4f4f5]",
-                      )}
-                    >
-                      <span className="flex items-center gap-3">
-                        <span
-                          className={cn(
-                            "flex h-8 w-8 items-center justify-center rounded-xl",
-                            isActive
-                              ? "bg-[#065bf8]/12 text-[#065bf8]"
-                              : "bg-white text-[#52525b] border border-[#eaeaea]",
-                          )}
-                        >
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span className="text-sm">{t(item.key)}</span>
-                      </span>
+            <IntellexLogo size="sm" tone={isDark ? "light" : "dark"} />
+          </Link>
 
-                      <ChevronRight
-                        className={cn(
-                          "h-4 w-4 shrink-0",
-                          isActive ? "text-[#065bf8]" : "text-[#a1a1aa]",
-                        )}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  );
-                })}
+          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+            {NAV_ITEMS.map((item, index) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => goTo(item.sectionId)}
+                className="group flex cursor-pointer items-baseline gap-1.5 text-[0.8125rem] font-medium"
+              >
+                <span className="font-mono text-[0.625rem] opacity-45">
+                  0{index + 1}
+                </span>
+                <span className="link-draw">{t(item.key)}</span>
+              </button>
+            ))}
+          </nav>
 
-                <div className="mt-1.5 flex items-center justify-between gap-3 rounded-2xl border border-[#eaeaea] bg-[#fafafa] p-2.5">
-                  <GlideSelect
-                    options={LOCALE_OPTIONS}
-                    value={locale}
-                    onChange={switchLocale}
-                    ariaLabel={t("language")}
-                    prefixIcon={
-                      <Globe
-                        className="h-3.5 w-3.5 text-[#555555]"
-                        aria-hidden="true"
-                      />
-                    }
-                    align="left"
-                    placement="auto"
-                    menuWidth={184}
-                    triggerClassName="!rounded-xl !h-9"
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      openModal("web");
-                    }}
-                    className="cursor-pointer rounded-xl bg-[#065bf8] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0047d4]"
-                  >
-                    {t("contact")}
-                  </button>
-                </div>
-              </div>
+          <div className="flex items-center gap-5">
+            <div
+              role="group"
+              aria-label={t("language")}
+              className="hidden items-center gap-3 font-mono text-[0.6875rem] uppercase md:flex"
+            >
+              {routing.locales.map((loc) => (
+                <Link
+                  key={loc}
+                  href={pathname}
+                  locale={loc}
+                  scroll={false}
+                  aria-current={loc === locale ? "true" : undefined}
+                  className={cn(
+                    "transition-opacity",
+                    loc === locale ? "opacity-100" : "opacity-40 hover:opacity-80",
+                  )}
+                >
+                  {loc}
+                </Link>
+              ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() => openModal("web")}
+              className={cn(
+                "hidden h-9 cursor-pointer items-center rounded-full px-4 text-[0.8125rem] font-medium transition-colors md:inline-flex",
+                isDark
+                  ? "bg-paper text-ink hover:bg-lapis-bright hover:text-paper"
+                  : "bg-ink text-paper hover:bg-lapis",
+              )}
+            >
+              {t("contact")}
+            </button>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? t("menuClose") : t("menuOpen")}
+              onClick={() => setOpen((value) => !value)}
+              className="relative flex h-10 w-10 cursor-pointer items-center justify-center md:hidden"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute h-px w-5 bg-current transition-transform duration-500 ease-out-quint",
+                  open ? "rotate-45" : "-translate-y-[4px]",
+                )}
+              />
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute h-px w-5 bg-current transition-transform duration-500 ease-out-quint",
+                  open ? "-rotate-45" : "translate-y-[4px]",
+                )}
+              />
+            </button>
           </div>
-        </header>
+        </div>
+      </header>
+
+      <div
+        id="mobile-menu"
+        data-tone="dark"
+        aria-hidden={!open}
+        inert={!open}
+        className={cn(
+          "fixed inset-0 z-40 flex flex-col bg-ink px-[var(--gutter)] pb-10 pt-24 text-paper transition-[clip-path] duration-700 ease-in-out-quart md:hidden",
+          open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
+        )}
+      >
+        <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-1">
+          {NAV_ITEMS.map((item, index) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => goTo(item.sectionId)}
+              className="flex cursor-pointer items-baseline gap-4 border-b border-[var(--line-dark)] py-4 text-left"
+            >
+              <span className="font-mono text-xs text-stone">0{index + 1}</span>
+              <span className="display text-4xl">{t(item.key)}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex gap-4 font-mono text-xs uppercase">
+            {routing.locales.map((loc) => (
+              <Link
+                key={loc}
+                href={pathname}
+                locale={loc}
+                onClick={() => setOpen(false)}
+                aria-current={loc === locale ? "true" : undefined}
+                className={loc === locale ? "opacity-100" : "opacity-45"}
+              >
+                {loc}
+              </Link>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openModal("web");
+            }}
+            className="h-11 cursor-pointer rounded-full bg-paper px-5 text-sm font-medium text-ink"
+          >
+            {t("contact")}
+          </button>
+        </div>
       </div>
     </>
   );

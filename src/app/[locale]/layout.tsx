@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Manrope } from "next/font/google";
+import { Cormorant_Garamond, JetBrains_Mono, Onest } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -10,12 +10,27 @@ import { ContactModalProvider } from "@/components/providers/contact-modal-provi
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactModal } from "@/components/contact/contact-modal";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
-const fontSans = Manrope({
+const fontSans = Onest({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-onest",
+  display: "swap",
+});
+
+const fontSerif = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -93,6 +108,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const nav = await getTranslations("Navigation");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -113,19 +129,35 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={fontSans.variable}>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable}`}
+    >
       <head>
+        {/* Enables reveal animations only when JS runs; content stays visible without it. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-white text-[#111111]">
+      <body className="flex min-h-screen flex-col bg-paper text-ink">
         <NextIntlClientProvider messages={messages}>
           <ContactModalProvider>
-            <ScrollProgress />
+            <a
+              href="#main"
+              className="sr-only z-[200] rounded-full bg-paper px-4 py-2 text-sm text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            >
+              {nav("skip")}
+            </a>
+            <SmoothScroll />
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main id="main" className="flex-1">
+              {children}
+            </main>
             <SiteFooter />
             <ContactModal />
           </ContactModalProvider>

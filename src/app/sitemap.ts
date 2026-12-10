@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/config/company";
+import { SITE_URL, VENTURE_IDS } from "@/config/company";
 import { routing } from "@/i18n/routing";
 
-const ROUTES = ["", "/faq", "/privacy", "/terms"] as const;
+const ROUTES = [
+  "",
+  ...VENTURE_IDS.map((id) => `/work/${id}`),
+  "/faq",
+  "/privacy",
+  "/terms",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -14,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${SITE_URL}/${locale}${route}`,
         lastModified,
         changeFrequency: route === "" ? "weekly" : "monthly",
-        priority: route === "" ? 1 : 0.6,
+        priority: route === "" ? 1 : route.startsWith("/work/") ? 0.8 : 0.5,
       });
     }
   }

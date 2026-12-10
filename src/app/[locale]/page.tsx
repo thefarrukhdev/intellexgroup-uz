@@ -1,11 +1,12 @@
 import { setRequestLocale } from "next-intl/server";
-import { ArchitecturalBackdrop, BlueprintSeam } from "@/components/ui/architectural-backdrop";
 import { HeroSection } from "@/components/sections/hero-section";
-import { ProductsSection } from "@/components/sections/products-section";
+import { ManifestoSection } from "@/components/sections/manifesto-section";
+import { WorkSection } from "@/components/sections/work-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { ProcessSection } from "@/components/sections/process-section";
-import { AboutSection } from "@/components/sections/about-section";
-import { PartnershipSection } from "@/components/sections/partnership-section";
+import { StackSection } from "@/components/sections/stack-section";
+import { CompanySection } from "@/components/sections/company-section";
+import { ClosingSection } from "@/components/sections/closing-section";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -16,18 +17,15 @@ export default async function HomePage({ params }: HomePageProps) {
   setRequestLocale(locale);
 
   return (
-    <ArchitecturalBackdrop>
+    <>
       <HeroSection />
-      <BlueprintSeam />
-      <ProductsSection />
-      <BlueprintSeam />
+      <ManifestoSection />
+      <WorkSection />
       <ServicesSection />
-      <BlueprintSeam />
       <ProcessSection />
-      <BlueprintSeam />
-      <AboutSection />
-      <BlueprintSeam />
-      <PartnershipSection />
-    </ArchitecturalBackdrop>
+      <StackSection />
+      <CompanySection />
+      <ClosingSection />
+    </>
   );
 }

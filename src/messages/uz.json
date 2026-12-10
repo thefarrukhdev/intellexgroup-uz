@@ -10,35 +10,32 @@
     "termsDescription": "INTELLEX GROUP MChJ xizmatlaridan foydalanish shartlari."
   },
   "Navigation": {
-    "home": "Bosh sahifa",
-    "products": "Mahsulotlar",
     "services": "Xizmatlar",
     "process": "Jarayon",
-    "about": "Kompaniya",
     "contact": "Bog'lanish",
     "language": "Til",
     "menuOpen": "Menyu",
-    "menuClose": "Yopish"
+    "menuClose": "Yopish",
+    "work": "Ishlar",
+    "company": "Kompaniya",
+    "skip": "Asosiy kontentga o‘tish"
   },
   "Hero": {
-    "eyebrow": "SAMARQAND · O'ZBEKISTON · EST. 2024",
-    "titleBefore": "Biznes uchun ishonchli ",
-    "titleEmphasis": "raqamli tizimlar",
-    "titleAfter": " muhandisligi.",
-    "title": "Biznes uchun ishonchli raqamli tizimlar muhandisligi.",
-    "description": "Yuqori yuklamali veb-platformalar, mobil ilovalar, CRM/ERP va to'lov integratsiyalarini loyihalaymiz. Safaar va Baito platformalari muallifi.",
+    "eyebrow": "Muhandislik studiyasi · Samarqand",
+    "lines": [
+      "Dasturiy tizimlar —",
+      "geometriya",
+      "intizomi bilan."
+    ],
+    "description": "Veb-platformalar, mobil ilovalar va CRM/ERP tizimlarini loyihalaymiz, quramiz va yuritamiz. O'zimizning Safaar va Baito mahsulotlarimiz ham shular qatorida.",
     "ctaPrimary": "Loyihani muhokama qilish",
-    "ctaSecondary": "Mahsulotlar",
-    "ecosystemLabel": "TEXNOLOGIK STEK VA MAHALLIY INTEGRATSIYALAR"
+    "ctaSecondary": "Ishlarni ko'rish",
+    "metaEntity": "Tashkilot",
+    "metaFounded": "Asos solingan",
+    "metaLive": "Ishlab turgan mahsulotlar",
+    "readoutLabel": "Girih panjarasi · WebGL"
   },
   "Products": {
-    "kicker": "01 / MAHSULOTLAR",
-    "titleBefore": "O'zimiz yaratgan ",
-    "titleEmphasis": "va boshqarayotgan",
-    "titleAfter": " tizimlar",
-    "title": "O'zimiz yaratgan va boshqarayotgan tizimlar",
-    "subtitle": "Nazariy loyihalar emas — har kuni real foydalanuvchilar bilan ishlayotgan ikki platforma.",
-    "visit": "Saytni ochish",
     "screens": {
       "home": "Asosiy",
       "catalog": "Katalog",
@@ -58,7 +55,7 @@
     }
   },
   "Services": {
-    "kicker": "02 / XIZMATLAR",
+    "kicker": "Xizmatlar",
     "title": "Muhandislik yo'nalishlari",
     "subtitle": "Yo'nalishni tanlang — tarkibiy rejani va muddatni ko'ring.",
     "timelineLabel": "O'rtacha muddat",
@@ -129,7 +126,7 @@
     }
   },
   "Process": {
-    "kicker": "03 / ISH JARAYONI",
+    "kicker": "Ish jarayoni",
     "title": "Shartnomadan relizgacha aniq tartib",
     "subtitle": "Har bir bosqich hujjatlashtiriladi, muddat va natija oldindan kelishiladi.",
     "deliverableLabel": "Bosqich natijasi",
@@ -179,7 +176,7 @@
     }
   },
   "About": {
-    "kicker": "04 / KOMPANIYA",
+    "kicker": "Kompaniya",
     "title": "Samarqanddagi mustaqil muhandislik jamoasi",
     "p1": "INTELLEX GROUP — buyurtma asosida biznes dasturlari yaratish bilan birga, o'zining Safaar va Baito mahsulotlarini ishlab chiqib boshqarayotgan texnologik kompaniya.",
     "p2": "Biz chiroyli slaydlar emas, real to'lov, yuklama va soliq integratsiyalari bilan ishlaydigan barqaror tizimlar topshiramiz.",
@@ -194,16 +191,6 @@
     "addressLabel": "Manzil",
     "phoneLabel": "Telefon",
     "emailLabel": "Email"
-  },
-  "Partnership": {
-    "kicker": "05 / HAMKORLIK",
-    "titleBefore": "Loyihangizni ",
-    "titleEmphasis": "muhokama",
-    "titleAfter": " qilamizmi?",
-    "title": "Loyihangizni muhokama qilamizmi?",
-    "description": "Qisqacha yozing — texnik yechim va muddat bo'yicha javob beramiz.",
-    "cta": "Bog'lanish",
-    "telegramCta": "Telegram"
   },
   "ContactModal": {
     "title": "Bog'lanish",
@@ -250,7 +237,13 @@
     "terms": "Shartlar",
     "privacy": "Maxfiylik",
     "tinLabel": "STIR",
-    "rights": "Barcha huquqlar himoyalangan."
+    "rights": "Barcha huquqlar himoyalangan.",
+    "tagline": "Samarqanddagi muhandislik studiyasi. Veb, mobil va korporativ tizimlar.",
+    "navigate": "Sahifalar",
+    "contact": "Aloqa",
+    "legal": "Huquqiy",
+    "language": "Til",
+    "backToTop": "Yuqoriga"
   },
   "LegalPages": {
     "backHome": "Orqaga",
@@ -314,5 +307,148 @@
         }
       ]
     }
+  },
+  "Manifesto": {
+    "kicker": "Yondashuv",
+    "text": "Samarqand ustalari olti asrdan beri turgan gumbazlarni sirkul va chizg'ich bilan chizsa bo'ladigan oddiy qoidalar asosida qurishgan. Biz dasturiy ta'minotni xuddi shunday quramiz: aniq tuzilma, halol material va yuk ostida ham buzilmaydigan detallar.",
+    "signature": "INTELLEX GROUP muhandislik jamoasi"
+  },
+  "Work": {
+    "kicker": "Ishlar",
+    "title": "O'zimiz qurgan va har kuni yuritadigan platformalar",
+    "subtitle": "Taqdimot emas — real foydalanuvchilar, real to'lovlar, real yuklama.",
+    "caseStudy": "Case study",
+    "visit": "Saytni ochish",
+    "roleLabel": "Rol",
+    "stackLabel": "Stack",
+    "scopeLabel": "Qamrov",
+    "categoryLabel": "Yo'nalish",
+    "back": "Barcha ishlar",
+    "overview": "Umumiy ma'lumot",
+    "challenge": "Vazifa",
+    "approach": "Yondashuv",
+    "features": "Nima qurildi",
+    "architecture": "Arxitektura",
+    "screens": "Ekranlar",
+    "next": "Keyingi loyiha",
+    "discussTitle": "Shunga o'xshash tizim kerakmi?",
+    "discussCta": "Muhokama qilamiz",
+    "items": {
+      "safaar": {
+        "category": "Turizm marketpleysi",
+        "tagline": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish.",
+        "role": "Mahsulot, dizayn, muhandislik, yuritish",
+        "challenge": "Mehmonxona va dacha egalarining aksariyati hali ham telefon va messenjer orqali ishlaydi: narxlar eskiradi, bo'sh xonalar ko'rinmaydi, to'lov va chek qo'lda rasmiylashtiriladi. Mehmon uchun esa ishonchli, bir joyda solishtirib band qilish imkoni yo'q edi.",
+        "approach": "Biz katalog, band qilish, to'lov va fiskallashtirishni bitta zanjirga birlashtirdik. Egalar o'z kabinetidan obyektni boshqaradi, mehmon esa uch tilda qidiradi, solishtiradi va mahalliy to'lov tizimlari orqali to'laydi — chek avtomatik ravishda Soliq OFD'ga yuboriladi.",
+        "features": [
+          {
+            "title": "Ko'p tilli katalog",
+            "body": "Mehmonxona, dacha va turistik xizmatlar UZ/RU/EN tillarida, filtrlash va solishtirish bilan."
+          },
+          {
+            "title": "Egalar kabineti",
+            "body": "Obyekt, xonalar, narx va bandlik kalendarini egasi o'zi boshqaradi."
+          },
+          {
+            "title": "Mahalliy to'lovlar",
+            "body": "Uzum, Payme va Click orqali to'lov, idempotent webhook'lar bilan."
+          },
+          {
+            "title": "Avtomatik fiskallashtirish",
+            "body": "Har bir to'lov uchun Soliq OFD cheki qo'l mehnatisiz shakllanadi."
+          }
+        ],
+        "architecture": [
+          {
+            "layer": "Klient",
+            "tech": "Next.js · SSR/ISR · ko'p tilli SEO"
+          },
+          {
+            "layer": "API",
+            "tech": "NestJS · modulli domenlar · RBAC"
+          },
+          {
+            "layer": "Ma'lumotlar",
+            "tech": "PostgreSQL · tranzaksion bandlik"
+          },
+          {
+            "layer": "Integratsiyalar",
+            "tech": "Uzum · Payme · Click · Soliq OFD"
+          }
+        ]
+      },
+      "baito": {
+        "category": "Kunlik ish platformasi",
+        "tagline": "Rezyume va suhbatsiz — kunlik va soatbay ish topish uchun tezkor platforma.",
+        "role": "Mahsulot, dizayn, muhandislik, yuritish",
+        "challenge": "Kunlik va soatbay ish bozori asosan Telegram guruhlari va og'zaki tavsiyalarda: ish beruvchi ijrochiga ishonmaydi, ijrochi esa yaqin atrofdagi ishlarni ko'rmaydi. Rezyume va suhbat bu bozorga to'g'ri kelmaydi.",
+        "approach": "Biz ishni xaritaga chiqardik va ishonchni hujjat orqali hal qildik. Ijrochi profilini ID bilan tasdiqlaydi, ish beruvchi e'lon joylaydi, odamlar esa xaritada o'z hududidagi ishlarni ko'radi va bir necha bosishda javob beradi.",
+        "features": [
+          {
+            "title": "Jonli xarita",
+            "body": "Leaflet asosidagi xaritada 13 hududdagi ishlar real vaqtda ko'rinadi."
+          },
+          {
+            "title": "ID tasdiqlash",
+            "body": "Ijrochi profili hujjat asosida tasdiqlanadi — ish beruvchi uchun ishonch."
+          },
+          {
+            "title": "14 yo'nalish",
+            "body": "Kategoriyalar bo'yicha filtr: yuk tashish, tozalash, qurilish va boshqalar."
+          },
+          {
+            "title": "Tezkor moslash",
+            "body": "Rezyume va suhbatsiz: e'lon, javob, kelishuv — bir necha daqiqada."
+          }
+        ],
+        "architecture": [
+          {
+            "layer": "Klient",
+            "tech": "React · Leaflet · mobil-birinchi interfeys"
+          },
+          {
+            "layer": "API",
+            "tech": "FastAPI · asinxron endpoint'lar"
+          },
+          {
+            "layer": "Ma'lumotlar",
+            "tech": "PostgreSQL · geofazoviy so'rovlar"
+          },
+          {
+            "layer": "Ishonch",
+            "tech": "ID tasdiqlash · moderatsiya"
+          }
+        ]
+      }
+    }
+  },
+  "Stack": {
+    "kicker": "Integratsiyalar",
+    "title": "Mahalliy infratuzilma bilan ishlashni bilamiz",
+    "subtitle": "To'lov, soliq va buxgalteriya tizimlari bilan ishlab chiqarishda sinalgan integratsiyalar.",
+    "groups": {
+      "platform": "Platforma",
+      "payments": "To'lovlar",
+      "fiscal": "Soliq",
+      "enterprise": "Korporativ",
+      "channels": "Kanallar"
+    }
+  },
+  "Closing": {
+    "kicker": "Hamkorlik",
+    "lines": [
+      "Keyingi tizimni",
+      "birga quramiz."
+    ],
+    "description": "Vazifani qisqacha yozing — bir ish kuni ichida aniq yechim, muddat va smeta bilan javob beramiz.",
+    "cta": "Murojaat qoldirish",
+    "telegram": "Telegram",
+    "emailLabel": "Email",
+    "phoneLabel": "Telefon"
+  },
+  "NotFound": {
+    "title": "Bu naqsh tugallanmagan.",
+    "body": "Siz qidirgan sahifa topilmadi yoki ko'chirilgan.",
+    "home": "Bosh sahifaga"
   }
 }

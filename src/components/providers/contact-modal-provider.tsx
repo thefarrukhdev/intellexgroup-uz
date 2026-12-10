@@ -4,10 +4,12 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
 import type { ServiceTopic } from "@/lib/contact-schema";
+import { setSmoothScrollPaused } from "@/components/motion/smooth-scroll";
 
 interface ContactModalContextValue {
   isOpen: boolean;
@@ -32,6 +34,13 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
   const closeModal = useCallback(() => {
     setIsOpen(false);
   }, []);
+
+  // Inertial scrolling must not move the page behind an open dialog.
+  useEffect(() => {
+    if (!isOpen) return;
+    setSmoothScrollPaused(true);
+    return () => setSmoothScrollPaused(false);
+  }, [isOpen]);
 
   return (
     <ContactModalContext.Provider

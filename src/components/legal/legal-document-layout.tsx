@@ -21,33 +21,33 @@ export function LegalDocumentLayout({
   const t = useTranslations("LegalPages");
 
   return (
-    <section className="bg-white pb-16 pt-28 text-[#111111] sm:pb-24 sm:pt-32">
+    <section data-tone="light" className="bg-paper pb-16 pt-28 text-ink sm:pb-24 sm:pt-36">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#555555] hover:text-[#111111]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-dark hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{t("backHome")}</span>
         </Link>
 
         <div className="mt-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#065bf8]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-lapis">
             {badge}
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             {title}
           </h1>
-          <p className="mt-2 text-xs text-[#888888]">{t("lastUpdated")}</p>
+          <p className="mt-2 text-xs text-stone">{t("lastUpdated")}</p>
         </div>
 
-        <div className="mt-10 divide-y divide-[#eaeaea] border-t border-[#eaeaea]">
+        <div className="mt-10 divide-y divide-ink/10 border-t border-ink/10">
           {sections.map((section) => (
             <article key={section.heading} className="py-6">
-              <h2 className="text-base font-semibold text-[#111111] sm:text-lg">
+              <h2 className="text-base font-semibold text-ink sm:text-lg">
                 {section.heading}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#555555] sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-stone-dark sm:text-base">
                 {section.body}
               </p>
             </article>

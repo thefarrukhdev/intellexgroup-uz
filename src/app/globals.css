@@ -1,88 +1,299 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* Tokens: ink (lacquer black) · paper (ganch plaster) · lapis (lojuvard) */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-ink: #0a0b0e;
+  --color-ink-2: #121419;
+  --color-ink-3: #1b1e25;
+  --color-paper: #f4f1ea;
+  --color-paper-2: #ebe6db;
+  --color-stone: #8a857a;
+  --color-stone-dark: #5b5750;
+  --color-lapis: #2347d8;
+  --color-lapis-bright: #4c6dff;
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
 :root {
-  --bg: #ffffff;
-  --surface: #fafafa;
-  --ink: #111111;
-  --ink-muted: #555555;
-  --ink-subtle: #888888;
-  --line: #eaeaea;
-  --brand: #065bf8;
-  --brand-hover: #0047d4;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --line-dark: rgb(244 241 234 / 0.1);
+  --line-light: rgb(10 11 14 / 0.1);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    background-color: var(--bg);
-    color: var(--ink);
+    font-family: var(--font-sans);
+    background-color: var(--color-ink);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--ink);
+    background-color: var(--color-paper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: rgba(6, 91, 248, 0.14);
-    color: var(--ink);
+    background-color: var(--color-lapis);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lapis-bright);
+    outline-offset: 3px;
   }
 }
 
-.reveal-item {
+/* ------------------------------------------------------------------ */
+/* Layout primitives                                                   */
+/* ------------------------------------------------------------------ */
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Underline that draws on hover. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 420ms var(--ease-out-quint);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reveal on enter (IntersectionObserver, see components/ui/reveal)    */
+/* ------------------------------------------------------------------ */
+
+/* Hidden states apply only when JS runs (html.js), so no-JS visitors and
+   crawlers always get visible content. */
+.js .reveal-item {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 28px, 0);
   transition:
-    opacity 620ms var(--ease-out),
-    transform 680ms var(--ease-out),
-    filter 620ms var(--ease-out);
-  will-change: opacity, transform;
+    opacity 900ms var(--ease-out-quint),
+    transform 1100ms var(--ease-out-quint),
+    clip-path 1100ms var(--ease-out-quint);
 }
 
-.reveal-item[data-variant="blur"] {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  filter: blur(5px);
-}
-
-.reveal-item[data-variant="scale"] {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.965);
-}
-
-.reveal-item.is-visible {
+.js .reveal-item[data-variant="mask"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
+  transform: none;
+  clip-path: inset(0 0 100% 0);
 }
+
+.js .reveal-item[data-variant="fade"] {
+  transform: none;
+}
+
+.js .reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Split headline: each line rises out of its own mask. */
+.split-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-line > span {
+  display: block;
+}
+
+.js .split-line > span {
+  transform: translate3d(0, 105%, 0);
+  transition: transform 1200ms var(--ease-out-quint);
+  transition-delay: calc(var(--line, 0) * 90ms + var(--delay, 0ms));
+}
+
+.js .is-visible .split-line > span,
+.js .split-line.is-visible > span {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll-driven enhancements (progressive: static where unsupported)  */
+/* ------------------------------------------------------------------ */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Manifesto: words light up as the paragraph crosses the viewport. */
+    .scrub-words {
+      view-timeline-name: --scrub;
+    }
+    .scrub-words .w {
+      opacity: 0.16;
+      animation: word-on linear both;
+      animation-timeline: --scrub;
+      animation-range: cover calc(18% + var(--p) * 42%) cover calc(22% + var(--p) * 42%);
+    }
+
+    /* Screens: clip open as they enter. */
+    .scrub-open {
+      animation: clip-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    /* Lapis rule that fills across the process timeline. */
+    .scrub-rule {
+      transform-origin: left center;
+      animation: rule-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+
+    /* Slow parallax drift for imagery. */
+    .scrub-drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes word-on {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes clip-open {
+  from {
+    clip-path: inset(9% 7% 9% 7% round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes rule-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 6%, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(0, -6%, 0) scale(1.06);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Smooth scroll (Lenis)                                               */
+/* ------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ------------------------------------------------------------------ */
+/* Route transitions (React <ViewTransition>)                          */
+/* ------------------------------------------------------------------ */
+
+::view-transition-group(.morph) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-in-out-quart);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  40% {
+    filter: blur(2px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal-item {
+  .js .reveal-item,
+  .js .split-line > span {
     opacity: 1;
     transform: none;
-    filter: none;
+    clip-path: none;
     transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
 /* ReactBits GlideSelect micro-interaction */
 .glide-select {
-  --gs-surface: #ffffff;
-  --gs-surface-hover: #fafafa;
-  --gs-highlight: #f3f4f6;
-  --gs-border: #eaeaea;
-  --gs-border-hover: #d4d4d4;
-  --gs-text: #111111;
-  --gs-muted: #71717a;
-  --gs-accent: #065bf8;
+  --gs-surface: #fbfaf6;
+  --gs-surface-hover: #f4f1ea;
+  --gs-highlight: #ebe6db;
+  --gs-border: rgb(10 11 14 / 0.12);
+  --gs-border-hover: rgb(10 11 14 / 0.28);
+  --gs-text: #0a0b0e;
+  --gs-muted: #5b5750;
+  --gs-accent: #2347d8;
   --gs-shadow: 0 12px 32px -8px rgba(17, 17, 17, 0.1), 0 4px 10px -4px rgba(17, 17, 17, 0.05);
   --gs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gs-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
@@ -331,402 +542,3 @@
   }
 }
 
-/* ReactBits RubberSegment micro-interaction (light minimalism) */
-.rubber-segment {
-  --rs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: auto;
-  align-items: center;
-  padding: 3px;
-  border-radius: 8px;
-  background: #f3f4f6;
-  border: 1px solid #eaeaea;
-  user-select: none;
-  touch-action: pan-y;
-}
-
-.rubber-segment__thumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 0;
-  border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid rgba(17, 17, 17, 0.06);
-  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, width;
-}
-
-.rubber-segment__thumb[data-ready="true"] {
-  opacity: 1;
-  transition:
-    transform 260ms var(--rs-ease-out),
-    width 220ms var(--rs-ease-out);
-}
-
-.rubber-segment__thumb[data-dragging="true"] {
-  transition: none;
-}
-
-.rubber-segment__item {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 500;
-  color: #71717a;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    color 160ms var(--rs-ease-out),
-    transform 120ms var(--rs-ease-out);
-}
-
-.rubber-segment__item:hover {
-  color: #111111;
-}
-
-.rubber-segment__item[aria-checked="true"] {
-  color: #111111;
-  font-weight: 600;
-  cursor: grab;
-}
-
-.rubber-segment[data-dragging="true"],
-.rubber-segment[data-dragging="true"] .rubber-segment__item {
-  cursor: grabbing;
-}
-
-.rubber-segment__item[data-pressed="true"] {
-  transform: scale(0.96);
-}
-
-/* ReactBits SpotlightCard (light minimalism) */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #eaeaea;
-  background: #fafafa;
-  transition: border-color 220ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.spotlight-card:hover {
-  border-color: #d4d4d4;
-}
-
-.spotlight-card__edge,
-.spotlight-card__sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.spotlight-card[data-active="true"] .spotlight-card__edge,
-.spotlight-card[data-active="true"] .spotlight-card__sheen {
-  opacity: 1;
-}
-
-.spotlight-card__sheen {
-  z-index: 2;
-  background: radial-gradient(
-    260px circle at var(--sc-x, 50%) var(--sc-y, 50%),
-    rgba(6, 91, 248, 0.045),
-    transparent 70%
-  );
-}
-
-.spotlight-card__edge {
-  z-index: 3;
-  padding: 1px;
-  border-radius: inherit;
-  background: radial-gradient(
-    220px circle at var(--sc-x, 50%) var(--sc-y, 50%),
-    rgba(6, 91, 248, 0.28),
-    transparent 65%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-/* ReactBits-style Gliding Highlight for Service Rows */
-.glide-list {
-  position: relative;
-}
-
-.glide-list__pill {
-  position: absolute;
-  left: -12px;
-  right: -12px;
-  top: 0;
-  border-radius: 10px;
-  background: #fafafa;
-  pointer-events: none;
-  opacity: 0;
-  transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  will-change: transform, height, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rubber-segment__thumb,
-  .rubber-segment__item,
-  .spotlight-card,
-  .spotlight-card__edge,
-  .spotlight-card__sheen,
-  .glide-list__pill {
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ReactBits LogoLoop (light minimalism) */
-.logo-loop {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-.logo-loop__track {
-  display: flex;
-  width: max-content;
-  animation: logo-loop-scroll 34s linear infinite;
-}
-
-.logo-loop:hover .logo-loop__track {
-  animation-play-state: paused;
-}
-
-.logo-loop__group {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  padding-right: 2.5rem;
-  margin: 0;
-  list-style: none;
-  flex-shrink: 0;
-}
-
-.logo-loop__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 2.5rem;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #52525b;
-  white-space: nowrap;
-  user-select: none;
-}
-
-@keyframes logo-loop-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.panel-swap {
-  animation: panel-swap-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@keyframes panel-swap-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-    filter: blur(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-loop__track {
-    animation: none;
-  }
-  .panel-swap {
-    animation: none;
-  }
-}
-
-/* Enforce single-font typographic system (Manrope across UI, code, and tabular metrics) */
-.font-mono,
-code,
-pre {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Dark tone modifier for RubberSegment */
-.rubber-segment[data-tone="dark"] {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.rubber-segment[data-tone="dark"] .rubber-segment__thumb {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-.rubber-segment[data-tone="dark"] .rubber-segment__item {
-  color: #a1a1aa;
-}
-
-.rubber-segment[data-tone="dark"] .rubber-segment__item:hover,
-.rubber-segment[data-tone="dark"] .rubber-segment__item[aria-checked="true"] {
-  color: #ffffff;
-}
-
-/* ReactBits TiltedCard (spring perspective + specular sheen) */
-.tilted-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid #eaeaea;
-  background: #ffffff;
-  box-shadow:
-    0 24px 50px -18px rgba(17, 17, 17, 0.14),
-    0 6px 16px -8px rgba(17, 17, 17, 0.06);
-  transform-style: preserve-3d;
-  transform: rotateX(var(--tc-rx, 0deg)) rotateY(var(--tc-ry, 0deg)) scale(var(--tc-scale, 1));
-  transition:
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.tilted-card[data-active="true"] {
-  transition:
-    transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.tilted-card[data-tone="dark"] {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: #111114;
-  box-shadow:
-    0 28px 60px -20px rgba(0, 0, 0, 0.75),
-    0 8px 20px -10px rgba(0, 0, 0, 0.45);
-}
-
-.tilted-card[data-tone="dark"]:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.tilted-card__glare {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    360px circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
-    rgba(255, 255, 255, 0.35),
-    transparent 60%
-  );
-  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.tilted-card[data-tone="dark"] .tilted-card__glare {
-  background: radial-gradient(
-    380px circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
-    rgba(255, 255, 255, 0.08),
-    transparent 60%
-  );
-}
-
-.tilted-card[data-active="true"] .tilted-card__glare {
-  opacity: 1;
-}
-
-/* ReactBits StarBorder orbital perimeter highlight */
-.star-border {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 0;
-  border-radius: var(--sb-radius, 8px);
-  background: var(--sb-surface, #ffffff);
-  color: var(--sb-text, #111111);
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.star-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--sb-thickness, 1px) var(--sb-track, #eaeaea);
-  pointer-events: none;
-}
-
-.star-border:active {
-  transform: scale(0.98);
-}
-
-.star-border:focus-visible {
-  outline: 2px solid #065bf8;
-  outline-offset: 2px;
-}
-
-.star-border__light {
-  position: absolute;
-  top: -48px;
-  left: -48px;
-  z-index: -1;
-  width: calc(100% + 96px);
-  height: calc(100% + 96px);
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tilted-card,
-  .tilted-card__glare,
-  .star-border {
-    transition-duration: 0.01ms !important;
-    transform: none !important;
-  }
-}

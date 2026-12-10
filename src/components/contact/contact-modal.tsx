@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 
 const fieldControlClass = (hasError: boolean) =>
   cn(
-    "w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors focus:border-[#065bf8]",
-    hasError ? "border-red-500" : "border-[#eaeaea]",
+    "w-full rounded-lg border bg-paper px-3 py-2 text-sm text-ink outline-none transition-colors focus:border-lapis",
+    hasError ? "border-red-500" : "border-ink/10",
   );
 
 export function ContactModal() {
@@ -138,6 +138,7 @@ export function ContactModal() {
   return (
     <div
       role="dialog"
+      data-lenis-prevent=""
       aria-modal="true"
       aria-labelledby="contact-modal-title"
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
@@ -148,12 +149,12 @@ export function ContactModal() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-xl border border-[#eaeaea] bg-white p-6 text-[#111111] shadow-xl sm:p-7">
+      <div className="relative z-10 w-full max-w-md rounded-xl border border-ink/10 bg-paper p-6 text-ink shadow-xl sm:p-7">
         <button
           type="button"
           onClick={handleClose}
           aria-label={t("close")}
-          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md text-[#888888] transition-colors hover:bg-[#fafafa] hover:text-[#111111]"
+          className="cursor-pointer absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-md text-stone transition-colors hover:bg-paper-2 hover:text-ink"
         >
           <X className="h-4 w-4" />
         </button>
@@ -165,15 +166,15 @@ export function ContactModal() {
             </div>
             <h3
               id="contact-modal-title"
-              className="mt-4 text-xl font-bold text-[#111111]"
+              className="mt-4 text-xl font-bold text-ink"
             >
               {t("successTitle")}
             </h3>
-            <p className="mt-2 text-sm text-[#555555]">{t("successDesc")}</p>
+            <p className="mt-2 text-sm text-stone-dark">{t("successDesc")}</p>
             <button
               type="button"
               onClick={handleClose}
-              className="cursor-pointer mt-6 inline-flex rounded-lg bg-[#111111] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#065bf8]"
+              className="cursor-pointer mt-6 inline-flex rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-lapis"
             >
               {t("close")}
             </button>
@@ -183,11 +184,11 @@ export function ContactModal() {
             <div className="pr-8">
               <h3
                 id="contact-modal-title"
-                className="text-xl font-bold tracking-tight text-[#111111]"
+                className="text-xl font-bold tracking-tight text-ink"
               >
                 {t("title")}
               </h3>
-              <p className="mt-1 text-sm text-[#555555]">{t("description")}</p>
+              <p className="mt-1 text-sm text-stone-dark">{t("description")}</p>
             </div>
 
             <form
@@ -208,7 +209,7 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1 block text-xs font-medium text-[#111111]"
+                    className="mb-1 block text-xs font-medium text-ink"
                   >
                     {t("nameLabel")}
                   </label>
@@ -230,7 +231,7 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="mb-1 block text-xs font-medium text-[#111111]"
+                    className="mb-1 block text-xs font-medium text-ink"
                   >
                     {t("phoneLabel")}
                   </label>
@@ -254,10 +255,10 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1 block text-xs font-medium text-[#111111]"
+                    className="mb-1 block text-xs font-medium text-ink"
                   >
                     {t("emailLabel")}{" "}
-                    <span className="font-normal text-[#888888]">
+                    <span className="font-normal text-stone">
                       {t("optional")}
                     </span>
                   </label>
@@ -279,7 +280,7 @@ export function ContactModal() {
                 <div>
                   <label
                     htmlFor="contact-topic"
-                    className="mb-1 block text-xs font-medium text-[#111111]"
+                    className="mb-1 block text-xs font-medium text-ink"
                   >
                     {t("topicLabel")}
                   </label>
@@ -301,7 +302,7 @@ export function ContactModal() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1 block text-xs font-medium text-[#111111]"
+                  className="mb-1 block text-xs font-medium text-ink"
                 >
                   {t("messageLabel")}
                 </label>
@@ -328,7 +329,7 @@ export function ContactModal() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#065bf8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047d4] disabled:opacity-60"
+                className="cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-lapis px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>

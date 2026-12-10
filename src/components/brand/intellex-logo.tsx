@@ -24,10 +24,7 @@ export function IntellexLogo({
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <span
-        className={cn(
-          "relative block shrink-0",
-          isLightText && "brightness-125 drop-shadow-[0_0_10px_rgba(96,165,250,0.4)]",
-        )}
+        className="relative block shrink-0"
         style={{ width: dims.img, height: dims.img }}
       >
         <IntellexGlobe variant="mark" />
@@ -36,12 +33,12 @@ export function IntellexLogo({
         <span
           className={cn(
             dims.wordmark,
-            "font-extrabold tracking-[0.15em] leading-none mt-0.5",
-            isLightText ? "text-white" : "text-[#0d0f14]"
+            "font-semibold tracking-[0.15em] leading-none mt-0.5",
+            isLightText ? "text-paper" : "text-ink"
           )}
         >
           INTELLE
-          <span className={isLightText ? "text-[#3b82f6]" : "text-[#065bf8]"}>
+          <span className={isLightText ? "text-lapis-bright" : "text-lapis"}>
             X
           </span>
         </span>
@@ -49,15 +46,15 @@ export function IntellexLogo({
           <span
             className={cn(
               "h-[1.5px] flex-1",
-              isLightText ? "bg-white/80" : "bg-[#0d0f14]"
+              isLightText ? "bg-paper/80" : "bg-ink"
             )}
             aria-hidden="true"
           />
           <span
             className={cn(
               dims.sub,
-              "font-bold tracking-[0.4em] leading-none",
-              isLightText ? "text-white/90" : "text-[#0d0f14]"
+              "font-medium tracking-[0.4em] leading-none",
+              isLightText ? "text-paper/90" : "text-ink"
             )}
           >
             GROUP
@@ -65,7 +62,7 @@ export function IntellexLogo({
           <span
             className={cn(
               "h-[1.5px] flex-1",
-              isLightText ? "bg-white/80" : "bg-[#0d0f14]"
+              isLightText ? "bg-paper/80" : "bg-ink"
             )}
             aria-hidden="true"
           />

@@ -1,199 +1,120 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRight, Check, Terminal } from "lucide-react";
-import { SERVICES, type ServiceItem } from "@/config/company";
-import { Magnet } from "@/components/ui/magnet";
-import { ParallaxLayer } from "@/components/ui/parallax";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { SERVICES } from "@/config/company";
 import { useContactModal } from "@/components/providers/contact-modal-provider";
+import { SplitLines } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 export function ServicesSection() {
   const t = useTranslations("Services");
   const { openModal } = useContactModal();
-  const listRef = useRef<HTMLDivElement>(null);
-  const pillRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState<ServiceItem["id"]>(SERVICES[0].id);
-
-  const selected =
-    SERVICES.find((service) => service.id === activeId) ?? SERVICES[0];
-
-  const moveHighlight = (row: HTMLButtonElement) => {
-    const pill = pillRef.current;
-    const list = listRef.current;
-    if (!pill || !list) return;
-    const listRect = list.getBoundingClientRect();
-    const rowRect = row.getBoundingClientRect();
-    pill.style.opacity = "1";
-    pill.style.height = `${rowRect.height}px`;
-    pill.style.transform = `translate3d(0, ${rowRect.top - listRect.top}px, 0)`;
-  };
-
-  const clearHighlight = () => {
-    const pill = pillRef.current;
-    if (!pill) return;
-    pill.style.opacity = "0";
-  };
+  const [openId, setOpenId] = useState<string | null>(SERVICES[0].id);
+  const baseId = useId();
 
   return (
-    <section
-      id="services"
-      className="scroll-mt-20 bg-transparent py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeader
-          kicker={t("kicker")}
-          title={t("title")}
-          subtitle={t("subtitle")}
-        />
+    <section id="services" data-tone="dark" className="bg-ink py-28 text-paper sm:py-40">
+      <div className="shell">
+        <header className="grid gap-6 md:grid-cols-12">
+          <p className="label text-stone md:col-span-3">02 — {t("kicker")}</p>
+          <div className="md:col-span-9">
+            <SplitLines
+              lines={[t("title")]}
+              className="display max-w-[16ch] text-[clamp(2.25rem,5vw,4.5rem)]"
+            />
+            <p className="mt-5 max-w-xl text-base text-paper/60">{t("subtitle")}</p>
+          </div>
+        </header>
 
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
-          <div
-            ref={listRef}
-            onMouseLeave={clearHighlight}
-            className="glide-list divide-y divide-[#eaeaea] border-t border-[#eaeaea] lg:col-span-6"
-          >
-            <div ref={pillRef} aria-hidden="true" className="glide-list__pill" />
+        <ul className="mt-16 border-t border-[var(--line-dark)] sm:mt-24">
+          {SERVICES.map((service) => {
+            const open = openId === service.id;
+            const panelId = `${baseId}-${service.id}`;
+            const deliverables = t.raw(`items.${service.id}.deliverables`) as string[];
 
-            {SERVICES.map((service, idx) => {
-              const isSelected = service.id === selected.id;
-              return (
-                <Reveal key={service.id} delayMs={idx * 55}>
+            return (
+              <li key={service.id} className="border-b border-[var(--line-dark)]">
+                <h3>
                   <button
                     type="button"
-                    onMouseEnter={(e) => {
-                      moveHighlight(e.currentTarget);
-                      setActiveId(service.id);
-                    }}
-                    onFocus={(e) => {
-                      moveHighlight(e.currentTarget);
-                      setActiveId(service.id);
-                    }}
-                    onBlur={clearHighlight}
-                    onClick={() => openModal(service.id)}
-                    className="group relative z-[1] flex w-full cursor-pointer items-center justify-between gap-4 py-4.5 text-left outline-none"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpenId(open ? null : service.id)}
+                    className="group grid w-full cursor-pointer grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-12 md:gap-6"
                   >
-                    <div className="flex items-start gap-3.5">
-                      <span
-                        className={cn(
-                          "mt-0.5 font-mono text-xs font-semibold transition-colors",
-                          isSelected ? "text-[#065bf8]" : "text-[#a1a1aa]",
-                        )}
-                      >
-                        {service.code}
-                      </span>
-                      <div>
-                        <h3
-                          className={cn(
-                            "text-base font-semibold transition-colors",
-                            isSelected ? "text-[#065bf8]" : "text-[#111111]",
-                          )}
-                        >
-                          {t(`items.${service.id}.title`)}
-                        </h3>
-                        <p className="mt-1 text-sm text-[#555555]">
-                          {t(`items.${service.id}.desc`)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <ArrowRight
+                    <span className="font-mono text-xs text-stone md:col-span-3">{service.code}</span>
+                    <span
+                      className={cn(
+                        "display text-[clamp(1.5rem,3vw,2.5rem)] transition-colors duration-300 md:col-span-5",
+                        open ? "text-paper" : "text-paper/55 group-hover:text-paper",
+                      )}
+                    >
+                      {t(`items.${service.id}.title`)}
+                    </span>
+                    <span className="hidden font-mono text-xs text-paper/50 md:col-span-3 md:block">
+                      {service.stack}
+                    </span>
+                    <span
                       aria-hidden="true"
                       className={cn(
-                        "h-4 w-4 shrink-0 transition-transform duration-200",
-                        isSelected
-                          ? "translate-x-1 text-[#065bf8]"
-                          : "text-[#a1a1aa] group-hover:translate-x-1 group-hover:text-[#111111]",
+                        "relative h-4 w-4 justify-self-end md:col-span-1",
+                        "before:absolute before:left-0 before:top-1/2 before:h-px before:w-4 before:bg-current",
+                        "after:absolute after:left-1/2 after:top-0 after:h-4 after:w-px after:bg-current after:transition-transform after:duration-500 after:ease-out-quint",
+                        open && "after:scale-y-0",
                       )}
                     />
                   </button>
-                </Reveal>
-              );
-            })}
-          </div>
+                </h3>
 
-          <div className="lg:sticky lg:top-24 lg:col-span-6">
-            <ParallaxLayer speedY={-12} rotateXRange={[2, -1]}>
-              <Reveal variant="scale" delayMs={120}>
-                <SpotlightCard>
-                  <div key={selected.id} className="panel-swap p-6 sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eaeaea] pb-4">
-                      <span className="font-mono text-xs font-semibold text-[#065bf8]">
-                        {selected.code} / {t(`items.${selected.id}.title`)}
-                      </span>
-                      <span className="rounded-md border border-[#eaeaea] bg-white px-2.5 py-1 text-xs font-medium text-[#52525b]">
-                        {t("timelineLabel")}:{" "}
-                        <strong className="font-semibold text-[#111111]">
-                          {t(`items.${selected.id}.timeline`)}
-                        </strong>
-                      </span>
-                    </div>
-
-                    <p className="mt-5 text-base leading-relaxed text-[#111111]">
-                      {t(`items.${selected.id}.desc`)}
-                    </p>
-
-                    <div className="mt-5 flex items-center gap-2 rounded-lg border border-[#eaeaea] bg-[#fafafa] px-3.5 py-2.5 font-mono text-[11px] text-[#52525b]">
-                      <Terminal
-                        className="h-3.5 w-3.5 shrink-0 text-[#065bf8]"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{selected.endpoint}</span>
-                    </div>
-
-                    <div className="mt-6">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#888888]">
-                        {t("deliverablesLabel")}
-                      </p>
-                      <ul className="mt-3 space-y-2.5">
-                        {[0, 1, 2].map((idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2.5 text-sm text-[#52525b]"
+                <div
+                  id={panelId}
+                  role="region"
+                  inert={!open}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-700 ease-out-quint",
+                    open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-6">
+                      <div className="md:col-span-4 md:col-start-4">
+                        <p className="text-base leading-relaxed text-paper/75">
+                          {t(`items.${service.id}.desc`)}
+                        </p>
+                        <p className="mt-6 font-mono text-[0.6875rem] text-paper/40">{service.endpoint}</p>
+                      </div>
+                      <div className="md:col-span-5">
+                        <p className="label text-stone">{t("deliverablesLabel")}</p>
+                        <ul className="mt-3 space-y-2 text-sm text-paper/80">
+                          {deliverables.map((item) => (
+                            <li key={item} className="flex gap-3">
+                              <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-lapis-bright" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                          <p className="text-sm text-paper/55">
+                            {t("timelineLabel")}:{" "}
+                            <span className="text-paper">{t(`items.${service.id}.timeline`)}</span>
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => openModal(service.id)}
+                            className="link-draw cursor-pointer text-sm font-medium text-lapis-bright"
                           >
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#065bf8]"
-                              aria-hidden="true"
-                            />
-                            <span>
-                              {t(`items.${selected.id}.deliverables.${idx}`)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-6 border-t border-[#eaeaea] pt-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#888888]">
-                        {t("stackLabel")}
-                      </p>
-                      <p className="mt-1 font-mono text-xs font-medium text-[#111111]">
-                        {selected.stack}
-                      </p>
-                    </div>
-
-                    <div className="mt-6">
-                      <Magnet className="w-full">
-                        <button
-                          type="button"
-                          onClick={() => openModal(selected.id)}
-                          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#111111] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#065bf8]"
-                        >
-                          <span>{t("cta")}</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      </Magnet>
+                            {t("cta")} →
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </SpotlightCard>
-              </Reveal>
-            </ParallaxLayer>
-          </div>
-        </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
-  const [, { slug }] = await Promise.all([setPageLocale(params), params]);
+  const [locale, { slug }] = await Promise.all([setPageLocale(params), params]);
   if (!isVentureId(slug)) notFound();
 
   const { venture, next } = getVentureWithNext(slug);
@@ -101,7 +101,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <div className="shell mt-14">
           <ViewTransition name={coverTransitionName(venture.id)} share="morph" default="none">
             <BrowserFrame
-              src={cover.src}
+              src={cover.src[locale]}
               alt={`${venture.name} — ${t(`screenNames.${cover.key}`)}`}
               domain={venture.domain}
               surface="dark"
@@ -156,7 +156,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <p className="label text-stone-dark">{t("inside")}</p>
           <div className="mt-10">
             <ScrollShowcase
-              src={venture.tall.src}
+              src={venture.tall.src[locale]}
               alt={`${venture.name} — ${t(`screenNames.${cover.key}`)}`}
               domain={venture.domain}
               width={venture.tall.width}
@@ -193,7 +193,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {venture.screens.map((screen) => (
               <div key={screen.key} className="scrub-open">
                 <BrowserFrame
-                  src={screen.src}
+                  src={screen.src[locale]}
                   alt={`${venture.name} — ${t(`screenNames.${screen.key}`)}`}
                   domain={venture.domain}
                   sizes="(min-width: 768px) 50vw, 100vw"

@@ -1,17 +1,32 @@
+import type { AppLocale } from "@/i18n/routing";
+
 export const VENTURE_IDS = ["safaar", "baito"] as const;
 
 export type VentureId = (typeof VENTURE_IDS)[number];
 
 export type ScreenKey = "home" | "catalog" | "map";
 
+/** One image per site language, so the screenshot matches the page it sits on. */
+export type LocalizedSrc = Readonly<Record<AppLocale, string>>;
+
+/** `/images/name` → `/images/name.uz.jpg`, `.ru.jpg`, `.en.jpg`. */
+const perLocale = (base: string): LocalizedSrc => ({
+  uz: `${base}.uz.jpg`,
+  ru: `${base}.ru.jpg`,
+  en: `${base}.en.jpg`,
+});
+
+/** For a screenshot that exists in one language only. */
+const sameForAll = (src: string): LocalizedSrc => ({ uz: src, ru: src, en: src });
+
 interface VentureScreen {
   key: ScreenKey;
-  src: string;
+  src: LocalizedSrc;
 }
 
 /** A full-length page capture, panned by scroll in the case study. */
 interface TallScreenshot {
-  src: string;
+  src: LocalizedSrc;
   /** Intrinsic pixel size, used for the aspect ratio and the pan distance. */
   width: number;
   height: number;
@@ -37,10 +52,10 @@ export const VENTURES: readonly Venture[] = [
     domain: "safaar.uz",
     stack: "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click",
     screens: [
-      { key: "home", src: "/images/safaar-main.jpg" },
-      { key: "catalog", src: "/images/safaar-hotels.jpg" },
+      { key: "home", src: sameForAll("/images/safaar-main.jpg") },
+      { key: "catalog", src: sameForAll("/images/safaar-hotels.jpg") },
     ],
-    tall: { src: "/images/safaar-scroll.jpg", width: 1430, height: 1190 },
+    tall: { src: sameForAll("/images/safaar-scroll.jpg"), width: 1430, height: 1190 },
   },
   {
     id: "baito",
@@ -49,10 +64,10 @@ export const VENTURES: readonly Venture[] = [
     domain: "baito.uz",
     stack: "React · FastAPI · PostgreSQL · Leaflet",
     screens: [
-      { key: "home", src: "/images/baito-main.jpeg" },
-      { key: "map", src: "/images/baito-map.jpeg" },
+      { key: "home", src: perLocale("/images/baito-main") },
+      { key: "map", src: perLocale("/images/baito-map") },
     ],
-    tall: { src: "/images/baito-scroll.jpg", width: 1440, height: 2330 },
+    tall: { src: perLocale("/images/baito-scroll"), width: 1440, height: 2330 },
   },
 ];
 

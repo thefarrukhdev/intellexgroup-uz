@@ -7,6 +7,7 @@ import { LOCALE_NAMES, routing, type AppLocale } from "@/i18n/routing";
 import { GlideSelect, type GlideSelectOption } from "@/components/ui/glide-select";
 import type { Surface } from "@/components/ui/surface";
 import { cn } from "@/lib/cn";
+import { rememberScrollAnchor } from "@/lib/scroll";
 
 const OPTIONS: readonly GlideSelectOption<AppLocale>[] = routing.locales.map((locale) => ({
   value: locale,
@@ -29,6 +30,7 @@ export function LocaleSelect({ surface, className }: LocaleSelectProps) {
 
   const change = (next: AppLocale) => {
     if (next === locale) return;
+    rememberScrollAnchor();
     startTransition(() => {
       router.replace(pathname, { locale: next, scroll: false });
     });

@@ -1,5 +1,5 @@
 import { ViewTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { VENTURES } from "@/content/ventures";
 import { BrowserFrame } from "@/features/work/components/browser-frame";
@@ -12,6 +12,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 
 export function WorkSection() {
   const t = useTranslations("Work");
+  const locale = useLocale();
 
   return (
     <Section id="work" tone="light" className="pb-28 sm:pb-40">
@@ -74,7 +75,7 @@ export function WorkSection() {
                         default="none"
                       >
                         <BrowserFrame
-                          src={cover.src}
+                          src={cover.src[locale]}
                           alt={`${venture.name} — ${t(`screenNames.${cover.key}`)}`}
                           domain={venture.domain}
                           className="transition-transform duration-700 ease-out-quint group-hover:-translate-y-1"
@@ -89,7 +90,7 @@ export function WorkSection() {
                     </p>
                     <div className="sm:col-span-5">
                       <BrowserFrame
-                        src={detail.src}
+                        src={detail.src[locale]}
                         alt={`${venture.name} — ${t(`screenNames.${detail.key}`)}`}
                         domain={venture.domain}
                         sizes="(min-width: 1024px) 28vw, 100vw"

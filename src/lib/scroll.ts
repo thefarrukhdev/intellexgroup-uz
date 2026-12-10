@@ -44,3 +44,55 @@ export function setScrollPaused(paused: boolean): void {
   if (paused) scroller.stop();
   else scroller.start();
 }
+
+const POSITION_KEY = "intellex:scroll-anchor";
+
+interface ScrollAnchor {
+  id: string;
+  /** Pixels the section top sits above the viewport top. */
+  delta: number;
+}
+
+/**
+ * Remembers which section is at the top of the viewport, so a language switch
+ * (which remounts the document) can return to the same place. Section-relative
+ * rather than absolute: translated copy has a different height.
+ */
+export function rememberScrollAnchor(): void {
+  const sections = document.querySelectorAll<HTMLElement>("main [id]");
+  let anchor: ScrollAnchor | null = null;
+  for (const el of sections) {
+    const top = el.getBoundingClientRect().top;
+    if (top > 1) break;
+    anchor = { id: el.id, delta: -top };
+  }
+  try {
+    if (anchor) sessionStorage.setItem(POSITION_KEY, JSON.stringify(anchor));
+    else sessionStorage.removeItem(POSITION_KEY);
+  } catch {
+    // Storage blocked: the switch still works, it just starts at the top.
+  }
+}
+
+/** Jumps back to the remembered section; false when nothing was remembered. */
+export function restoreScrollAnchor(): boolean {
+  let raw: string | null = null;
+  try {
+    raw = sessionStorage.getItem(POSITION_KEY);
+    sessionStorage.removeItem(POSITION_KEY);
+  } catch {
+    return false;
+  }
+  if (!raw) return false;
+  try {
+    const { id, delta } = JSON.parse(raw) as ScrollAnchor;
+    const el = document.getElementById(id);
+    if (!el || !Number.isFinite(delta)) return false;
+    const top = el.getBoundingClientRect().top + window.scrollY + delta;
+    if (scroller) scroller.scrollTo(top, { immediate: true });
+    else window.scrollTo({ top, behavior: "instant" });
+    return true;
+  } catch {
+    return false;
+  }
+}

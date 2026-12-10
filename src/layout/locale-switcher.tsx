@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LOCALE_NAMES, routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
+import { rememberScrollAnchor } from "@/lib/scroll";
 
 interface LocaleSwitcherProps {
   /** "code" → UZ RU EN (compact); "name" → O'zbekcha Русский English. */
@@ -40,7 +41,10 @@ export function LocaleSwitcher({ display = "code", className, onSelect }: Locale
               scroll={false}
               hrefLang={loc}
               lang={loc}
-              onClick={onSelect}
+              onClick={() => {
+                rememberScrollAnchor();
+                onSelect?.();
+              }}
               aria-current={current ? "page" : undefined}
               className={cn(
                 "transition-opacity",

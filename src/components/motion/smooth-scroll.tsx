@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { usePathname } from "@/i18n/navigation";
 import { prefersReducedMotion } from "@/lib/canvas";
-import { registerScroller, resetScroll } from "@/lib/scroll";
+import { registerScroller, resetScroll, restoreScrollAnchor } from "@/lib/scroll";
 
 /**
  * Inertial scrolling on fine-pointer devices only. Touch devices keep native
@@ -30,8 +30,10 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // New route: start at the top unless navigating to a hash.
+  // New route: start at the top unless navigating to a hash, or returning
+  // from a language switch to the section the visitor was reading.
   useEffect(() => {
+    if (restoreScrollAnchor()) return;
     if (!window.location.hash) resetScroll();
   }, [pathname]);
 

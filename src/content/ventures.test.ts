@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { routing } from "@/i18n/routing";
 import { VENTURES, VENTURE_IDS, getVentureWithNext, isVentureId, type VentureId } from "./ventures";
 
 describe("isVentureId", () => {
@@ -35,5 +38,16 @@ describe("catalogue integrity", () => {
 
   it("gives every venture at least one screen", () => {
     for (const venture of VENTURES) expect(venture.screens.length).toBeGreaterThan(0);
+  });
+
+  it("has an existing screenshot for every language", () => {
+    for (const venture of VENTURES) {
+      const sources = [...venture.screens.map((screen) => screen.src), venture.tall.src];
+      for (const src of sources) {
+        for (const locale of routing.locales) {
+          expect(existsSync(join(process.cwd(), "public", src[locale])), src[locale]).toBe(true);
+        }
+      }
+    }
   });
 });

@@ -6,6 +6,7 @@ import { COMPANY } from "@/config/site";
 import { GirihPattern } from "@/features/girih/girih-pattern";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
 import { MetaList, type MetaItem } from "@/components/ui/meta-list";
+import { Magnetic } from "@/components/motion/magnetic";
 import { PillButton } from "@/components/ui/pill";
 import { SplitLines } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
@@ -50,15 +51,11 @@ export function ClosingSection() {
             <p className="max-w-md text-base leading-relaxed text-paper/70 md:text-lg">
               {t("description")}
             </p>
-            <PillButton
-              surface="dark"
-              size="lg"
-              arrow
-              onClick={() => openModal("partnership")}
-              className="mt-8"
-            >
-              {t("cta")}
-            </PillButton>
+            <Magnetic className="mt-8">
+              <PillButton surface="dark" size="lg" arrow onClick={() => openModal("partnership")}>
+                {t("cta")}
+              </PillButton>
+            </Magnetic>
           </div>
 
           <MetaList

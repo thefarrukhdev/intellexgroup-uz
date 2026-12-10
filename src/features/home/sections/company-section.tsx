@@ -4,6 +4,7 @@ import { COMPANY } from "@/config/site";
 import { COMPANY_METRICS } from "@/content/metrics";
 import { MetaList } from "@/components/ui/meta-list";
 import { Reveal } from "@/components/ui/reveal";
+import { RollingNumber } from "@/components/ui/rolling-number";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 
@@ -37,7 +38,7 @@ export function CompanySection() {
             >
               <dt className="text-sm text-stone-dark">{t(`metrics.${metric.id}`)}</dt>
               <dd className="font-serif text-7xl leading-none tracking-[-0.03em] sm:text-8xl">
-                {metric.value}
+                <RollingNumber value={metric.value} />
                 <span className="text-lapis">{metric.suffix}</span>
               </dd>
             </Reveal>

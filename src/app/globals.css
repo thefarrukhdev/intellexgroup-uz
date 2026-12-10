@@ -153,6 +153,55 @@
   }
 }
 
+/* Rolling number (components/ui/rolling-number). The resting state is the
+   final value; only with scripts and motion does it start at zero. */
+.rolling {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rolling__column {
+  --step: 1.4em;
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  /* Room for old-style figures' ascenders/descenders, cancelled in layout. */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+  vertical-align: baseline;
+}
+
+.rolling__sizer {
+  display: block;
+  line-height: 1;
+  visibility: hidden;
+}
+
+.rolling__strip {
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translate3d(0, calc(var(--to) * var(--step) * -1), 0);
+}
+
+.rolling__digit {
+  display: block;
+  height: var(--step);
+  padding-block: 0.2em;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rolling__strip {
+    transition: transform 1500ms var(--ease-out-quint);
+    transition-delay: calc(var(--column) * 110ms + 150ms);
+  }
+
+  .rolling:not([data-rolled]) .rolling__strip {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Scroll-driven enhancements (progressive: static where unsupported)  */
 /* ------------------------------------------------------------------ */

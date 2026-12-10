@@ -218,7 +218,9 @@
     "contact": "Aloqa",
     "legal": "Huquqiy",
     "language": "Til",
-    "backToTop": "Yuqoriga"
+    "backToTop": "Yuqoriga",
+    "work": "Loyihalar",
+    "location": "Samarqand, O'zbekiston"
   },
   "LegalPages": {
     "backHome": "Orqaga",
@@ -410,7 +412,8 @@
       "home": "Asosiy",
       "catalog": "Katalog",
       "map": "Xarita"
-    }
+    },
+    "openCaseStudy": "Loyiha tahlilini ochish"
   },
   "Stack": {
     "kicker": "Integratsiyalar",

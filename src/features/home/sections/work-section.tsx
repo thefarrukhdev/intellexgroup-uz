@@ -6,6 +6,7 @@ import { BrowserFrame } from "@/features/work/components/browser-frame";
 import { coverTransitionName } from "@/features/work/transitions";
 import { ExternalLink } from "@/components/ui/external-link";
 import { MetaList } from "@/components/ui/meta-list";
+import { PillLink } from "@/components/ui/pill";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -51,10 +52,10 @@ export function WorkSection() {
                       ]}
                     />
 
-                    <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-                      <Link href={caseStudyHref} className="link-draw">
-                        {t("caseStudy")} →
-                      </Link>
+                    <PillLink href={caseStudyHref} surface="light" size="md" arrow className="mt-8">
+                      {t("caseStudy")}
+                    </PillLink>
+                    <div className="mt-5 text-sm font-medium">
                       <ExternalLink href={venture.url} arrow className="text-stone-dark">
                         {venture.domain}
                       </ExternalLink>
@@ -66,7 +67,7 @@ export function WorkSection() {
                   <Link
                     href={caseStudyHref}
                     aria-label={`${venture.domain} — ${venture.name}, ${t("caseStudy")}`}
-                    className="group block"
+                    className="group relative block"
                   >
                     <div className="scrub-open">
                       <ViewTransition
@@ -82,6 +83,15 @@ export function WorkSection() {
                         />
                       </ViewTransition>
                     </div>
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-4 bottom-4 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-paper shadow-lg transition-colors duration-300 group-hover:bg-lapis sm:right-6 sm:bottom-6"
+                    >
+                      {t("openCaseStudy")}
+                      <span className="transition-transform duration-500 ease-out-quint group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
                   </Link>
 
                   <Reveal className="mt-6 grid gap-6 sm:grid-cols-12" delayMs={120}>

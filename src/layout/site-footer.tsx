@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { HOME_SECTIONS } from "@/config/navigation";
 import { COMPANY } from "@/config/site";
+import { VENTURES } from "@/content/ventures";
 import { BackToTop } from "@/layout/back-to-top";
 import { LocaleSwitcher } from "@/layout/locale-switcher";
 import { ExternalLink } from "@/components/ui/external-link";
@@ -21,17 +22,18 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
+  const work = useTranslations("Work");
   const nav = useTranslations("Navigation");
   const year = new Date().getFullYear();
 
   return (
     <Section as="footer" tone="dark" className="relative overflow-hidden">
-      <div className="shell grid gap-12 border-t border-[var(--line-dark)] py-16 md:grid-cols-12">
-        <p className="max-w-xs text-sm leading-relaxed text-paper/60 md:col-span-4">
+      <div className="shell grid gap-12 border-t border-[var(--line-dark)] py-16 sm:grid-cols-2 lg:grid-cols-12">
+        <p className="max-w-xs text-sm leading-relaxed text-paper/60 sm:col-span-2 lg:col-span-3">
           {t("tagline")}
         </p>
 
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <FooterColumn title={t("navigate")}>
             {HOME_SECTIONS.map((section) => (
               <li key={section}>
@@ -43,29 +45,42 @@ export function SiteFooter() {
           </FooterColumn>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="lg:col-span-2">
+          <FooterColumn title={t("work")}>
+            {VENTURES.map((venture) => (
+              <li key={venture.id}>
+                <Link href={`/work/${venture.id}`} className="link-draw">
+                  {venture.name}
+                </Link>
+                <span className="mt-0.5 block text-xs text-paper/50">
+                  {work(`items.${venture.id}.category`)}
+                </span>
+              </li>
+            ))}
+          </FooterColumn>
+        </div>
+
+        <div className="lg:col-span-3">
           <FooterColumn title={t("contact")}>
-            <li>
-              <a href={COMPANY.phone.href} className="link-draw">
-                {COMPANY.phone.display}
-              </a>
-            </li>
             <li>
               <a href={COMPANY.email.href} className="link-draw">
                 {COMPANY.email.display}
               </a>
             </li>
             <li>
-              <ExternalLink href={COMPANY.telegram.href}>Telegram</ExternalLink>
-              <span aria-hidden="true" className="mx-2 text-paper/30">
-                /
-              </span>
-              <ExternalLink href={COMPANY.instagram.href}>Instagram</ExternalLink>
+              <ExternalLink href={COMPANY.telegram.href} arrow>
+                Telegram
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={COMPANY.instagram.href} arrow>
+                Instagram
+              </ExternalLink>
             </li>
           </FooterColumn>
         </div>
 
-        <div className="space-y-8 md:col-span-3">
+        <div className="space-y-8 lg:col-span-2">
           <FooterColumn title={t("legal")}>
             {LEGAL_PAGES.map((page) => (
               <li key={page}>
@@ -93,7 +108,7 @@ export function SiteFooter() {
 
       <div className="relative shell flex flex-col gap-3 border-t border-[var(--line-dark)] py-6 font-mono text-[0.6875rem] text-paper/60 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {year} {COMPANY.legalShort} · {t("tinLabel")} {COMPANY.tin}
+          © {year} {COMPANY.legalShort} · {t("tinLabel")} {COMPANY.tin} · {t("location")}
         </p>
         <BackToTop label={t("backToTop")} />
       </div>

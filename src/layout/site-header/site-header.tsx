@@ -94,7 +94,10 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-5">
-            <LocaleSelect surface={surface} className="hidden md:inline-block" />
+            {/* Wrapper hides it: the select's own display rule outranks `hidden`. */}
+            <div className="hidden md:block">
+              <LocaleSelect surface={surface} />
+            </div>
             <PillButton
               surface={surface}
               size="sm"

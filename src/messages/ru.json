@@ -218,7 +218,9 @@
     "contact": "Контакты",
     "legal": "Документы",
     "language": "Язык",
-    "backToTop": "Наверх"
+    "backToTop": "Наверх",
+    "work": "Работы",
+    "location": "Самарканд, Узбекистан"
   },
   "LegalPages": {
     "backHome": "Назад",
@@ -410,7 +412,8 @@
       "home": "Главная",
       "catalog": "Каталог",
       "map": "Карта"
-    }
+    },
+    "openCaseStudy": "Открыть разбор проекта"
   },
   "Stack": {
     "kicker": "Интеграции",

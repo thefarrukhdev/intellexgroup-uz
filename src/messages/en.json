@@ -218,7 +218,9 @@
     "contact": "Contact",
     "legal": "Legal",
     "language": "Language",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "work": "Work",
+    "location": "Samarkand, Uzbekistan"
   },
   "LegalPages": {
     "backHome": "Back",
@@ -410,7 +412,8 @@
       "home": "Home",
       "catalog": "Catalog",
       "map": "Map"
-    }
+    },
+    "openCaseStudy": "Open case study"
   },
   "Stack": {
     "kicker": "Integrations",

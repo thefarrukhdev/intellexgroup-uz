@@ -8,7 +8,7 @@ import { COMPANY } from "@/config/site";
 import { IntellexLogo } from "@/components/brand/intellex-logo";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
 import { setScrollPaused } from "@/lib/scroll";
-import { LocaleSwitcher } from "@/layout/locale-switcher";
+import { LocaleSelect } from "@/layout/locale-select";
 import { PillButton } from "@/components/ui/pill";
 import { cn } from "@/lib/cn";
 import { formatIndex } from "@/lib/format";
@@ -104,7 +104,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-5">
-            <LocaleSwitcher className="hidden md:flex" />
+            <LocaleSelect surface={surface} className="hidden md:inline-block" />
             <PillButton
               surface={surface}
               size="sm"

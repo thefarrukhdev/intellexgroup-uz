@@ -65,7 +65,7 @@ app → layout → features → components / hooks → lib / content / config / 
 - **Surface semantics.** Components that adapt to their background take `surface` / `tone` =
   the background (`"dark"` | `"light"`), never the text colour. Sections set `data-tone`, which the
   header samples to pick its contrast.
-- **Motion is progressive.** Reveal states apply only under `html.js`; scroll-driven animations sit
+- **Motion is progressive.** Reveal states apply only under `@media (scripting: enabled)` (no inline script); scroll-driven animations sit
   behind `@supports (animation-timeline: view())`; everything respects `prefers-reduced-motion`.
 - **Pure logic is tested.** Rate limiter, IP resolution, Telegram formatting, request handler,
   girih geometry, lamp and scene state are framework-free and covered by Vitest.

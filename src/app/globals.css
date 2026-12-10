@@ -100,34 +100,9 @@
 /* Reveal on enter (IntersectionObserver, see components/ui/reveal)    */
 /* ------------------------------------------------------------------ */
 
-/* Hidden states apply only when JS runs (html.js), so no-JS visitors and
-   crawlers always get visible content. */
-.js .reveal-item {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition:
-    opacity 900ms var(--ease-out-quint),
-    transform 1100ms var(--ease-out-quint),
-    clip-path 1100ms var(--ease-out-quint);
-}
-
-.js .reveal-item[data-variant="mask"] {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 100% 0);
-}
-
-.js .reveal-item[data-variant="fade"] {
-  transform: none;
-}
-
-.js .reveal-item.is-visible {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 0 0);
-}
-
-/* Split headline: each line rises out of its own mask. */
+/* Hidden states apply only when scripts run and motion is welcome, so
+   no-JS visitors, crawlers and reduced-motion users always get visible
+   content. A media query rather than a script-set class: no inline script. */
 .split-line {
   display: block;
   overflow: clip;
@@ -139,15 +114,43 @@
   display: block;
 }
 
-.js .split-line > span {
-  transform: translate3d(0, 105%, 0);
-  transition: transform 1200ms var(--ease-out-quint);
-  transition-delay: calc(var(--line, 0) * 90ms + var(--delay, 0ms));
-}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal-item {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 900ms var(--ease-out-quint),
+      transform 1100ms var(--ease-out-quint),
+      clip-path 1100ms var(--ease-out-quint);
+  }
 
-.js .is-visible .split-line > span,
-.js .split-line.is-visible > span {
-  transform: none;
+  .reveal-item[data-variant="mask"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .reveal-item[data-variant="fade"] {
+    transform: none;
+  }
+
+  .reveal-item.is-visible {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Split headline: each line rises out of its own mask. */
+  .split-line > span {
+    transform: translate3d(0, 105%, 0);
+    transition: transform 1200ms var(--ease-out-quint);
+    transition-delay: calc(var(--line, 0) * 90ms + var(--delay, 0ms));
+  }
+
+  .is-visible .split-line > span,
+  .split-line.is-visible > span {
+    transform: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -270,13 +273,6 @@ html.lenis body {
 /* ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal-item,
-  .js .split-line > span {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-    transition: none;
-  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
@@ -529,6 +525,41 @@ html.lenis body {
 .glide-select__option[data-selected="true"] .glide-select__check {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Header variant: borderless mono trigger that inherits the header's ink. */
+.glide-select--header .glide-select__trigger {
+  height: 32px;
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.glide-select--header .glide-select__trigger:hover,
+.glide-select--header[data-open="true"] .glide-select__trigger {
+  border-color: var(--gs-border);
+  background: transparent;
+}
+
+/* On dark surfaces (hero, case-study header, closing). */
+.glide-select--on-dark {
+  --gs-surface: #14161b;
+  --gs-surface-hover: #1b1e24;
+  --gs-highlight: #252932;
+  --gs-border: rgb(244 241 234 / 0.14);
+  --gs-border-hover: rgb(244 241 234 / 0.3);
+  --gs-text: #f4f1ea;
+  --gs-muted: rgb(244 241 234 / 0.45);
+  --gs-accent: #4c6dff;
+  --gs-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+.glide-select--on-dark .glide-select__option {
+  color: rgb(244 241 234 / 0.62);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,14 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { routing, type AppLocale } from "@/i18n/routing";
+import { LOCALE_NAMES, routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
-
-const LOCALE_NAMES: Record<AppLocale, string> = {
-  uz: "O'zbekcha",
-  ru: "Русский",
-  en: "English",
-};
 
 interface LocaleSwitcherProps {
   /** "code" → UZ RU EN (compact); "name" → O'zbekcha Русский English. */
@@ -18,7 +12,10 @@ interface LocaleSwitcherProps {
   onSelect?: () => void;
 }
 
-/** Links to the current page in every locale; keeps the path. */
+/**
+ * Links to the current page in every locale; keeps the path. Plain links, so
+ * crawlers discover each language version (footer, mobile menu).
+ */
 export function LocaleSwitcher({ display = "code", className, onSelect }: LocaleSwitcherProps) {
   const t = useTranslations("Navigation");
   const locale = useLocale();

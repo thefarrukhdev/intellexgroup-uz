@@ -13,9 +13,6 @@ import { SiteHeader } from "@/layout/site-header/site-header";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { organizationJsonLd, pageMetadata, serializeJsonLd } from "@/lib/seo";
 
-/** Adds `html.js` before first paint; reveal styles key off it (see globals.css). */
-const JS_FLAG_SCRIPT = "document.documentElement.classList.add('js')";
-
 type LocaleLayoutProps = LocalePageProps & { children: ReactNode };
 
 export function generateStaticParams() {
@@ -42,9 +39,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const nav = await getTranslations("Navigation");
 
   return (
-    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+    <html lang={locale} className={fontVariables}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}

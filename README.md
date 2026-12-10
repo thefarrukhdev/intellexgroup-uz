@@ -1,50 +1,88 @@
-# INTELLEX Group (`intellexgroup.uz`)
+# INTELLEX Group — `intellexgroup.uz`
 
-Official corporate and venture-studio web platform for **INTELLEX GROUP LLC** (`"INTELLEX GROUP" MChJ`, Samarkand, Uzbekistan).
+Corporate site of **INTELLEX GROUP MChJ** (Samarkand): an engineering studio that builds and runs
+web platforms, mobile apps and CRM/ERP systems, including its own products **Safaar** and **Baito**.
 
-Built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, and **next-intl** with full **UZ / RU / EN** localization.
+Next.js 16 (App Router, Turbopack) · React 19.3 · TypeScript (`strict`, `noUncheckedIndexedAccess`) ·
+Tailwind CSS v4 · next-intl (UZ / RU / EN) · WebGL2 · Vitest.
 
-## Highlights
-
-- **3-Language Architecture (`/uz`, `/ru`, `/en`):** URL-prefixed localization via `next-intl` and Next.js 16 `src/proxy.ts`, complete with `hreflang` alternates, `sitemap.xml`, `robots.txt`, and `Organization` JSON-LD structured data.
-- **Cobalt + Obsidian Design System:** Electric Cobalt (`#065bf8`) brand tokens, Light & Dark modes with View Transitions circular reveal, zero-flash initialization script, and self-hosted `Inter` variable `.woff2` font subsets.
-- **Asymmetric Studio Showcase:**
-  - 3-island floating navigation bar (`SiteHeader`)
-  - Split Hero with an interactive **Studio Deck** (`Safaar`, `Baito`, `Studio SLA`)
-  - Flagship **Safaar** (`safaar.uz`) browser showcase with live screen switcher (`Home` / `Hotels`) and **Baito** (`baito.uz`) gig-economy preview
-  - Bento Services grid (`01`–`06`), high-contrast Obsidian Process & Tech Ecosystem band, Editorial About section, and Quick-Topic Partnership CTA
-- **Lead Capture Pipeline (`/api/contact`):** `react-hook-form` + `zod` schema validation (shared client/server), honeypot anti-spam field, IP rate limiting, and Telegram Bot webhook forwarding via environment variables.
-- **Dedicated Legal & Help Routes:** `/[locale]/faq`, `/[locale]/privacy`, and `/[locale]/terms`.
-
-## Tech Stack
-
-- **Framework:** Next.js 16.5 (App Router, Turbopack)
-- **Language:** TypeScript 5 (`strict: true`, `noUncheckedIndexedAccess: true`)
-- **UI & Styling:** React 19, Tailwind CSS v4, Lucide Icons
-- **i18n & Validation:** `next-intl`, `react-hook-form`, `zod`
-
-## Getting Started
+## Getting started
 
 ```bash
-# Install dependencies
 bun install
-
-# Configure environment variables (optional Telegram lead forwarding)
-cp .env.example .env.local
-
-# Run development server
-bun run dev
-
-# Verify types, lint, and production build
-bun run typecheck
-bun run lint
-bun run build
+cp .env.example .env.local   # optional: Telegram lead delivery
+bun run dev                  # http://localhost:3010
 ```
 
-## Environment Variables
+| Script               | What it does                                                          |
+| -------------------- | --------------------------------------------------------------------- |
+| `bun run check`      | typecheck + lint + format check + i18n parity + tests (run before PR) |
+| `bun run test`       | Vitest unit tests (`*.test.ts` next to the code)                      |
+| `bun run i18n:check` | every locale has exactly the keys of `en.json`                        |
+| `bun run knip`       | unused files, exports and dependencies                                |
+| `bun run format`     | Prettier, with Tailwind class sorting                                 |
+| `bun run build`      | production build                                                      |
+
+## Architecture
+
+```
+src/
+  app/            Routing only: pages, layouts, metadata, route handlers. Thin; composes features.
+  layout/         App shell: header, footer, locale switcher. Composes features (contact, brand).
+  features/       Vertical slices, each owning its UI, logic and tests.
+    brand/          logo + halftone globe mark
+    contact/        lead form (client) · schema (shared) · server/ (env, rate limit, Telegram, handler)
+    girih/          8-fold girih lattice: geometry, GLSL, WebGL renderer, lamp, SVG fallback
+    home/           home page sections
+    legal/          FAQ / privacy / terms frame and page factories
+    work/           case-study building blocks, view-transition names
+  components/     Shared, feature-agnostic UI: ui/ primitives, motion/ (smooth scroll).
+  hooks/          Shared React hooks.
+  content/        Static domain data (services, ventures, process, metrics, integrations). No React.
+  config/         Site constants (canonical URL, legal entity) and navigation order.
+  i18n/           next-intl routing, typed messages, `resolveLocale`.
+  lib/            Framework-light utilities: cn, format, seo, canvas lifecycle.
+  messages/       uz / ru / en catalogues (en.json is the typed reference).
+scripts/          Repo tooling (message parity check).
+```
+
+**Dependency direction** — imports only point down this list; ESLint enforces it
+(`no-restricted-imports` in `eslint.config.mjs`):
+
+```
+app → layout → features → components / hooks → lib / content / config / i18n
+```
+
+### Conventions
+
+- **Server first.** Components are Server Components unless they need state, effects or browser
+  APIs; `"use client"` sits on the smallest leaf that needs it.
+- **Typed copy.** `src/i18n/next-intl.d.ts` types every `t("…")` key against `en.json`; a missing or
+  misspelled key fails `tsc`. Domain ids (`ServiceId`, `VentureId`, …) are `as const` unions, so
+  template keys like ``t(`items.${id}.title`)`` are checked too.
+- **One source of truth.** Section numbering comes from `config/navigation.ts`; contact topics are
+  derived from `content/services.ts`; phone/email hrefs are derived in `config/site.ts`.
+- **Surface semantics.** Components that adapt to their background take `surface` / `tone` =
+  the background (`"dark"` | `"light"`), never the text colour. Sections set `data-tone`, which the
+  header samples to pick its contrast.
+- **Motion is progressive.** Reveal states apply only under `html.js`; scroll-driven animations sit
+  behind `@supports (animation-timeline: view())`; everything respects `prefers-reduced-motion`.
+- **Pure logic is tested.** Rate limiter, IP resolution, Telegram formatting, request handler,
+  girih geometry, lamp and scene state are framework-free and covered by Vitest.
+
+## Contact pipeline
+
+`POST /api/contact` → `features/contact/server/handle-contact.ts`:
+content-type check (415) → per-instance rate limit with `Retry-After` (429) → honeypot (silent 200)
+→ zod validation (400) → Telegram delivery (502 HTTP error / 504 timeout or network).
+Without Telegram credentials it returns **503 in production** and logs no personal data.
+
+The rate limiter lives in memory per serverless instance; for strict limits back it with a shared
+store (e.g. Upstash Redis) behind the same `RateLimiter` interface.
+
+## Environment
 
 See [`.env.example`](.env.example):
 
-- `NEXT_PUBLIC_SITE_URL` — Public canonical URL (defaults to `https://www.intellexgroup.uz`)
-- `TELEGRAM_BOT_TOKEN` — Optional Telegram bot token for `/api/contact` lead notifications
-- `TELEGRAM_CHAT_ID` — Optional Telegram target chat/group ID
+- `NEXT_PUBLIC_SITE_URL` — canonical origin (default `https://www.intellexgroup.uz`)
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` — lead delivery (required in production)

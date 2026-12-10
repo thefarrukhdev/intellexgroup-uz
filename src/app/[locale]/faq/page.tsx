@@ -1,69 +1,36 @@
-import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ChevronDown } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-
-interface FaqPageProps {
-  params: Promise<{ locale: string }>;
-}
+import { getTranslations } from "next-intl/server";
+import { setPageLocale, type LocalePageProps } from "@/i18n/page-props";
+import { LegalDocumentLayout } from "@/features/legal/legal-document-layout";
+import { legalMetadata } from "@/features/legal/legal-page";
 
 interface FaqItem {
   q: string;
   a: string;
 }
 
-export async function generateMetadata({
-  params,
-}: FaqPageProps): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Metadata" });
-  return {
-    title: t("faqTitle"),
-    description: t("faqDescription"),
-  };
-}
+export const generateMetadata = legalMetadata("faq");
 
-export default async function FaqPage({ params }: FaqPageProps) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+export default async function FaqPage({ params }: LocalePageProps) {
+  await setPageLocale(params);
   const t = await getTranslations("LegalPages");
   const items = t.raw("faq.items") as FaqItem[];
 
   return (
-    <section data-tone="light" className="bg-paper pb-16 pt-28 text-ink sm:pb-24 sm:pt-36">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-dark hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>{t("backHome")}</span>
-        </Link>
-
-        <div className="mt-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-lapis">
-            {t("faq.badge")}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {t("faq.title")}
-          </h1>
-          <p className="mt-2 text-base text-stone-dark">{t("faq.subtitle")}</p>
-        </div>
-
-        <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
-          {items.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink">
-                <span>{item.q}</span>
-                <ChevronDown className="h-4 w-4 shrink-0 text-stone transition-transform duration-200 group-open:rotate-180 group-open:text-ink" />
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-stone-dark">
-                {item.a}
-              </p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <LegalDocumentLayout badge={t("faq.badge")} title={t("faq.title")} subtitle={t("faq.subtitle")}>
+      {items.map((item) => (
+        <details key={item.q} className="group py-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
+            <span>{item.q}</span>
+            <span
+              aria-hidden="true"
+              className="font-mono text-stone transition-transform duration-300 group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <p className="mt-3 text-sm leading-relaxed text-stone-dark">{item.a}</p>
+        </details>
+      ))}
+    </LegalDocumentLayout>
   );
 }

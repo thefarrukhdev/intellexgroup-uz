@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 export interface GlideSelectOption<T extends string = string> {
   value: T;
@@ -360,18 +360,11 @@ export function GlideSelect<T extends string = string>({
         aria-activedescendant={activeOptionId}
         onClick={() => (isShown ? close(false) : open(selectedIndex))}
         onKeyDown={handleTriggerKeyDown}
-        className={cn(
-          "glide-select__trigger",
-          fullWidth && "w-full",
-          triggerClassName,
-        )}
+        className={cn("glide-select__trigger", fullWidth && "w-full", triggerClassName)}
       >
         <span className="glide-select__value">
           {prefixIcon}
-          <span
-            data-swap={swapping || undefined}
-            className="glide-select__label"
-          >
+          <span data-swap={swapping || undefined} className="glide-select__label">
             {displayLabel}
           </span>
         </span>

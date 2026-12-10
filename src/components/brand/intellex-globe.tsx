@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { observeCanvasLifecycle, prefersReducedMotion } from "@/lib/canvas";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 export interface IntellexGlobeProps {
   variant?: "hero" | "mark";
@@ -17,11 +17,7 @@ interface GlobeCell {
   isHub?: boolean;
 }
 
-function buildLogoSphere(
-  latRings: number,
-  maxLon: number,
-  includeHub: boolean,
-): GlobeCell[] {
+function buildLogoSphere(latRings: number, maxLon: number, includeHub: boolean): GlobeCell[] {
   const cells: GlobeCell[] = [];
 
   for (let i = 1; i < latRings; i++) {
@@ -192,8 +188,7 @@ export function IntellexGlobe({
           const halftone = smoothstep(0.04, 0.96, p.light);
           if (halftone < 0.03) continue;
 
-          const baseRadius =
-            (radius / maxLon) * (0.3 + halftone * 1.82) * p.perspective;
+          const baseRadius = (radius / maxLon) * (0.3 + halftone * 1.82) * p.perspective;
           const foreshorten = Math.max(0.28, Math.sqrt(Math.max(0.06, p.z)));
           const rimAngle = Math.atan2(p.y, p.x);
 
@@ -320,9 +315,7 @@ export function IntellexGlobe({
       aria-label={isMark ? undefined : "INTELLEX interactive 3D halftone brand globe"}
       className={cn(
         "block h-full w-full",
-        isMark
-          ? "pointer-events-none"
-          : "cursor-grab touch-none active:cursor-grabbing",
+        isMark ? "pointer-events-none" : "cursor-grab touch-none active:cursor-grabbing",
         className,
       )}
     />

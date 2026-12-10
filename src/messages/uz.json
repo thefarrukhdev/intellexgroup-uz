@@ -2,11 +2,11 @@
   "Metadata": {
     "title": "INTELLEX Group — IT tizimlar va raqamli mahsulotlar",
     "description": "INTELLEX GROUP MChJ (Samarqand): veb-platformalar, mobil ilovalar, CRM/ERP tizimlari hamda Safaar va Baito mahsulotlari.",
-    "faqTitle": "Savol-javoblar — INTELLEX Group",
+    "faqTitle": "Savol-javoblar",
     "faqDescription": "Muddatlar, shartnoma va qo'llab-quvvatlash haqida qisqacha javoblar.",
-    "privacyTitle": "Maxfiylik siyosati — INTELLEX Group",
+    "privacyTitle": "Maxfiylik siyosati",
     "privacyDescription": "INTELLEX GROUP MChJ maxfiylik siyosati.",
-    "termsTitle": "Foydalanish shartlari — INTELLEX Group",
+    "termsTitle": "Foydalanish shartlari",
     "termsDescription": "INTELLEX GROUP MChJ xizmatlaridan foydalanish shartlari."
   },
   "Navigation": {
@@ -22,11 +22,7 @@
   },
   "Hero": {
     "eyebrow": "Muhandislik studiyasi · Samarqand",
-    "lines": [
-      "Dasturiy tizimlar —",
-      "geometriya",
-      "intizomi bilan."
-    ],
+    "lines": ["Dasturiy tizimlar —", "geometriya", "intizomi bilan."],
     "description": "Veb-platformalar, mobil ilovalar va CRM/ERP tizimlarini loyihalaymiz, quramiz va yuritamiz. O'zimizning Safaar va Baito mahsulotlarimiz ham shular qatorida.",
     "ctaPrimary": "Loyihani muhokama qilish",
     "ctaSecondary": "Ishlarni ko'rish",
@@ -34,25 +30,6 @@
     "metaFounded": "Asos solingan",
     "metaLive": "Ishlab turgan mahsulotlar",
     "readoutLabel": "Girih panjarasi · WebGL"
-  },
-  "Products": {
-    "screens": {
-      "home": "Asosiy",
-      "catalog": "Katalog",
-      "map": "Xarita"
-    },
-    "items": {
-      "safaar": {
-        "highlight": "Uzum · Payme · Click · Soliq OFD",
-        "description": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish platformasi. Ko'p tilli katalog, hamkor kabineti va avtomatik fiskalizatsiya bilan.",
-        "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
-      },
-      "baito": {
-        "highlight": "13 hudud · 14 yo'nalish · ID tasdiqlash",
-        "description": "Kunlik va soatlik ishlar uchun tezkor platforma. Jonli Leaflet xarita, ijrochi profilini hujjat asosida tasdiqlash va tezkor buyurtma taqsimoti.",
-        "stack": "React · FastAPI · PostgreSQL · Leaflet"
-      }
-    }
   },
   "Services": {
     "kicker": "Xizmatlar",
@@ -375,7 +352,8 @@
             "layer": "Integratsiyalar",
             "tech": "Uzum · Payme · Click · Soliq OFD"
           }
-        ]
+        ],
+        "scope": "Uzum · Payme · Click · Soliq OFD"
       },
       "baito": {
         "category": "Kunlik ish platformasi",
@@ -418,8 +396,14 @@
             "layer": "Ishonch",
             "tech": "ID tasdiqlash · moderatsiya"
           }
-        ]
+        ],
+        "scope": "13 hudud · 14 yo'nalish · ID tasdiqlash"
       }
+    },
+    "screenNames": {
+      "home": "Asosiy",
+      "catalog": "Katalog",
+      "map": "Xarita"
     }
   },
   "Stack": {
@@ -436,10 +420,7 @@
   },
   "Closing": {
     "kicker": "Hamkorlik",
-    "lines": [
-      "Keyingi tizimni",
-      "birga quramiz."
-    ],
+    "lines": ["Keyingi tizimni", "birga quramiz."],
     "description": "Vazifani qisqacha yozing — bir ish kuni ichida aniq yechim, muddat va smeta bilan javob beramiz.",
     "cta": "Murojaat qoldirish",
     "telegram": "Telegram",

@@ -1,155 +1,61 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, JetBrains_Mono, Onest } from "next/font/google";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { COMPANY, SITE_URL } from "@/config/company";
-import { ContactModalProvider } from "@/components/providers/contact-modal-provider";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { ContactModal } from "@/components/contact/contact-modal";
+import { resolveLocale, setPageLocale, type LocalePageProps } from "@/i18n/page-props";
+import { COMPANY, SITE_URL } from "@/config/site";
+import { fontVariables } from "@/app/fonts";
+import { ContactModal } from "@/features/contact/components/contact-modal";
+import { ContactModalProvider } from "@/features/contact/components/contact-modal-provider";
+import { SiteFooter } from "@/layout/site-footer";
+import { SiteHeader } from "@/layout/site-header/site-header";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { organizationJsonLd, pageMetadata, serializeJsonLd } from "@/lib/seo";
 
-const fontSans = Onest({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-onest",
-  display: "swap",
-});
+/** Adds `html.js` before first paint; reveal styles key off it (see globals.css). */
+const JS_FLAG_SCRIPT = "document.documentElement.classList.add('js')";
 
-const fontSerif = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-interface LocaleLayoutProps {
-  children: ReactNode;
-  params: Promise<{ locale: string }>;
-}
+type LocaleLayoutProps = LocalePageProps & { children: ReactNode };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: Omit<LocaleLayoutProps, "children">): Promise<Metadata> {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
-
+export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
+  const locale = await resolveLocale(params);
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  const canonical = `${SITE_URL}/${locale}`;
+  const title = t("title");
 
+  // Home-page values; every other page overrides alternates/openGraph via pageMetadata.
   return {
+    ...pageMetadata({ locale, path: "", title, description: t("description") }),
     metadataBase: new URL(SITE_URL),
-    title: {
-      default: t("title"),
-      template: `%s · ${COMPANY.brandName}`,
-    },
-    description: t("description"),
-    icons: {
-      icon: "/images/favicon-logo.png",
-      apple: "/images/favicon-logo.png",
-    },
-    alternates: {
-      canonical,
-      languages: {
-        uz: `${SITE_URL}/uz`,
-        ru: `${SITE_URL}/ru`,
-        en: `${SITE_URL}/en`,
-        "x-default": `${SITE_URL}/uz`,
-      },
-    },
-    openGraph: {
-      type: "website",
-      url: canonical,
-      title: t("title"),
-      description: t("description"),
-      siteName: `${COMPANY.brandName} ${COMPANY.brandSub}`,
-      locale,
-      images: [
-        {
-          url: "/images/logo-intellex.png",
-          width: 500,
-          height: 500,
-          alt: "INTELLEX Group",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-    },
+    title: { default: title, template: `%s · ${COMPANY.brandName}` },
+    icons: { icon: "/images/favicon-logo.png", apple: "/images/favicon-logo.png" },
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LocaleLayoutProps) {
-  const { locale } = await params;
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
+  const locale = await setPageLocale(params);
 
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
-  setRequestLocale(locale);
-  const messages = await getMessages();
   const nav = await getTranslations("Navigation");
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: COMPANY.legalShort,
-    legalName: COMPANY.legalName,
-    url: SITE_URL,
-    logo: `${SITE_URL}/images/logo-intellex.png`,
-    email: COMPANY.email,
-    telephone: COMPANY.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: COMPANY.legalAddress,
-      addressLocality: "Samarkand",
-      addressCountry: "UZ",
-    },
-    sameAs: [COMPANY.socials.telegram, COMPANY.socials.instagram],
-  };
-
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable}`}
-    >
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Enables reveal animations only when JS runs; content stays visible without it. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
         />
       </head>
       <body className="flex min-h-screen flex-col bg-paper text-ink">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider>
           <ContactModalProvider>
             <a
               href="#main"
-              className="sr-only z-[200] rounded-full bg-paper px-4 py-2 text-sm text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+              className="sr-only z-[200] rounded-full bg-paper px-4 py-2 text-sm text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
             >
               {nav("skip")}
             </a>

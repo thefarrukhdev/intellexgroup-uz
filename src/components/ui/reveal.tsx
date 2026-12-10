@@ -1,50 +1,10 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ElementType,
-  type ReactNode,
-  type RefObject,
-} from "react";
-import { prefersReducedMotion } from "@/lib/canvas";
-import { cn } from "@/lib/utils";
+import type { CSSProperties, ElementType, ReactNode } from "react";
+import { useEnteredView } from "@/hooks/use-entered-view";
+import { cn } from "@/lib/cn";
 
-export type RevealVariant = "rise" | "fade" | "mask";
-
-/** True once the element has entered the viewport (never resets). */
-function useEnteredView<T extends HTMLElement>(): [RefObject<T | null>, boolean] {
-  const ref = useRef<T>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const show = () => requestAnimationFrame(() => setVisible(true));
-
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      const id = show();
-      return () => cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting || entry.boundingClientRect.top < 0)) {
-          show();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, visible];
-}
+type RevealVariant = "rise" | "fade" | "mask";
 
 interface RevealProps {
   children: ReactNode;
@@ -54,6 +14,7 @@ interface RevealProps {
   as?: ElementType;
 }
 
+/** Fades/rises its children in once they enter the viewport. */
 export function Reveal({
   children,
   variant = "rise",
@@ -61,7 +22,7 @@ export function Reveal({
   className,
   as: Tag = "div",
 }: RevealProps) {
-  const [ref, visible] = useEnteredView<HTMLDivElement>();
+  const [ref, visible] = useEnteredView<HTMLElement>();
 
   return (
     <Tag
@@ -79,8 +40,9 @@ interface SplitLinesProps {
   lines: readonly ReactNode[];
   className?: string;
   as?: "h1" | "h2" | "h3" | "p";
+  id?: string;
   delayMs?: number;
-  /** Index of a line rendered in the serif italic accent. */
+  /** Index of a line set in the serif italic accent. */
   accentLine?: number;
 }
 
@@ -89,13 +51,14 @@ export function SplitLines({
   lines,
   className,
   as: Tag = "h2",
+  id,
   delayMs = 0,
   accentLine,
 }: SplitLinesProps) {
   const [ref, visible] = useEnteredView<HTMLHeadingElement>();
 
   return (
-    <Tag ref={ref} className={cn(visible && "is-visible", className)}>
+    <Tag ref={ref} id={id} className={cn(visible && "is-visible", className)}>
       {lines.map((line, index) => (
         <span
           key={index}
@@ -104,7 +67,7 @@ export function SplitLines({
         >
           <span
             className={cn(
-              index === accentLine && "font-serif font-normal italic tracking-[-0.02em]",
+              index === accentLine && "font-serif font-normal tracking-[-0.02em] italic",
             )}
           >
             {line}

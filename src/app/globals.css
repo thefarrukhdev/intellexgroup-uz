@@ -372,7 +372,9 @@ html.lenis body {
 
 .glide-select__chevron {
   color: var(--gs-muted);
-  transition: transform 200ms var(--gs-ease-out), color 140ms var(--gs-ease-out);
+  transition:
+    transform 200ms var(--gs-ease-out),
+    color 140ms var(--gs-ease-out);
   flex-shrink: 0;
 }
 
@@ -541,4 +543,3 @@ html.lenis body {
     animation-duration: 0.01ms !important;
   }
 }
-

@@ -2,11 +2,11 @@
   "Metadata": {
     "title": "INTELLEX Group — IT-системы и цифровые продукты",
     "description": "ООО INTELLEX GROUP (Самарканд): веб-платформы, мобильные приложения, CRM/ERP-системы, а также продукты Safaar и Baito.",
-    "faqTitle": "Вопросы и ответы — INTELLEX Group",
+    "faqTitle": "Вопросы и ответы",
     "faqDescription": "Сроки, договоры и поддержка в INTELLEX Group.",
-    "privacyTitle": "Политика конфиденциальности — INTELLEX Group",
+    "privacyTitle": "Политика конфиденциальности",
     "privacyDescription": "Политика конфиденциальности ООО INTELLEX GROUP.",
-    "termsTitle": "Условия использования — INTELLEX Group",
+    "termsTitle": "Условия использования",
     "termsDescription": "Условия использования сайта и сервисов ООО INTELLEX GROUP."
   },
   "Navigation": {
@@ -22,11 +22,7 @@
   },
   "Hero": {
     "eyebrow": "Инженерная студия · Самарканд",
-    "lines": [
-      "Программные системы",
-      "с дисциплиной",
-      "геометрии."
-    ],
+    "lines": ["Программные системы", "с дисциплиной", "геометрии."],
     "description": "Проектируем, разрабатываем и сопровождаем веб-платформы, мобильные приложения и CRM/ERP-системы — включая собственные продукты Safaar и Baito.",
     "ctaPrimary": "Обсудить проект",
     "ctaSecondary": "Смотреть работы",
@@ -34,25 +30,6 @@
     "metaFounded": "Основана",
     "metaLive": "Продукты в работе",
     "readoutLabel": "Решётка гирих · WebGL"
-  },
-  "Products": {
-    "screens": {
-      "home": "Главная",
-      "catalog": "Каталог",
-      "map": "Карта"
-    },
-    "items": {
-      "safaar": {
-        "highlight": "Uzum · Payme · Click · Soliq ОФД",
-        "description": "Платформа онлайн-бронирования отелей, дач и туристических услуг по Узбекистану с мультиязычным каталогом, кабинетом партнёров и фискализацией.",
-        "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
-      },
-      "baito": {
-        "highlight": "13 регионов · 14 направлений · KYC ID",
-        "description": "Платформа для дневной и почасовой работы. Живая карта Leaflet, верификация исполнителей по документам и мгновенное распределение смен.",
-        "stack": "React · FastAPI · PostgreSQL · Leaflet"
-      }
-    }
   },
   "Services": {
     "kicker": "Услуги",
@@ -375,7 +352,8 @@
             "layer": "Интеграции",
             "tech": "Uzum · Payme · Click · Soliq OFD"
           }
-        ]
+        ],
+        "scope": "Uzum · Payme · Click · Soliq ОФД"
       },
       "baito": {
         "category": "Платформа подработки",
@@ -418,8 +396,14 @@
             "layer": "Доверие",
             "tech": "Проверка ID · модерация"
           }
-        ]
+        ],
+        "scope": "13 регионов · 14 направлений · KYC ID"
       }
+    },
+    "screenNames": {
+      "home": "Главная",
+      "catalog": "Каталог",
+      "map": "Карта"
     }
   },
   "Stack": {
@@ -436,10 +420,7 @@
   },
   "Closing": {
     "kicker": "Сотрудничество",
-    "lines": [
-      "Построим следующую",
-      "систему вместе."
-    ],
+    "lines": ["Построим следующую", "систему вместе."],
     "description": "Коротко опишите задачу — в течение рабочего дня ответим с решением, сроками и сметой.",
     "cta": "Оставить заявку",
     "telegram": "Telegram",

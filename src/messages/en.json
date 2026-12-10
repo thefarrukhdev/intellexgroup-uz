@@ -2,11 +2,11 @@
   "Metadata": {
     "title": "INTELLEX Group — Software Systems & Digital Products",
     "description": "INTELLEX GROUP LLC (Samarkand): web platforms, mobile apps, CRM/ERP systems, and proprietary platforms Safaar and Baito.",
-    "faqTitle": "FAQ — INTELLEX Group",
+    "faqTitle": "FAQ",
     "faqDescription": "Short answers on timelines, contracts, and support.",
-    "privacyTitle": "Privacy Policy — INTELLEX Group",
+    "privacyTitle": "Privacy Policy",
     "privacyDescription": "INTELLEX GROUP LLC privacy policy.",
-    "termsTitle": "Terms of Use — INTELLEX Group",
+    "termsTitle": "Terms of Use",
     "termsDescription": "INTELLEX GROUP LLC terms of use."
   },
   "Navigation": {
@@ -22,11 +22,7 @@
   },
   "Hero": {
     "eyebrow": "Engineering studio · Samarkand",
-    "lines": [
-      "Software built",
-      "with the discipline",
-      "of geometry."
-    ],
+    "lines": ["Software built", "with the discipline", "of geometry."],
     "description": "We design, build and operate web platforms, mobile apps and CRM/ERP systems — including our own products, Safaar and Baito.",
     "ctaPrimary": "Discuss a project",
     "ctaSecondary": "See the work",
@@ -34,25 +30,6 @@
     "metaFounded": "Founded",
     "metaLive": "Live products",
     "readoutLabel": "Girih lattice · WebGL"
-  },
-  "Products": {
-    "screens": {
-      "home": "Home",
-      "catalog": "Catalog",
-      "map": "Map"
-    },
-    "items": {
-      "safaar": {
-        "highlight": "Uzum · Payme · Click · Soliq OFD",
-        "description": "Online reservation marketplace for hotels, cottages, and travel services across Uzbekistan with multilingual catalog, host portal, and automated fiscalization.",
-        "stack": "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click"
-      },
-      "baito": {
-        "highlight": "13 regions · 14 categories · KYC ID",
-        "description": "On-demand hourly and daily work platform featuring live Leaflet map discovery, identity verification, and rapid shift matching.",
-        "stack": "React · FastAPI · PostgreSQL · Leaflet"
-      }
-    }
   },
   "Services": {
     "kicker": "Services",
@@ -375,7 +352,8 @@
             "layer": "Integrations",
             "tech": "Uzum · Payme · Click · Soliq OFD"
           }
-        ]
+        ],
+        "scope": "Uzum · Payme · Click · Soliq OFD"
       },
       "baito": {
         "category": "On-demand work",
@@ -418,8 +396,14 @@
             "layer": "Trust",
             "tech": "ID verification · moderation"
           }
-        ]
+        ],
+        "scope": "13 regions · 14 categories · KYC ID"
       }
+    },
+    "screenNames": {
+      "home": "Home",
+      "catalog": "Catalog",
+      "map": "Map"
     }
   },
   "Stack": {
@@ -436,10 +420,7 @@
   },
   "Closing": {
     "kicker": "Partnership",
-    "lines": [
-      "Let's build the",
-      "next system together."
-    ],
+    "lines": ["Let's build the", "next system together."],
     "description": "Describe the task in a few lines — within one business day we reply with a clear solution, timeline and estimate.",
     "cta": "Start a conversation",
     "telegram": "Telegram",

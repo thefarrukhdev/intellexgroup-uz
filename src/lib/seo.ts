@@ -73,7 +73,7 @@ export function organizationJsonLd() {
     foundingDate: String(COMPANY.founded),
     address: {
       "@type": "PostalAddress",
-      streetAddress: COMPANY.legalAddress,
+      addressRegion: "Samarkand",
       addressLocality: "Samarkand",
       addressCountry: "UZ",
     },

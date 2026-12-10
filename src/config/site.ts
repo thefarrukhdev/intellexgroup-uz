@@ -19,7 +19,7 @@ export const COMPANY = {
   legalName: '"INTELLEX GROUP" MAS\'ULIYATI CHEKLANGAN JAMIYATI',
   legalShort: "INTELLEX GROUP MChJ",
   tin: "312 932 219",
-  legalAddress: "Samarqand viloyati, Samarqand tumani, Pulimugob MFY, Umar Hayyom ko'chasi, 412-uy",
+  legalAddress: "Samarqand viloyati, Samarqand tumani",
   city: "Samarqand, O'zbekiston",
   founded: 2024,
   phone: { display: PHONE, href: `tel:${PHONE.replace(/\s+/g, "")}` },

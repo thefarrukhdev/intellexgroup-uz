@@ -19,9 +19,12 @@ describe("contactPayloadSchema", () => {
     expect(contactPayloadSchema.safeParse({ ...valid, email: undefined }).success).toBe(true);
   });
 
-  it.each(["123", "+998 90 abc 45 67", "1".repeat(25)])("rejects phone %j", (phone) => {
-    expect(contactPayloadSchema.safeParse({ ...valid, phone }).success).toBe(false);
-  });
+  it.each(["123", "+998 90 abc 45 67", "+998 90 123 45", "+998 90 123 45 678", "1".repeat(25)])(
+    "rejects phone %j",
+    (phone) => {
+      expect(contactPayloadSchema.safeParse({ ...valid, phone }).success).toBe(false);
+    },
+  );
 
   it("rejects an invalid email and unknown topic", () => {
     expect(contactPayloadSchema.safeParse({ ...valid, email: "nope" }).success).toBe(false);

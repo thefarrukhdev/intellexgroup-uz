@@ -28,16 +28,17 @@
     "ctaSecondary": "Ishlarni ko'rish",
     "metaEntity": "Tashkilot",
     "metaFounded": "Asos solingan",
-    "metaLive": "Ishlab turgan mahsulotlar"
+    "metaLive": "Ishlab turgan mahsulotlar",
+    "city": "Samarqand, O'zbekiston"
   },
   "Services": {
     "kicker": "Xizmatlar",
     "title": "Muhandislik yo'nalishlari",
-    "subtitle": "Yo'nalishni tanlang — tarkibiy rejani va muddatni ko'ring.",
+    "subtitle": "Yo'nalishni tanlang — nimalar topshirilishi, stek va muddatni ko'ring.",
     "timelineLabel": "O'rtacha muddat",
     "stackLabel": "Asosiy stek",
     "deliverablesLabel": "Nimalar topshiriladi",
-    "cta": "Ushbu yo'nalish bo'yicha hisoblash",
+    "cta": "Narxini hisoblash",
     "items": {
       "web": {
         "title": "Veb-platformalar",
@@ -141,11 +142,11 @@
       },
       "launch": {
         "title": "Reliz va Texnik Kuzatuv",
-        "duration": "Doimiy SLA",
+        "duration": "Kelishuv bo'yicha",
         "summary": "Yuklama testlari o'tkaziladi, SSL/zaxira nusxa sozlanadi va jamoangizga tizimdan foydalanish bo'yicha o'quv o'tkaziladi.",
         "deliverable": "Production tizim + manba kodi",
         "points": [
-          "24/7 uptime monitoringi va tezkor qo'llab-quvvatlash",
+          "Server monitoringi va kelishilgan tartibda qo'llab-quvvatlash",
           "To'liq repository va texnik hujjat topshirilishi"
         ]
       }
@@ -153,20 +154,17 @@
   },
   "About": {
     "kicker": "Kompaniya",
-    "title": "Samarqanddagi mustaqil muhandislik jamoasi",
-    "p1": "INTELLEX GROUP — buyurtma asosida biznes dasturlari yaratish bilan birga, o'zining Safaar va Baito mahsulotlarini ishlab chiqib boshqarayotgan texnologik kompaniya.",
-    "p2": "Biz chiroyli slaydlar emas, real to'lov, yuklama va soliq integratsiyalari bilan ishlaydigan barqaror tizimlar topshiramiz.",
+    "title": "Samarqanddagi mustaqil muhandislik studiyasi",
+    "p1": "INTELLEX GROUP — buyurtma asosida biznes dasturlari yaratish bilan birga, o'zining Safaar va Baito mahsulotlarini ishlab chiqib boshqarayotgan muhandislik studiyasi.",
+    "p2": "Biz slaydlar emas, mahalliy to'lov va soliq xizmatlariga ulangan, ishlaydigan tizimlar topshiramiz.",
     "metrics": {
       "platforms": "Ishlab turgan shaxsiy platforma",
-      "payments": "To'lov va OFD integratsiyasi",
-      "regions": "Baito tizimidagi faol hududlar",
-      "contract": "Rasmiy shartnoma va shaffof smeta"
+      "payments": "To'lov va fiskal integratsiyalar",
+      "regions": "Baito'da qamrab olingan hududlar"
     },
     "legalNameLabel": "Tashkilot",
     "tinLabel": "STIR",
-    "addressLabel": "Manzil",
-    "phoneLabel": "Telefon",
-    "emailLabel": "Email"
+    "addressLabel": "Manzil"
   },
   "ContactModal": {
     "title": "Bog'lanish",
@@ -199,21 +197,22 @@
     "validation": {
       "name_min": "Ism kamida 2 ta belgi bo'lsin",
       "name_max": "Ism juda uzun",
-      "phone_min": "To'g'ri telefon raqamini kiriting",
+      "phone_min": "Raqamni to'liq kiriting",
       "phone_max": "Telefon raqami juda uzun",
-      "phone_invalid": "Telefon formati noto'g'ri",
+      "phone_invalid": "Raqamni to'liq kiriting",
       "email_invalid": "Email noto'g'ri",
       "email_max": "Email juda uzun",
       "message_min": "Xabar kamida 10 ta belgi bo'lsin",
       "message_max": "Xabar juda uzun"
-    }
+    },
+    "errorRateLimited": "Juda ko'p urinish. Bir daqiqadan so'ng qayta urinib ko'ring.",
+    "errorContactVia": "Yoki to'g'ridan-to'g'ri bog'laning:"
   },
   "Footer": {
     "faq": "FAQ",
     "terms": "Shartlar",
     "privacy": "Maxfiylik",
     "tinLabel": "STIR",
-    "rights": "Barcha huquqlar himoyalangan.",
     "tagline": "Samarqanddagi muhandislik studiyasi. Veb, mobil va korporativ tizimlar.",
     "navigate": "Sahifalar",
     "contact": "Aloqa",
@@ -231,7 +230,7 @@
       "items": [
         {
           "q": "Loyiha qancha vaqt oladi?",
-          "a": "Veb-sayt yoki Telegram-bot 2–3 haftada, murakkab CRM/ERP tizimlari esa hajmga qarab 1–3 oyda bosqichma-bosqich topshiriladi."
+          "a": "Telegram-bot 2–3 hafta, veb-sayt 3–6 hafta, CRM/ERP tizimlari hajmiga qarab 4–12 hafta. Aniq muddat texnik topshiriq bosqichida kelishiladi."
         },
         {
           "q": "Narx qanday belgilanadi?",
@@ -260,7 +259,15 @@
           "body": "Aloqa formasi orqali yuborilgan ism, telefon, email va xabar faqat siz bilan bog'lanish hamda taklif tayyorlash uchun ishlatiladi."
         },
         {
-          "heading": "3. Aloqa",
+          "heading": "3. Ma'lumotlarni uzatish va saqlash",
+          "body": "Yuborilgan ma'lumotlar bizning ichki Telegram guruhimizga yetkaziladi (Telegram xizmati orqali). Ular sotilmaydi, uchinchi shaxslarga berilmaydi va so'rovingizni ko'rib chiqish uchun zarur muddatdan ortiq saqlanmaydi."
+        },
+        {
+          "heading": "4. Sizning huquqlaringiz",
+          "body": "Ma'lumotlaringizni ko'rish, tuzatish yoki o'chirishni so'rash uchun quyidagi manzilga yozing."
+        },
+        {
+          "heading": "5. Aloqa",
           "body": "Savollar uchun: info@intellexgroup.uz · +998 90 449 08 93."
         }
       ]
@@ -292,15 +299,14 @@
   "Work": {
     "kicker": "Ishlar",
     "title": "O'zimiz qurgan va har kuni yuritadigan platformalar",
-    "subtitle": "Taqdimot emas — real foydalanuvchilar, real to'lovlar, real yuklama.",
-    "caseStudy": "Case study",
+    "subtitle": "Ikkalasi ham ishlab turibdi: loyihalash, dizayn, kod va yuritish bizdan.",
+    "caseStudy": "Loyiha tahlili",
     "visit": "Saytni ochish",
     "roleLabel": "Rol",
-    "stackLabel": "Stack",
+    "stackLabel": "Texnologiyalar",
     "scopeLabel": "Qamrov",
     "categoryLabel": "Yo'nalish",
     "back": "Barcha ishlar",
-    "overview": "Umumiy ma'lumot",
     "challenge": "Vazifa",
     "approach": "Yondashuv",
     "features": "Nima qurildi",
@@ -364,7 +370,7 @@
         "features": [
           {
             "title": "Jonli xarita",
-            "body": "Leaflet asosidagi xaritada 13 hududdagi ishlar real vaqtda ko'rinadi."
+            "body": "13 hudud bo'yicha ishlar Leaflet xaritasida ko'rinadi."
           },
           {
             "title": "ID tasdiqlash",
@@ -409,7 +415,7 @@
   "Stack": {
     "kicker": "Integratsiyalar",
     "title": "Mahalliy infratuzilma bilan ishlashni bilamiz",
-    "subtitle": "To'lov, soliq va buxgalteriya tizimlari bilan ishlab chiqarishda sinalgan integratsiyalar.",
+    "subtitle": "Biz ulay oladigan to'lov, soliq va buxgalteriya tizimlari.",
     "groups": {
       "platform": "Platforma",
       "payments": "To'lovlar",

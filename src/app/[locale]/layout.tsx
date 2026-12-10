@@ -29,7 +29,13 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     ...pageMetadata({ locale, path: "", title, description: t("description") }),
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s · ${COMPANY.brandName}` },
-    icons: { icon: "/images/favicon-logo.png", apple: "/images/favicon-logo.png" },
+    icons: {
+      icon: [
+        { url: "/images/logo-mark.svg", type: "image/svg+xml" },
+        { url: "/images/favicon-logo.png", type: "image/png" },
+      ],
+      apple: "/images/favicon-logo.png",
+    },
   };
 }
 

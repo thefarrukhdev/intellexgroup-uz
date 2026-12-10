@@ -675,6 +675,18 @@ html.lenis body {
   border-radius: 8px;
 }
 
+/* Browser autofill paints inputs pale blue with dark text; keep the form's
+   own colours. The long transition stops Chrome's background from showing. */
+.contact-control:-webkit-autofill,
+.contact-control:-webkit-autofill:hover,
+.contact-control:-webkit-autofill:focus,
+.contact-control:autofill {
+  -webkit-text-fill-color: var(--color-paper);
+  caret-color: var(--color-paper);
+  box-shadow: 0 0 0 100rem var(--color-ink-2) inset;
+  transition: background-color 600000s 0s;
+}
+
 /* Contact modal entrance. */
 @media (prefers-reduced-motion: no-preference) {
   .modal-backdrop {

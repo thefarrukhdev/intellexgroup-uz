@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "i18n:check": "bun scripts/check-messages.ts",
+    "logo:generate": "bun scripts/generate-logo-mark.ts",
     "knip": "knip",
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run i18n:check && bun run test"
   },

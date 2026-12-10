@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 /** Shared look for the modal's text inputs and textarea (dark surface). */
 export const CONTACT_CONTROL_CLASS = cn(
-  "block w-full rounded-md border bg-ink-2 px-3.5 text-[0.9375rem] text-paper",
+  "contact-control block w-full rounded-md border bg-ink-2 px-3.5 text-[0.9375rem] text-paper",
   "transition-colors duration-200 outline-none placeholder:text-paper/35",
   "border-[var(--line-dark)] hover:border-paper/25 focus:border-lapis-bright",
   "aria-[invalid=true]:border-alert",

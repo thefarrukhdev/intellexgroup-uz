@@ -20,7 +20,6 @@ export const COMPANY = {
   legalShort: "INTELLEX GROUP MChJ",
   tin: "312 932 219",
   legalAddress: "Samarqand viloyati, Samarqand tumani",
-  city: "Samarqand, O'zbekiston",
   founded: 2024,
   phone: { display: PHONE, href: `tel:${PHONE.replace(/\s+/g, "")}` },
   email: { display: EMAIL, href: `mailto:${EMAIL}` },

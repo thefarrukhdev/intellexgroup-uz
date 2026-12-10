@@ -20,7 +20,7 @@ export function HeroSection() {
   const navigateToSection = useSectionNavigation();
   const meta = [
     { label: t("metaEntity"), value: COMPANY.legalShort },
-    { label: t("metaFounded"), value: `${COMPANY.founded} · ${COMPANY.city}` },
+    { label: t("metaFounded"), value: `${COMPANY.founded} · ${t("city")}` },
     {
       label: t("metaLive"),
       value: (

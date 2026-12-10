@@ -28,7 +28,8 @@
     "ctaSecondary": "See the work",
     "metaEntity": "Entity",
     "metaFounded": "Founded",
-    "metaLive": "Live products"
+    "metaLive": "Live products",
+    "city": "Samarkand, Uzbekistan"
   },
   "Services": {
     "kicker": "Services",
@@ -141,11 +142,11 @@
       },
       "launch": {
         "title": "Production Launch & SLA",
-        "duration": "Ongoing SLA",
+        "duration": "By agreement",
         "summary": "Load testing, automated backups, SSL provisioning, and team onboarding backed by continuous uptime monitoring.",
         "deliverable": "Production release & full source code",
         "points": [
-          "24/7 uptime monitoring and priority incident support",
+          "Server monitoring and support on agreed terms",
           "Full repository ownership and technical docs"
         ]
       }
@@ -155,18 +156,15 @@
     "kicker": "Company",
     "title": "Independent engineering studio in Samarkand",
     "p1": "INTELLEX GROUP engineers custom enterprise software while building and operating our own commercial platforms, Safaar and Baito.",
-    "p2": "We deliver production systems built for real payment rails, high traffic, and formal compliance — never slideware.",
+    "p2": "We deliver working systems connected to local payment and tax services — never slideware.",
     "metrics": {
       "platforms": "Live proprietary platforms",
-      "payments": "Payment & OFD integrations",
-      "regions": "Active regions on Baito map",
-      "contract": "Formal contract & transparent scope"
+      "payments": "Payment & fiscal integrations",
+      "regions": "Regions covered on Baito"
     },
     "legalNameLabel": "Entity",
     "tinLabel": "TIN",
-    "addressLabel": "Address",
-    "phoneLabel": "Phone",
-    "emailLabel": "Email"
+    "addressLabel": "Address"
   },
   "ContactModal": {
     "title": "Contact",
@@ -199,21 +197,22 @@
     "validation": {
       "name_min": "Name must be at least 2 characters",
       "name_max": "Name is too long",
-      "phone_min": "Enter a valid phone number",
+      "phone_min": "Enter the full phone number",
       "phone_max": "Phone number is too long",
-      "phone_invalid": "Invalid phone format",
+      "phone_invalid": "Enter the full phone number",
       "email_invalid": "Invalid email",
       "email_max": "Email is too long",
       "message_min": "Message must be at least 10 characters",
       "message_max": "Message is too long"
-    }
+    },
+    "errorRateLimited": "Too many attempts. Please try again in a minute.",
+    "errorContactVia": "Or contact us directly:"
   },
   "Footer": {
     "faq": "FAQ",
     "terms": "Terms",
     "privacy": "Privacy",
     "tinLabel": "TIN",
-    "rights": "All rights reserved.",
     "tagline": "An engineering studio in Samarkand. Web, mobile and enterprise systems.",
     "navigate": "Navigate",
     "contact": "Contact",
@@ -231,7 +230,7 @@
       "items": [
         {
           "q": "How long does a project take?",
-          "a": "Websites or Telegram bots take 2–3 weeks; custom CRM/ERP systems ship in milestones over 1–3 months."
+          "a": "Telegram bots take 2–3 weeks, websites 3–6 weeks and CRM/ERP systems 4–12 weeks depending on scope. The exact timeline is agreed at the specification stage."
         },
         {
           "q": "How is pricing set?",
@@ -260,7 +259,15 @@
           "body": "Name, phone, email, and message are used solely to reply and prepare a proposal."
         },
         {
-          "heading": "3. Contact",
+          "heading": "3. Sharing and storage",
+          "body": "Submitted details are delivered to our internal Telegram group (through the Telegram service). They are never sold or passed to third parties and are not kept longer than needed to handle your request."
+        },
+        {
+          "heading": "4. Your rights",
+          "body": "To see, correct or delete your data, write to the address below."
+        },
+        {
+          "heading": "5. Contact",
           "body": "Questions: info@intellexgroup.uz · +998 90 449 08 93."
         }
       ]
@@ -292,7 +299,7 @@
   "Work": {
     "kicker": "Work",
     "title": "Platforms we built and run every day",
-    "subtitle": "Not slide decks — real users, real payments, real load.",
+    "subtitle": "Both are live. Design, code and operations are ours.",
     "caseStudy": "Case study",
     "visit": "Visit site",
     "roleLabel": "Role",
@@ -300,7 +307,6 @@
     "scopeLabel": "Scope",
     "categoryLabel": "Category",
     "back": "All work",
-    "overview": "Overview",
     "challenge": "Challenge",
     "approach": "Approach",
     "features": "What we built",
@@ -364,7 +370,7 @@
         "features": [
           {
             "title": "Live map",
-            "body": "Jobs across 13 regions on a Leaflet map in real time."
+            "body": "Jobs across 13 regions shown on a Leaflet map."
           },
           {
             "title": "ID verification",
@@ -409,7 +415,7 @@
   "Stack": {
     "kicker": "Integrations",
     "title": "Fluent in local infrastructure",
-    "subtitle": "Payment, tax and accounting systems — integrations proven in production.",
+    "subtitle": "Payment, tax and accounting systems we integrate with.",
     "groups": {
       "platform": "Platform",
       "payments": "Payments",

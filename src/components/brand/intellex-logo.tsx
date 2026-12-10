@@ -10,9 +10,9 @@ interface IntellexLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { img: 34, wordmark: "text-lg", sub: "text-[0.42rem]" },
-  md: { img: 40, wordmark: "text-xl", sub: "text-[0.46rem]" },
-  lg: { img: 48, wordmark: "text-2xl", sub: "text-[0.52rem]" },
+  sm: { img: 34, wordmark: "text-lg", sub: "text-[0.5625rem]" },
+  md: { img: 40, wordmark: "text-xl", sub: "text-[0.625rem]" },
+  lg: { img: 48, wordmark: "text-2xl", sub: "text-[0.6875rem]" },
 } as const;
 
 export function IntellexLogo({ className, size = "md", surface = "light" }: IntellexLogoProps) {
@@ -22,7 +22,7 @@ export function IntellexLogo({ className, size = "md", surface = "light" }: Inte
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <span className="relative block shrink-0" style={{ width: dims.img, height: dims.img }}>
-        <IntellexGlobe variant="mark" />
+        <IntellexGlobe />
       </span>
       <span className="flex flex-col justify-center">
         <span
@@ -43,7 +43,7 @@ export function IntellexLogo({ className, size = "md", surface = "light" }: Inte
           <span
             className={cn(
               dims.sub,
-              "leading-none font-medium tracking-[0.4em]",
+              "leading-none font-medium tracking-[0.34em]",
               isLightText ? "text-paper/90" : "text-ink",
             )}
           >

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SERVICE_IDS } from "@/content/services";
+import { isValidPhone } from "@/features/contact/phone";
 
 /** Every service is a valid topic, plus general partnership enquiries. */
 export const SERVICE_TOPICS = [...SERVICE_IDS, "partnership"] as const;
@@ -30,6 +31,9 @@ export function isValidationCode(value: unknown): value is ValidationCode {
 
 const code = (value: ValidationCode) => value;
 
+/** Longest message accepted (shared by the form and the server schema). */
+export const MESSAGE_MAX_LENGTH = 2000;
+
 export const contactPayloadSchema = z.object({
   name: z.string().trim().min(2, code("name_min")).max(80, code("name_max")),
   phone: z
@@ -37,7 +41,8 @@ export const contactPayloadSchema = z.object({
     .trim()
     .min(7, code("phone_min"))
     .max(24, code("phone_max"))
-    .regex(/^[+\d\s()-]{7,24}$/, code("phone_invalid")),
+    .regex(/^[+\d\s()-]{7,24}$/, code("phone_invalid"))
+    .refine(isValidPhone, code("phone_invalid")),
   email: z
     .string()
     .trim()
@@ -46,7 +51,11 @@ export const contactPayloadSchema = z.object({
     .optional()
     .or(z.literal("")),
   topic: z.enum(SERVICE_TOPICS),
-  message: z.string().trim().min(10, code("message_min")).max(2000, code("message_max")),
+  message: z
+    .string()
+    .trim()
+    .min(10, code("message_min"))
+    .max(MESSAGE_MAX_LENGTH, code("message_max")),
   website: z.string().max(0).optional(), // Honeypot anti-spam field
 });
 

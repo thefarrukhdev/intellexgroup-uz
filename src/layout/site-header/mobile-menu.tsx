@@ -24,7 +24,7 @@ export function MobileMenu({ id, open, onNavigate, onContact, onClose }: MobileM
       aria-hidden={!open}
       inert={!open}
       className={cn(
-        "fixed inset-0 z-40 flex flex-col bg-ink px-[var(--gutter)] pt-24 pb-10 text-paper transition-[clip-path] duration-700 ease-in-out-quart md:hidden",
+        "fixed inset-0 z-40 flex flex-col bg-ink px-[var(--gutter)] pt-24 pb-10 text-paper transition-[clip-path] duration-700 ease-in-out-quart lg:hidden",
         open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
       )}
     >

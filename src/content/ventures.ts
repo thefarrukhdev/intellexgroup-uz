@@ -16,9 +16,6 @@ const perLocale = (base: string): LocalizedSrc => ({
   en: `${base}.en.jpg`,
 });
 
-/** For a screenshot that exists in one language only. */
-const sameForAll = (src: string): LocalizedSrc => ({ uz: src, ru: src, en: src });
-
 interface VentureScreen {
   key: ScreenKey;
   src: LocalizedSrc;
@@ -52,10 +49,10 @@ export const VENTURES: readonly Venture[] = [
     domain: "safaar.uz",
     stack: "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click",
     screens: [
-      { key: "home", src: sameForAll("/images/safaar-main.jpg") },
-      { key: "catalog", src: sameForAll("/images/safaar-hotels.jpg") },
+      { key: "home", src: perLocale("/images/safaar-main") },
+      { key: "catalog", src: perLocale("/images/safaar-hotels") },
     ],
-    tall: { src: sameForAll("/images/safaar-scroll.jpg"), width: 1430, height: 1190 },
+    tall: { src: perLocale("/images/safaar-scroll"), width: 1430, height: 1190 },
   },
   {
     id: "baito",

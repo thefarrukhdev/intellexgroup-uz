@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, type KeyboardEvent, type RefObject } from "react";
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+import { FOCUSABLE_SELECTOR, wrapTabFocus } from "@/lib/focus";
 
 interface UseDialogOptions {
   open: boolean;
@@ -56,19 +55,11 @@ export function useDialog({ open, onClose, initialFocusId }: UseDialogOptions): 
   }, [open, initialFocusId]);
 
   const onKeyDown = useCallback((event: KeyboardEvent<HTMLElement>) => {
-    if (event.key !== "Tab" || !panelRef.current) return;
-    const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (!first || !last) return;
-    const active = document.activeElement;
-    if (event.shiftKey && active === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    if (!panelRef.current) return;
+    wrapTabFocus(
+      event,
+      Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)),
+    );
   }, []);
 
   return { panelRef, onKeyDown };

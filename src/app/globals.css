@@ -87,6 +87,31 @@
   text-wrap: balance;
 }
 
+/*
+ * Hero headline size. Below `sm` it is a plain vw clamp (lines may wrap on
+ * phones). From `sm` up it is the smallest of two limits, so the three-line
+ * headline always fits the first screen and the shell:
+ *   - height: what is left of 100svh after ~30rem of header, eyebrow, copy,
+ *     buttons and the meta bar, split over three lines;
+ *   - width: shell content width divided by the widest line in em
+ *     (--title-em, set per locale by the hero section).
+ * Capped at 10rem, the most the 88rem shell holds for the widest Uzbek line.
+ */
+@utility hero-title {
+  font-size: clamp(2.25rem, 12vw, 3.5rem);
+
+  @media (min-width: 40rem) {
+    font-size: clamp(
+      2.5rem,
+      min(
+        calc((100svh - 30rem) / 3),
+        calc((min(100vw, 88rem) - 2 * var(--gutter)) / var(--title-em, 8.2))
+      ),
+      10rem
+    );
+  }
+}
+
 /* Underline that draws on hover. */
 @utility link-draw {
   background-image: linear-gradient(currentColor, currentColor);

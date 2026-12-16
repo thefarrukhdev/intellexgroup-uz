@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { TEAM_IDS } from "@/content/team";
 import { VENTURE_IDS } from "@/content/ventures";
 import { localizedLanguages, localizedUrl } from "@/lib/seo";
 
@@ -15,6 +16,11 @@ const ROUTES: readonly RouteSpec[] = [
     path: `/work/${id}`,
     changeFrequency: "monthly" as const,
     priority: 0.8,
+  })),
+  ...TEAM_IDS.map((id) => ({
+    path: `/team/${id}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
   })),
   ...["/faq", "/privacy", "/terms"].map((path) => ({
     path,

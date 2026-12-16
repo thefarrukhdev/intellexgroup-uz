@@ -166,6 +166,37 @@
     "tinLabel": "TIN",
     "addressLabel": "Address"
   },
+  "Team": {
+    "kicker": "Team",
+    "title": "The people behind the platforms",
+    "subtitle": "A small engineering team that designs, builds and runs what it ships.",
+    "back": "Whole team",
+    "discussTitle": "Want to build something together?",
+    "discussCta": "Get in touch",
+    "next": "Next person",
+    "members": {
+      "farrukh": {
+        "role": "Founder & Lead Engineer",
+        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      },
+      "member-2": {
+        "role": "Frontend Engineer",
+        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      },
+      "member-3": {
+        "role": "Backend Engineer",
+        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      },
+      "member-4": {
+        "role": "Product Designer",
+        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      },
+      "member-5": {
+        "role": "Project Manager",
+        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      }
+    }
+  },
   "ContactModal": {
     "title": "Contact",
     "description": "Leave your details and we will follow up shortly.",

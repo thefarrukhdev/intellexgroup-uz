@@ -166,6 +166,37 @@
     "tinLabel": "STIR",
     "addressLabel": "Manzil"
   },
+  "Team": {
+    "kicker": "Jamoa",
+    "title": "Platformalar ortidagi odamlar",
+    "subtitle": "O'zi loyihalaydigan, quradigan va yuritadigan kichik muhandislik jamoasi.",
+    "back": "Butun jamoa",
+    "discussTitle": "Birgalikda biror narsa quramizmi?",
+    "discussCta": "Bog'lanish",
+    "next": "Keyingi inson",
+    "members": {
+      "farrukh": {
+        "role": "Asoschi va bosh muhandis",
+        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+      },
+      "member-2": {
+        "role": "Frontend muhandis",
+        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+      },
+      "member-3": {
+        "role": "Backend muhandis",
+        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+      },
+      "member-4": {
+        "role": "Mahsulot dizayneri",
+        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+      },
+      "member-5": {
+        "role": "Loyiha menejeri",
+        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+      }
+    }
+  },
   "ContactModal": {
     "title": "Bog'lanish",
     "description": "Kontaktlaringizni qoldiring — tez orada aloqaga chiqamiz.",

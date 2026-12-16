@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { resolveLocale, setPageLocale, type LocalePageProps } from "@/i18n/page-props";
+import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { TEAM_IDS, getMemberWithNext, isTeamId } from "@/content/team";
+import { GirihPattern } from "@/features/girih/girih-pattern";
+import { TiltedPhoto } from "@/features/team/components/tilted-photo";
+import { TeamContact } from "@/features/team/components/team-contact";
+import { Reveal, SplitLines } from "@/components/ui/reveal";
+import { Section } from "@/components/ui/section";
+import { pageMetadata } from "@/lib/seo";
+
+type TeamMemberPageProps = LocalePageProps<{ slug: string }>;
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) => TEAM_IDS.map((slug) => ({ locale, slug })));
+}
+
+export async function generateMetadata({ params }: TeamMemberPageProps): Promise<Metadata> {
+  const [locale, { slug }] = await Promise.all([resolveLocale(params), params]);
+  if (!isTeamId(slug)) notFound();
+  const { member } = getMemberWithNext(slug);
+  const t = await getTranslations({ locale, namespace: "Team" });
+  return pageMetadata({
+    locale,
+    path: `/team/${slug}`,
+    title: `${member.name} — ${t(`members.${slug}.role`)}`,
+    description: t(`members.${slug}.bio`),
+  });
+}
+
+export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
+  const [, { slug }] = await Promise.all([setPageLocale(params), params]);
+  if (!isTeamId(slug)) notFound();
+
+  const { member, next } = getMemberWithNext(slug);
+  const t = await getTranslations("Team");
+  const role = t(`members.${slug}.role`);
+
+  return (
+    <article>
+      <Section
+        as="header"
+        tone="dark"
+        className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      >
+        <GirihPattern
+          className="-z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] text-paper"
+          strokeOpacity={0.1}
+          interlaceOpacity={0.04}
+        />
+        <div className="shell">
+          <Link href="/#team" className="link-draw label text-paper/60">
+            ← {t("back")}
+          </Link>
+
+          <div className="mt-12 grid items-end gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <TiltedPhoto
+                src={member.photo}
+                alt={`${member.name} — ${role}`}
+                priority
+                sizes="(min-width: 768px) 30vw, 100vw"
+                className="aspect-[4/5]"
+              />
+            </div>
+            <div className="md:col-span-7 md:col-start-6">
+              <p className="label text-stone">{role}</p>
+              <SplitLines
+                as="h1"
+                lines={[member.name]}
+                className="mt-4 text-[clamp(3rem,8vw,7rem)] display"
+              />
+              <Reveal delayMs={160}>
+                <p className="mt-8 max-w-xl font-serif text-xl leading-snug text-paper/80 italic sm:text-2xl">
+                  {t(`members.${slug}.bio`)}
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="light" className="py-24 sm:py-32">
+        <div className="shell grid gap-10 md:grid-cols-2">
+          <TeamContact title={t("discussTitle")} cta={t("discussCta")} />
+          {next.id !== member.id ? (
+            <Link href={`/team/${next.id}`} className="group block md:text-right">
+              <span className="label text-stone-dark">{t("next")}</span>
+              <span className="mt-3 block text-5xl display transition-colors group-hover:text-lapis sm:text-6xl">
+                {next.name} →
+              </span>
+            </Link>
+          ) : null}
+        </div>
+      </Section>
+    </article>
+  );
+}

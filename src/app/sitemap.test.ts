@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
+import { TEAM_IDS } from "@/content/team";
 import { VENTURE_IDS } from "@/content/ventures";
 import { localizedLanguages, localizedUrl } from "@/lib/seo";
 import sitemap from "./sitemap";
 
 describe("sitemap", () => {
   const entries = sitemap();
-  const paths = ["", ...VENTURE_IDS.map((id) => `/work/${id}`), "/faq", "/privacy", "/terms"];
+  const paths = [
+    "",
+    ...VENTURE_IDS.map((id) => `/work/${id}`),
+    ...TEAM_IDS.map((id) => `/team/${id}`),
+    "/faq",
+    "/privacy",
+    "/terms",
+  ];
 
   it("has one entry per route and locale", () => {
     expect(entries).toHaveLength(paths.length * routing.locales.length);

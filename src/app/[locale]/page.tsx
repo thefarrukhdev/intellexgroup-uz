@@ -6,6 +6,7 @@ import { ServicesSection } from "@/features/home/sections/services-section";
 import { ProcessSection } from "@/features/home/sections/process-section";
 import { StackSection } from "@/features/home/sections/stack-section";
 import { CompanySection } from "@/features/home/sections/company-section";
+import { TeamSection } from "@/features/home/sections/team-section";
 import { ClosingSection } from "@/features/home/sections/closing-section";
 
 export default async function HomePage({ params }: LocalePageProps) {
@@ -20,6 +21,7 @@ export default async function HomePage({ params }: LocalePageProps) {
       <ProcessSection />
       <StackSection />
       <CompanySection />
+      <TeamSection />
       <ClosingSection />
     </>
   );

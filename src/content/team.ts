@@ -5,6 +5,7 @@ export const TEAM_IDS = [
   "adhambek-olimjonov",
   "saidkarim-niyazov",
   "husan-saidazamov",
+  "bekzod-idiyev",
 ] as const;
 
 export type TeamId = (typeof TEAM_IDS)[number];
@@ -87,6 +88,17 @@ export const TEAM: readonly TeamMember[] = [
       { kind: "github", href: "https://github.com/HusanSaidazamov" },
       { kind: "linkedin", href: "https://www.linkedin.com/in/husan-saida-zamov-88122a299/" },
       { kind: "telegram", href: "https://t.me/MIDDLE_004" },
+    ],
+  },
+  {
+    id: "bekzod-idiyev",
+    name: "Bekzod Idiyev",
+    photo: "/images/team/bekzod-idiyev.jpg",
+    links: [
+      { kind: "website", href: "https://bekzod-idiyev-portfolio.vercel.app" },
+      { kind: "github", href: "https://github.com/bekzodidiye" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/bekzod-idiyev" },
+      { kind: "telegram", href: "https://t.me/toyneden" },
     ],
   },
 ];

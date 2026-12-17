@@ -179,7 +179,7 @@
     "members": {
       "farrukh": {
         "role": "Full-stack muhandis",
-        "bio": "Veb-mahsulotlarni interfeysdan API'gacha quradi. Hozir Safaar ustida ishlaydi: O'zbekistondagi mehmonxonalar uchun bron platformasi. Next.js, TypeScript, NestJS va PostgreSQL."
+        "bio": "Frontendga urg'u beruvchi full-stack muhandis. Veb-mahsulotlarni interfeysdan API'gacha quradi: O'zbekistondagi mehmonxonalar uchun Safaar bron platformasi va INTELLEX sayti. Next.js, React, TypeScript, NestJS va PostgreSQL."
       },
       "ozodbek-salimov": {
         "role": "Infratuzilma muhandisi",
@@ -187,7 +187,7 @@
       },
       "amirxon-abdumannonov": {
         "role": "Data Science",
-        "bio": "Ma'lumotlarni qiymatga, murakkab muammolarni innovatsion yechimlarga aylantiraman. Data Science, Machine Learning va sun'iy intellekt yordamida biznes uchun aqlli, samarali va kelajakka yo'naltirilgan texnologiyalar yarataman."
+        "bio": "Mashinali o'qitish bilan shug'ullanadi: klassik algoritmlarni NumPy'da noldan yozadi — logistik regressiya, naive Bayes, KNN va k-means. Ularni real ma'lumotlarda, masalan, Nyu-Yorkdagi 48 000 ta ijara e'lonida sinaydi. Python, scikit-learn va C/C++."
       },
       "adhambek-olimjonov": {
         "role": "Kiberxavfsizlik mutaxassisi va loyiha menejeri",
@@ -195,11 +195,15 @@
       },
       "saidkarim-niyazov": {
         "role": "Kiberxavfsizlik va AI xavfsizligi muhandisi",
-        "bio": "Xavfsizlik yechimlarini loyihalaydi va joriy etadi, zaifliklarni aniqlab bartaraf qiladi, sun'iy intellektga asoslangan tizimlar va raqamli infratuzilma uchun himoya mexanizmlarini ishlab chiqadi."
+        "bio": "Kiberxavfsizlik yo'nalishiga e'tibor qaratadi. Samarqanddan, School 21 bitiruvchisi va INTELLEX jamoasining dastlabki a'zosi. Safaar bo'yicha mijozlar bilan ishlash, hamkorlik va marketingga javob beradi. Shuningdek Android uchun ochiq kodli o'zbek klaviaturasini yaratgan."
       },
       "husan-saidazamov": {
         "role": "DevOps va mobil dasturchi",
-        "bio": "Flutter va React Native'da mobil ilovalar yaratish, ularni Docker va CI/CD orqali avtomatik build, test va deploy qilish ustida ishlaydi. Backend API'lar bilan ishlash, Linux serverlarni sozlash va tizim barqarorligiga javob beradi."
+        "bio": "React Native va Flutter'da mobil ilovalar yaratadi, jumladan 2-toifa diabet bilan yashovchilar uchun DIA AI sog'liq yordamchisi. Docker va CI/CD orqali build, test va deploy'ni avtomatlashtiradi, Linux serverlarning barqarorligini ta'minlaydi."
+      },
+      "bekzod-idiyev": {
+        "role": "Python backend dasturchi",
+        "bio": "FastAPI va Django'da backend servislar va REST API'lar, aiogram asosida Telegram botlar yaratadi. PostgreSQL, Redis va Docker bilan ishlaydi, toza arxitektura va barqaror ishlashga e'tibor beradi."
       }
     }
   },

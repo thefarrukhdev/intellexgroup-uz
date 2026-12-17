@@ -68,7 +68,7 @@ export function ContactModal() {
           <header className="pr-10">
             <p className="flex items-center gap-3 label text-paper/60">
               <span aria-hidden="true" className="h-px w-8 bg-lapis-bright" />
-              INTELLEX GROUP
+              INTELLEX
             </p>
             <h2 id={submitted ? undefined : TITLE_ID} className="mt-4 text-3xl display">
               {t("title")}

@@ -47,8 +47,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={locale} className={fontVariables}>
       <head>
+        {/* Browser extensions inject <script> tags into <head> before hydration, and React
+            can pair them with this tag and report a false mismatch. The JSON-LD is static
+            and server-rendered, so silencing the warning on this one element is safe. */}
         <script
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
         />
       </head>

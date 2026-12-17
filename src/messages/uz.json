@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "INTELLEX Group — IT tizimlar va raqamli mahsulotlar",
-    "description": "INTELLEX GROUP MChJ (Samarqand): veb-platformalar, mobil ilovalar, CRM/ERP tizimlari hamda Safaar va Baito mahsulotlari.",
+    "title": "INTELLEX — IT tizimlar va raqamli mahsulotlar",
+    "description": "INTELLEX (Samarqand): veb-platformalar, mobil ilovalar, CRM/ERP tizimlari hamda Safaar va Baito mahsulotlari.",
     "faqTitle": "Savol-javoblar",
     "faqDescription": "Muddatlar, shartnoma va qo'llab-quvvatlash haqida qisqacha javoblar.",
     "privacyTitle": "Maxfiylik siyosati",
@@ -155,7 +155,7 @@
   "About": {
     "kicker": "Kompaniya",
     "title": "Samarqanddagi mustaqil muhandislik studiyasi",
-    "p1": "INTELLEX GROUP — buyurtma asosida biznes dasturlari yaratish bilan birga, o'zining Safaar va Baito mahsulotlarini ishlab chiqib boshqarayotgan muhandislik studiyasi.",
+    "p1": "INTELLEX — buyurtma asosida biznes dasturlari yaratish bilan birga, o'zining Safaar va Baito mahsulotlarini ishlab chiqib boshqarayotgan muhandislik studiyasi.",
     "p2": "Biz slaydlar emas, mahalliy to'lov va soliq xizmatlariga ulangan, ishlaydigan tizimlar topshiramiz.",
     "metrics": {
       "platforms": "Ishlab turgan shaxsiy platforma",
@@ -165,6 +165,39 @@
     "legalNameLabel": "Tashkilot",
     "tinLabel": "STIR",
     "addressLabel": "Manzil"
+  },
+  "Team": {
+    "kicker": "Jamoa",
+    "title": "Platformalar ortidagi odamlar",
+    "subtitle": "O'zi loyihalaydigan, quradigan va yuritadigan kichik muhandislik jamoasi.",
+    "back": "Butun jamoa",
+    "discussTitle": "Birgalikda biror narsa quramizmi?",
+    "discussCta": "Bog'lanish",
+    "next": "Keyingi inson",
+    "website": "Sayt",
+    "newTab": "yangi oynada ochiladi",
+    "members": {
+      "farrukh": {
+        "role": "Full-stack muhandis",
+        "bio": "Veb-mahsulotlarni interfeysdan API'gacha quradi. Hozir Safaar ustida ishlaydi: O'zbekistondagi mehmonxonalar uchun bron platformasi. Next.js, TypeScript, NestJS va PostgreSQL."
+      },
+      "ozodbek-salimov": {
+        "role": "Infratuzilma muhandisi",
+        "bio": "Texnik infratuzilma va tizimlarni qo'llab-quvvatlash sohasida 2 yil ishlagan: server va tarmoq texnologiyalarini sozlaydi, monitoring va xizmat ko'rsatishni olib boradi."
+      },
+      "amirxon-abdumannonov": {
+        "role": "Data Science",
+        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+      },
+      "adhambek-olimjonov": {
+        "role": "Kiberxavfsizlik mutaxassisi va loyiha menejeri",
+        "bio": "Kiberxavfsizlik yo'nalishida ishlaydi: zaifliklarni tahlil qilish, tarmoq xavfsizligi va tizimlarni himoyalash. Shuningdek loyihalarni boshqaradi."
+      },
+      "saidkarim-niyazov": {
+        "role": "Kiberxavfsizlik va AI xavfsizligi muhandisi",
+        "bio": "Xavfsizlik yechimlarini loyihalaydi va joriy etadi, zaifliklarni aniqlab bartaraf qiladi, sun'iy intellektga asoslangan tizimlar va raqamli infratuzilma uchun himoya mexanizmlarini ishlab chiqadi."
+      }
+    }
   },
   "ContactModal": {
     "title": "Bog'lanish",
@@ -296,7 +329,7 @@
   "Manifesto": {
     "kicker": "Yondashuv",
     "text": "Samarqand ustalari olti asrdan beri turgan gumbazlarni sirkul va chizg'ich bilan chizsa bo'ladigan oddiy qoidalar asosida qurishgan. Biz dasturiy ta'minotni xuddi shunday quramiz: aniq tuzilma, halol material va yuk ostida ham buzilmaydigan detallar.",
-    "signature": "INTELLEX GROUP muhandislik jamoasi"
+    "signature": "INTELLEX muhandislik jamoasi"
   },
   "Work": {
     "kicker": "Ishlar",

@@ -116,18 +116,6 @@ export async function renderOgImage({ kicker, title, subtitle, domain }: OgImage
           <div style={{ display: "flex", fontSize: 34, fontWeight: 600, letterSpacing: 8 }}>
             <span>INTELLE</span>
             <span style={{ color: LAPIS }}>X</span>
-            <span
-              style={{
-                marginLeft: 14,
-                fontSize: 18,
-                letterSpacing: 6,
-                opacity: 0.6,
-                alignSelf: "flex-end",
-                paddingBottom: 4,
-              }}
-            >
-              GROUP
-            </span>
           </div>
         </div>
 

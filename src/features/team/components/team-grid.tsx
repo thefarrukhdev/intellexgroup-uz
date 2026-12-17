@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 
@@ -71,6 +71,7 @@ const ROOT_STYLE = {
 export function TeamGrid({ members, className }: TeamGridProps) {
   const rootStyle = { ...ROOT_STYLE, "--tg-cols": columnsFor(members.length) } as CSSProperties;
   const rootRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -153,84 +154,130 @@ export function TeamGrid({ members, className }: TeamGridProps) {
     };
   }, []);
 
+  // Phone carousel: track the card that is most visible, for the "02 / 05" counter.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const box = root.getBoundingClientRect();
+      let best = 0;
+      let bestVisible = -1;
+      Array.from(root.children).forEach((child, index) => {
+        const rect = child.getBoundingClientRect();
+        const visible = Math.min(rect.right, box.right) - Math.max(rect.left, box.left);
+        // On ties the later card wins, so the last one can be reached at the scroll end.
+        if (visible >= bestVisible) {
+          bestVisible = visible;
+          best = index;
+        }
+      });
+      setActive(best);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    root.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      root.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   return (
-    <ul
-      ref={rootRef}
-      style={rootStyle}
-      className={`relative flex flex-wrap justify-center gap-3 ${className ?? ""}`.trim()}
-    >
-      {members.map((member, index) => (
-        <li
-          key={member.id}
-          className="w-[calc((100%_-_0.75rem)_/_2)] min-w-0 lg:w-[calc((100%_-_(var(--tg-cols)_-_1)_*_0.75rem)_/_var(--tg-cols))]"
-        >
-          <Link
-            href={member.href}
-            className="group relative isolate flex flex-col gap-3 overflow-hidden rounded-[22px] bg-paper p-2 text-ink shadow-[0_6px_18px_-10px_rgba(10,11,14,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    <>
+      <ul
+        ref={rootRef}
+        style={rootStyle}
+        // Phones: one swipeable row with the next card peeking in (CSS scroll-snap, no library).
+        // From `sm` up it is the wrapping grid with a centred last row.
+        className={`relative flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain max-sm:-mx-5 max-sm:-mb-4 max-sm:scroll-px-5 max-sm:px-5 max-sm:pt-1 max-sm:pb-5 sm:snap-none sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden ${className ?? ""}`.trim()}
+      >
+        {members.map((member, index) => (
+          <li
+            key={member.id}
+            className="w-[80%] shrink-0 snap-start sm:w-[calc((100%_-_0.75rem)_/_2)] sm:shrink lg:w-[calc((100%_-_(var(--tg-cols)_-_1)_*_0.75rem)_/_var(--tg-cols))]"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10"
-              style={{
-                background: WASH,
-                opacity: "calc(0.25 * var(--chroma-power, 0))",
-                WebkitMaskImage: MASK,
-                maskImage: MASK,
-              }}
-            />
-            <div
-              data-chroma-area=""
-              className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-ink/[0.06]"
+            <Link
+              href={member.href}
+              className="group relative isolate flex h-full flex-col gap-3 overflow-hidden rounded-[22px] bg-paper p-2 text-ink shadow-[0_6px_18px_-10px_rgba(10,11,14,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
             >
-              <Image
-                src={member.photo}
-                alt={`${member.name} — ${member.role}`}
-                fill
-                sizes="(min-width: 1024px) 30vw, 46vw"
-                className="object-cover"
-                style={{ filter: "grayscale(1)" }}
-              />
-              {/* Colour layer: shown through the spotlight, in full on touch screens
-                  (no hover there) and while the card has keyboard focus. */}
-              <Image
-                src={member.photo}
-                alt=""
+              <span
                 aria-hidden="true"
-                fill
-                sizes="(min-width: 1024px) 30vw, 46vw"
-                className="object-cover group-focus-visible:[mask-image:none]! group-focus-visible:opacity-100! [@media(hover:none)]:[mask-image:none]! [@media(hover:none)]:opacity-100!"
+                className="pointer-events-none absolute inset-0 -z-10"
                 style={{
+                  background: WASH,
+                  opacity: "calc(0.25 * var(--chroma-power, 0))",
+                  WebkitMaskImage: MASK,
+                  maskImage: MASK,
+                }}
+              />
+              <div
+                data-chroma-area=""
+                className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-ink/[0.06]"
+              >
+                <Image
+                  src={member.photo}
+                  alt={`${member.name} — ${member.role}`}
+                  fill
+                  sizes="(min-width: 1024px) 30vw, 46vw"
+                  className="object-cover"
+                  style={{ filter: "grayscale(1)" }}
+                />
+                {/* Colour layer: shown only through the pointer spotlight and while the card has
+                  keyboard focus. Touch screens stay greyscale. */}
+                <Image
+                  src={member.photo}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(min-width: 1024px) 30vw, 46vw"
+                  className="object-cover group-focus-visible:[mask-image:none]! group-focus-visible:opacity-100!"
+                  style={{
+                    opacity: "var(--chroma-power, 0)",
+                    WebkitMaskImage: MASK,
+                    maskImage: MASK,
+                  }}
+                />
+              </div>
+              <div className="flex items-baseline justify-between gap-4 px-1.5 pb-1">
+                <div className="min-w-0">
+                  <p className="line-clamp-2 text-base font-semibold tracking-[-0.01em]">
+                    {member.name}
+                  </p>
+                  <p className="line-clamp-2 text-sm text-stone-dark">{member.role}</p>
+                </div>
+                <span aria-hidden="true" className="shrink-0 label text-stone tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                style={{
+                  boxShadow:
+                    "inset 0 0 0 1px var(--chroma-accent), inset 0 0 16px -8px var(--chroma-accent)",
                   opacity: "var(--chroma-power, 0)",
                   WebkitMaskImage: MASK,
                   maskImage: MASK,
                 }}
               />
-            </div>
-            <div className="flex items-baseline justify-between gap-4 px-1.5 pb-1">
-              <div className="min-w-0">
-                <p className="line-clamp-2 text-base font-semibold tracking-[-0.01em]">
-                  {member.name}
-                </p>
-                <p className="line-clamp-2 text-sm text-stone-dark">{member.role}</p>
-              </div>
-              <span aria-hidden="true" className="shrink-0 label text-stone tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-[inherit]"
-              style={{
-                boxShadow:
-                  "inset 0 0 0 1px var(--chroma-accent), inset 0 0 16px -8px var(--chroma-accent)",
-                opacity: "var(--chroma-power, 0)",
-                WebkitMaskImage: MASK,
-                maskImage: MASK,
-              }}
-            />
-          </Link>
-        </li>
-      ))}
-    </ul>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div aria-hidden="true" className="mt-8 flex items-center gap-4 sm:hidden">
+        <span className="label text-stone tabular-nums">
+          {String(active + 1).padStart(2, "0")} / {String(members.length).padStart(2, "0")}
+        </span>
+        <span className="relative h-px flex-1 bg-paper/15">
+          <span
+            className="absolute inset-y-0 left-0 bg-paper transition-[width] duration-300"
+            style={{ width: `${((active + 1) / members.length) * 100}%` }}
+          />
+        </span>
+      </div>
+    </>
   );
 }

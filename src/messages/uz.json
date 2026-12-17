@@ -187,7 +187,7 @@
       },
       "amirxon-abdumannonov": {
         "role": "Data Science",
-        "bio": "Vaqtincha profil. Qisqa bio bilan almashtiring: bu odam nima quradi, qaysi texnologiyalar bilan ishlaydi va qaysi loyihalarga mas'ul."
+        "bio": "Ma'lumotlarni qiymatga, murakkab muammolarni innovatsion yechimlarga aylantiraman. Data Science, Machine Learning va sun'iy intellekt yordamida biznes uchun aqlli, samarali va kelajakka yo'naltirilgan texnologiyalar yarataman."
       },
       "adhambek-olimjonov": {
         "role": "Kiberxavfsizlik mutaxassisi va loyiha menejeri",
@@ -196,6 +196,10 @@
       "saidkarim-niyazov": {
         "role": "Kiberxavfsizlik va AI xavfsizligi muhandisi",
         "bio": "Xavfsizlik yechimlarini loyihalaydi va joriy etadi, zaifliklarni aniqlab bartaraf qiladi, sun'iy intellektga asoslangan tizimlar va raqamli infratuzilma uchun himoya mexanizmlarini ishlab chiqadi."
+      },
+      "husan-saidazamov": {
+        "role": "DevOps va mobil dasturchi",
+        "bio": "Flutter va React Native'da mobil ilovalar yaratish, ularni Docker va CI/CD orqali avtomatik build, test va deploy qilish ustida ishlaydi. Backend API'lar bilan ishlash, Linux serverlarni sozlash va tizim barqarorligiga javob beradi."
       }
     }
   },

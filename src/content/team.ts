@@ -4,6 +4,7 @@ export const TEAM_IDS = [
   "amirxon-abdumannonov",
   "adhambek-olimjonov",
   "saidkarim-niyazov",
+  "husan-saidazamov",
 ] as const;
 
 export type TeamId = (typeof TEAM_IDS)[number];
@@ -50,13 +51,21 @@ export const TEAM: readonly TeamMember[] = [
     id: "amirxon-abdumannonov",
     name: "Amirxon Abdumannonov",
     photo: "/images/team/amirxon.jpg",
-    links: [],
+    links: [
+      { kind: "github", href: "https://github.com/Amirxonx7" },
+      { kind: "telegram", href: "https://t.me/robettal" },
+      { kind: "instagram", href: "https://www.instagram.com/amirxon__/" },
+    ],
   },
   {
     id: "adhambek-olimjonov",
     name: "Adhambek Olimjonov",
     photo: "/images/team/adhambek.jpg",
-    links: [],
+    links: [
+      { kind: "linkedin", href: "https://www.linkedin.com/in/adhambek-olimjonov-8079b8389/" },
+      { kind: "telegram", href: "https://t.me/Adhambek77" },
+      { kind: "instagram", href: "https://www.instagram.com/adhambek_olimjonov/" },
+    ],
   },
   {
     id: "saidkarim-niyazov",
@@ -65,9 +74,19 @@ export const TEAM: readonly TeamMember[] = [
     links: [
       { kind: "website", href: "https://saidkarimniyazov.vercel.app" },
       { kind: "github", href: "https://github.com/niyazovsaidkarim" },
-      { kind: "telegram", href: "https://t.me/saidkarimniyazov_blog" },
+      { kind: "telegram", href: "https://t.me/skniyazov" },
       { kind: "instagram", href: "https://www.instagram.com/saidkarim.niyazov/" },
       { kind: "youtube", href: "https://www.youtube.com/@saidkarim.niyazov" },
+    ],
+  },
+  {
+    id: "husan-saidazamov",
+    name: "Husan Saidazamov",
+    photo: "/images/team/husan-saidazamov.jpg",
+    links: [
+      { kind: "github", href: "https://github.com/HusanSaidazamov" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/husan-saida-zamov-88122a299/" },
+      { kind: "telegram", href: "https://t.me/MIDDLE_004" },
     ],
   },
 ];

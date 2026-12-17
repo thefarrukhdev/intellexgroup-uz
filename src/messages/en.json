@@ -187,7 +187,7 @@
       },
       "amirxon-abdumannonov": {
         "role": "Data Science",
-        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+        "bio": "I turn data into value and complex problems into innovative solutions. Using Data Science, Machine Learning and artificial intelligence, I build smart, efficient and future-oriented technology for business."
       },
       "adhambek-olimjonov": {
         "role": "Cybersecurity specialist and project manager",
@@ -196,6 +196,10 @@
       "saidkarim-niyazov": {
         "role": "Cybersecurity and AI Security Engineer",
         "bio": "Designs and implements security solutions, identifies and mitigates vulnerabilities, and develops security mechanisms for AI-powered systems and digital infrastructures."
+      },
+      "husan-saidazamov": {
+        "role": "DevOps and mobile developer",
+        "bio": "Builds mobile apps in Flutter and React Native and automates their build, test and deployment with Docker and CI/CD. Works with backend APIs, configures Linux servers and is responsible for system stability."
       }
     }
   },

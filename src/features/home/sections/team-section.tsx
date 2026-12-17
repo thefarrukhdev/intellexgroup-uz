@@ -16,9 +16,14 @@ export function TeamSection() {
   }));
 
   return (
-    <Section id="team" tone="sand" className="py-28 sm:py-40">
+    <Section id="team" tone="dark" className="py-28 sm:py-40">
       <div className="shell">
-        <SectionHeader kicker={t("kicker")} title={t("title")} subtitle={t("subtitle")} />
+        <SectionHeader
+          kicker={t("kicker")}
+          title={t("title")}
+          subtitle={t("subtitle")}
+          surface="dark"
+        />
         <TeamGrid members={members} className="mt-16 sm:mt-24" />
       </div>
     </Section>

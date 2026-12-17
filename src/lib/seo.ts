@@ -3,7 +3,7 @@ import { routing } from "@/i18n/routing";
 import { COMPANY, SITE_URL } from "@/config/site";
 
 const LOGO_PATH = "/images/logo-intellex.png";
-const SITE_NAME = `${COMPANY.brandName} ${COMPANY.brandSub}`;
+const SITE_NAME = COMPANY.brandName;
 
 /** Absolute URL of `path` (e.g. "/work/baito") in `locale`. */
 export function localizedUrl(locale: string, path = ""): string {

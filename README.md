@@ -1,4 +1,4 @@
-# INTELLEX Group — `intellexgroup.uz`
+# INTELLEX — `intellexgroup.uz`
 
 Corporate site of **INTELLEX GROUP MChJ** (Samarkand): an engineering studio that builds and runs
 web platforms, mobile apps and CRM/ERP systems, including its own products **Safaar** and **Baito**.

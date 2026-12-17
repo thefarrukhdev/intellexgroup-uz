@@ -6,7 +6,7 @@ import { SITE_HOST } from "@/config/site";
 import { TEAM_IDS, getMemberWithNext, isTeamId } from "@/content/team";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/features/og/og-image";
 
-export const alt = "INTELLEX Group — team";
+export const alt = "INTELLEX — team";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

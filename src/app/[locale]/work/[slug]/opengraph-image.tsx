@@ -5,7 +5,7 @@ import { resolveLocale, type LocalePageProps } from "@/i18n/page-props";
 import { VENTURE_IDS, getVentureWithNext, isVentureId } from "@/content/ventures";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/features/og/og-image";
 
-export const alt = "INTELLEX Group — case study";
+export const alt = "INTELLEX — case study";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

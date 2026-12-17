@@ -15,12 +15,11 @@ const TELEGRAM_HANDLE = "intellex_group";
 
 export const COMPANY = {
   brandName: "INTELLEX",
-  brandSub: "GROUP",
   legalName: '"INTELLEX GROUP" MAS\'ULIYATI CHEKLANGAN JAMIYATI',
   legalShort: "INTELLEX GROUP MChJ",
   tin: "312 932 219",
   legalAddress: "Samarqand viloyati, Samarqand tumani",
-  founded: 2024,
+  founded: 2025,
   phone: { display: PHONE, href: `tel:${PHONE.replace(/\s+/g, "")}` },
   email: { display: EMAIL, href: `mailto:${EMAIL}` },
   telegram: { handle: `@${TELEGRAM_HANDLE}`, href: `https://t.me/${TELEGRAM_HANDLE}` },

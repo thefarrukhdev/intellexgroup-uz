@@ -10,9 +10,9 @@ interface IntellexLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { img: 34, wordmark: "text-lg", sub: "text-[0.5625rem]" },
-  md: { img: 40, wordmark: "text-xl", sub: "text-[0.625rem]" },
-  lg: { img: 48, wordmark: "text-2xl", sub: "text-[0.6875rem]" },
+  sm: { img: 34, wordmark: "text-lg" },
+  md: { img: 40, wordmark: "text-xl" },
+  lg: { img: 48, wordmark: "text-2xl" },
 } as const;
 
 export function IntellexLogo({ className, size = "md", surface = "light" }: IntellexLogoProps) {
@@ -28,31 +28,12 @@ export function IntellexLogo({ className, size = "md", surface = "light" }: Inte
         <span
           className={cn(
             dims.wordmark,
-            "mt-0.5 leading-none font-semibold tracking-[0.15em]",
+            "leading-none font-semibold tracking-[0.15em]",
             isLightText ? "text-paper" : "text-ink",
           )}
         >
           INTELLE
           <span className={isLightText ? "text-lapis-bright" : "text-lapis"}>X</span>
-        </span>
-        <span className="mt-1 flex items-center gap-1.5 opacity-90">
-          <span
-            className={cn("h-[1.5px] flex-1", isLightText ? "bg-paper/80" : "bg-ink")}
-            aria-hidden="true"
-          />
-          <span
-            className={cn(
-              dims.sub,
-              "leading-none font-medium tracking-[0.34em]",
-              isLightText ? "text-paper/90" : "text-ink",
-            )}
-          >
-            GROUP
-          </span>
-          <span
-            className={cn("h-[1.5px] flex-1", isLightText ? "bg-paper/80" : "bg-ink")}
-            aria-hidden="true"
-          />
         </span>
       </span>
     </span>

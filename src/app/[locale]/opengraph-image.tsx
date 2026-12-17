@@ -4,7 +4,7 @@ import { resolveLocale, type LocalePageProps } from "@/i18n/page-props";
 import { SITE_HOST } from "@/config/site";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/features/og/og-image";
 
-export const alt = "INTELLEX Group";
+export const alt = "INTELLEX";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

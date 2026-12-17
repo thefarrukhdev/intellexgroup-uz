@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "INTELLEX Group — Software Systems & Digital Products",
-    "description": "INTELLEX GROUP LLC (Samarkand): web platforms, mobile apps, CRM/ERP systems, and proprietary platforms Safaar and Baito.",
+    "title": "INTELLEX — Software Systems & Digital Products",
+    "description": "INTELLEX (Samarkand): web platforms, mobile apps, CRM/ERP systems, and proprietary platforms Safaar and Baito.",
     "faqTitle": "FAQ",
     "faqDescription": "Short answers on timelines, contracts, and support.",
     "privacyTitle": "Privacy Policy",
@@ -155,7 +155,7 @@
   "About": {
     "kicker": "Company",
     "title": "Independent engineering studio in Samarkand",
-    "p1": "INTELLEX GROUP engineers custom enterprise software while building and operating our own commercial platforms, Safaar and Baito.",
+    "p1": "INTELLEX engineers custom enterprise software while building and operating our own commercial platforms, Safaar and Baito.",
     "p2": "We deliver working systems connected to local payment and tax services — never slideware.",
     "metrics": {
       "platforms": "Live proprietary platforms",
@@ -174,26 +174,28 @@
     "discussTitle": "Want to build something together?",
     "discussCta": "Get in touch",
     "next": "Next person",
+    "website": "Website",
+    "newTab": "opens in a new tab",
     "members": {
       "farrukh": {
-        "role": "Founder & Lead Engineer",
+        "role": "Full-stack engineer",
+        "bio": "Builds web products from interface to API. Currently working on Safaar, a booking platform for hotels in Uzbekistan. Next.js, TypeScript, NestJS and PostgreSQL."
+      },
+      "ozodbek-salimov": {
+        "role": "Infrastructure engineer",
+        "bio": "Two years in technical infrastructure and systems support: configures server and network technologies, and handles monitoring and maintenance."
+      },
+      "amirxon-abdumannonov": {
+        "role": "Data Science",
         "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
       },
-      "member-2": {
-        "role": "Frontend Engineer",
-        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      "adhambek-olimjonov": {
+        "role": "Cybersecurity specialist and project manager",
+        "bio": "Works in cybersecurity: vulnerability analysis, network security and system protection. Also manages projects."
       },
-      "member-3": {
-        "role": "Backend Engineer",
-        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
-      },
-      "member-4": {
-        "role": "Product Designer",
-        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
-      },
-      "member-5": {
-        "role": "Project Manager",
-        "bio": "Placeholder profile. Replace with a short bio: what this person builds, their stack and the projects they own."
+      "saidkarim-niyazov": {
+        "role": "Cybersecurity and AI Security Engineer",
+        "bio": "Designs and implements security solutions, identifies and mitigates vulnerabilities, and develops security mechanisms for AI-powered systems and digital infrastructures."
       }
     }
   },
@@ -327,7 +329,7 @@
   "Manifesto": {
     "kicker": "Approach",
     "text": "Samarkand's masters raised domes that have stood for six centuries on rules simple enough to draw with a compass and a straightedge. We build software the same way: clear structure, honest materials, and details that hold up under load.",
-    "signature": "The INTELLEX GROUP engineering team"
+    "signature": "The INTELLEX engineering team"
   },
   "Work": {
     "kicker": "Work",

@@ -51,6 +51,17 @@ function falloffStops(softness: number): string {
   return stops.join(", ");
 }
 
+/**
+ * Columns on wide screens. Up to four people share one row; beyond that pick 3 or 4 so the
+ * last row is as full as possible (5 -> 3 + 2, 6 -> 3 + 3, 7 -> 4 + 3, 8 -> 4 + 4). Rows are
+ * centred, so a short last row still sits under the others instead of hugging the left edge.
+ */
+function columnsFor(count: number): number {
+  if (count <= 4) return Math.max(1, count);
+  const lastRow = (cols: number) => count % cols || cols;
+  return lastRow(4) > lastRow(3) ? 4 : 3;
+}
+
 const ROOT_STYLE = {
   "--chroma-r": `${RADIUS_PX}px`,
   "--chroma-stops": falloffStops(SOFTNESS),
@@ -58,6 +69,7 @@ const ROOT_STYLE = {
 } as CSSProperties;
 
 export function TeamGrid({ members, className }: TeamGridProps) {
+  const rootStyle = { ...ROOT_STYLE, "--tg-cols": columnsFor(members.length) } as CSSProperties;
   const rootRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -144,11 +156,14 @@ export function TeamGrid({ members, className }: TeamGridProps) {
   return (
     <ul
       ref={rootRef}
-      style={ROOT_STYLE}
-      className={`relative grid grid-cols-2 gap-3 lg:grid-cols-3 ${className ?? ""}`.trim()}
+      style={rootStyle}
+      className={`relative flex flex-wrap justify-center gap-3 ${className ?? ""}`.trim()}
     >
       {members.map((member, index) => (
-        <li key={member.id} className="min-w-0">
+        <li
+          key={member.id}
+          className="w-[calc((100%_-_0.75rem)_/_2)] min-w-0 lg:w-[calc((100%_-_(var(--tg-cols)_-_1)_*_0.75rem)_/_var(--tg-cols))]"
+        >
           <Link
             href={member.href}
             className="group relative isolate flex flex-col gap-3 overflow-hidden rounded-[22px] bg-paper p-2 text-ink shadow-[0_6px_18px_-10px_rgba(10,11,14,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -193,7 +208,9 @@ export function TeamGrid({ members, className }: TeamGridProps) {
             </div>
             <div className="flex items-baseline justify-between gap-4 px-1.5 pb-1">
               <div className="min-w-0">
-                <p className="truncate text-base font-semibold tracking-[-0.01em]">{member.name}</p>
+                <p className="line-clamp-2 text-base font-semibold tracking-[-0.01em]">
+                  {member.name}
+                </p>
                 <p className="line-clamp-2 text-sm text-stone-dark">{member.role}</p>
               </div>
               <span aria-hidden="true" className="shrink-0 label text-stone tabular-nums">

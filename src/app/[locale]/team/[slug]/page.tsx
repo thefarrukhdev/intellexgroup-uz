@@ -8,6 +8,7 @@ import { TEAM_IDS, getMemberWithNext, isTeamId } from "@/content/team";
 import { GirihPattern } from "@/features/girih/girih-pattern";
 import { TiltedPhoto } from "@/features/team/components/tilted-photo";
 import { TeamContact } from "@/features/team/components/team-contact";
+import { TeamLinks } from "@/features/team/components/team-links";
 import { Reveal, SplitLines } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { pageMetadata } from "@/lib/seo";
@@ -73,12 +74,15 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
               <SplitLines
                 as="h1"
                 lines={[member.name]}
-                className="mt-4 text-[clamp(3rem,8vw,7rem)] display"
+                className="mt-4 text-[clamp(2.75rem,6vw,5rem)] display"
               />
               <Reveal delayMs={160}>
                 <p className="mt-8 max-w-xl font-serif text-xl leading-snug text-paper/80 italic sm:text-2xl">
                   {t(`members.${slug}.bio`)}
                 </p>
+              </Reveal>
+              <Reveal delayMs={240}>
+                <TeamLinks links={member.links} name={member.name} />
               </Reveal>
             </div>
           </div>

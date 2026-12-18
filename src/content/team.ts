@@ -46,7 +46,11 @@ export const TEAM: readonly TeamMember[] = [
     id: "ozodbek-salimov",
     name: "Ozodbek Salimov",
     photo: "/images/team/ozodbek-salimov.jpg",
-    links: [],
+    links: [
+      { kind: "github", href: "https://github.com/Scarygun" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/ozodbek-salimov-676814321/" },
+      { kind: "telegram", href: "https://t.me/skddevops" },
+    ],
   },
   {
     id: "amirxon-abdumannonov",

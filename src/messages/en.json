@@ -179,7 +179,7 @@
     "members": {
       "farrukh": {
         "role": "Full-stack engineer",
-        "bio": "Frontend-first full-stack engineer. Builds web products from interface to API: Safaar, a hotel booking platform for Uzbekistan, and the INTELLEX website. Next.js, React, TypeScript, NestJS and PostgreSQL."
+        "bio": "Builds web products from interface to API. Currently working on Safaar, a booking platform for hotels in Uzbekistan. Next.js, TypeScript, NestJS and PostgreSQL."
       },
       "ozodbek-salimov": {
         "role": "Infrastructure engineer",
@@ -187,7 +187,7 @@
       },
       "amirxon-abdumannonov": {
         "role": "Data Science",
-        "bio": "Works in machine learning and implements classic algorithms from scratch in NumPy: logistic regression, naive Bayes, KNN and k-means. Tests them on real data, such as 48,000 New York rental listings. Python, scikit-learn and C/C++."
+        "bio": "I turn data into value and complex problems into innovative solutions. Using Data Science, Machine Learning and artificial intelligence, I build smart, efficient and future-oriented technology for business."
       },
       "adhambek-olimjonov": {
         "role": "Cybersecurity specialist and project manager",
@@ -195,11 +195,11 @@
       },
       "saidkarim-niyazov": {
         "role": "Cybersecurity and AI Security Engineer",
-        "bio": "Focused on cybersecurity. School 21 graduate from Samarkand and part of the INTELLEX team from the start. Handles customer relations, partnerships and marketing for Safaar. Also created an open-source Uzbek keyboard for Android."
+        "bio": "Designs and implements security solutions, identifies and mitigates vulnerabilities, and develops security mechanisms for AI-powered systems and digital infrastructures."
       },
       "husan-saidazamov": {
         "role": "DevOps and mobile developer",
-        "bio": "Builds mobile apps in React Native and Flutter, among them DIA AI, a health assistant for people with type 2 diabetes. Automates build, test and deployment with Docker and CI/CD and keeps Linux servers stable."
+        "bio": "Builds mobile apps in Flutter and React Native and automates their build, test and deployment with Docker and CI/CD. Works with backend APIs, configures Linux servers and is responsible for system stability."
       },
       "bekzod-idiyev": {
         "role": "Python backend developer",

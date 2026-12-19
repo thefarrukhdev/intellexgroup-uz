@@ -69,7 +69,8 @@ export function WorkSection() {
                 <div className="md:col-span-9">
                   <Link
                     href={caseStudyHref}
-                    aria-label={`${venture.domain} — ${venture.name}, ${t("caseStudy")}`}
+                    // Starts with the words on screen, so voice control can activate it by reading them.
+                    aria-label={`${venture.domain} ${t("openCaseStudy")} — ${venture.name}`}
                     className="group relative block"
                   >
                     <div className="scrub-open">

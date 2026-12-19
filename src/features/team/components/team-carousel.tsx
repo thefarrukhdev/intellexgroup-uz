@@ -632,7 +632,7 @@ export function TeamCarousel({ members, labels, className }: TeamCarouselProps) 
                     </p>
                     <p className="line-clamp-2 text-sm text-stone-dark">{member.role}</p>
                   </div>
-                  <span aria-hidden="true" className="shrink-0 label text-stone tabular-nums">
+                  <span aria-hidden="true" className="shrink-0 label text-stone-dark tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>

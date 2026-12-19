@@ -67,12 +67,7 @@ export function WorkSection() {
                 </div>
 
                 <div className="md:col-span-9">
-                  <Link
-                    href={caseStudyHref}
-                    // Starts with the words on screen, so voice control can activate it by reading them.
-                    aria-label={`${venture.domain} ${t("openCaseStudy")} — ${venture.name}`}
-                    className="group relative block"
-                  >
+                  <Link href={caseStudyHref} className="group relative block">
                     <div className="scrub-open">
                       <ViewTransition
                         name={coverTransitionName(venture.id)}
@@ -87,12 +82,12 @@ export function WorkSection() {
                         />
                       </ViewTransition>
                     </div>
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-4 bottom-4 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-paper shadow-lg transition-colors duration-300 group-hover:bg-lapis sm:right-6 sm:bottom-6"
-                    >
+                    <span className="absolute right-4 bottom-4 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-paper shadow-lg transition-colors duration-300 group-hover:bg-lapis sm:right-6 sm:bottom-6">
                       {t("openCaseStudy")}
-                      <span className="transition-transform duration-500 ease-out-quint group-hover:translate-x-1">
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-500 ease-out-quint group-hover:translate-x-1"
+                      >
                         →
                       </span>
                     </span>

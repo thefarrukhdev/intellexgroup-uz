@@ -91,7 +91,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
                 </span>
               </h1>
               <p
-                className="intro-rise mt-8 max-w-xl font-serif text-xl leading-snug text-paper/80 italic sm:text-2xl"
+                className="intro-rise mt-8 max-w-xl text-lg leading-relaxed text-pretty text-paper/75 sm:text-xl"
                 style={at(1000)}
               >
                 {t(`members.${slug}.bio`)}

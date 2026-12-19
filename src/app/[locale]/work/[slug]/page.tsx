@@ -88,7 +88,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             lines={[venture.name]}
             className="mt-4 text-[clamp(4rem,14vw,12rem)] display"
           />
-          <p className="mt-6 max-w-2xl font-serif text-2xl leading-snug text-paper/80 italic sm:text-3xl">
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-pretty text-paper/80 sm:text-2xl">
             {t(`items.${slug}.tagline`)}
           </p>
           <MetaList

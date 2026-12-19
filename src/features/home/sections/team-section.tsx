@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { TEAM } from "@/content/team";
-import { TeamGrid } from "@/features/team/components/team-grid";
+import { TeamCarousel } from "@/features/team/components/team-carousel";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 
@@ -24,7 +24,17 @@ export function TeamSection() {
           subtitle={t("subtitle")}
           surface="dark"
         />
-        <TeamGrid members={members} className="mt-16 sm:mt-24" />
+        <TeamCarousel
+          members={members}
+          labels={{
+            group: t("carouselLabel"),
+            previous: t("carouselPrev"),
+            next: t("carouselNext"),
+            pause: t("carouselPause"),
+            play: t("carouselPlay"),
+          }}
+          className="mt-10 sm:mt-24"
+        />
       </div>
     </Section>
   );

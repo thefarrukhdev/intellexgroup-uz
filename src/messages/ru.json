@@ -176,6 +176,11 @@
     "next": "Следующий человек",
     "website": "Сайт",
     "newTab": "откроется в новой вкладке",
+    "carouselLabel": "Участники команды",
+    "carouselPrev": "Предыдущие участники",
+    "carouselNext": "Следующие участники",
+    "carouselPause": "Остановить автопрокрутку",
+    "carouselPlay": "Включить автопрокрутку",
     "members": {
       "farrukh": {
         "role": "Full-stack инженер",

@@ -176,6 +176,11 @@
     "next": "Next person",
     "website": "Website",
     "newTab": "opens in a new tab",
+    "carouselLabel": "Team members",
+    "carouselPrev": "Previous people",
+    "carouselNext": "Next people",
+    "carouselPause": "Pause automatic scrolling",
+    "carouselPlay": "Start automatic scrolling",
     "members": {
       "farrukh": {
         "role": "Full-stack engineer",

@@ -176,6 +176,11 @@
     "next": "Keyingi inson",
     "website": "Sayt",
     "newTab": "yangi oynada ochiladi",
+    "carouselLabel": "Jamoa a'zolari",
+    "carouselPrev": "Oldingi a'zolar",
+    "carouselNext": "Keyingi a'zolar",
+    "carouselPause": "Avtomatik aylantirishni to'xtatish",
+    "carouselPlay": "Avtomatik aylantirishni boshlash",
     "members": {
       "farrukh": {
         "role": "Full-stack muhandis",

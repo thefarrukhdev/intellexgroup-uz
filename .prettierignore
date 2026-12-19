@@ -2,6 +2,3 @@
 node_modules
 bun.lock
 public
-
-# Search engine ownership files are kept exactly as issued.
-public/yandex_*.html

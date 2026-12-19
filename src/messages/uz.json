@@ -368,11 +368,11 @@
     "items": {
       "safaar": {
         "category": "Turizm marketpleysi",
-        "metaDescription": "Safaar — INTELLEX mahsuloti: O'zbekiston bo'ylab mehmonxona va dacha bron qilish platformasi. Uzum, Payme, Click to'lovlari va Soliq OFD cheklari.",
+        "metaDescription": "Safaar — INTELLEX mahsuloti: O'zbekiston bo'ylab mehmonxona va dacha bron qilish platformasi. Uzum, Payme va Click to'lovlari.",
         "tagline": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish.",
         "role": "Mahsulot, dizayn, muhandislik, yuritish",
         "challenge": "Mehmonxona va dacha egalarining aksariyati hali ham telefon va messenjer orqali ishlaydi: narxlar eskiradi, bo'sh xonalar ko'rinmaydi, to'lov va chek qo'lda rasmiylashtiriladi. Mehmon uchun esa ishonchli, bir joyda solishtirib band qilish imkoni yo'q edi.",
-        "approach": "Biz katalog, band qilish, to'lov va fiskallashtirishni bitta zanjirga birlashtirdik. Egalar o'z kabinetidan obyektni boshqaradi, mehmon esa uch tilda qidiradi, solishtiradi va mahalliy to'lov tizimlari orqali to'laydi — chek avtomatik ravishda Soliq OFD'ga yuboriladi.",
+        "approach": "Biz katalog, band qilish va to'lovni bitta zanjirga birlashtirdik. Egalar o'z kabinetidan obyektni boshqaradi, mehmon esa uch tilda qidiradi, solishtiradi va mahalliy to'lov tizimlari orqali to'laydi. Uzum Checkout to'lovlarida fiskal chek ma'lumoti ham yuboriladi.",
         "features": [
           {
             "title": "Ko'p tilli katalog",
@@ -387,8 +387,8 @@
             "body": "Uzum, Payme va Click orqali to'lov, idempotent webhook'lar bilan."
           },
           {
-            "title": "Avtomatik fiskallashtirish",
-            "body": "Har bir to'lov uchun Soliq OFD cheki qo'l mehnatisiz shakllanadi."
+            "title": "Fiskal chek",
+            "body": "Uzum Checkout to'lovlarida fiskal chek ma'lumoti avtomatik yuboriladi."
           }
         ],
         "architecture": [

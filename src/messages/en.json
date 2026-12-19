@@ -368,11 +368,11 @@
     "items": {
       "safaar": {
         "category": "Travel marketplace",
-        "metaDescription": "Safaar by INTELLEX: hotel and cottage booking across Uzbekistan, with Uzum, Payme and Click payments and automatic Soliq OFD receipts.",
+        "metaDescription": "Safaar by INTELLEX: hotel and cottage booking across Uzbekistan, with Uzum, Payme and Click payments.",
         "tagline": "Online booking for hotels, cottages and travel services across Uzbekistan.",
         "role": "Product, design, engineering, operations",
         "challenge": "Most hotel and cottage owners still run on phone calls and messengers: prices go stale, free rooms are invisible, and payments and receipts are handled by hand. Guests had no trustworthy way to compare and book in one place.",
-        "approach": "We joined catalog, booking, payment and fiscalization into one chain. Owners manage their property from a portal; guests search and compare in three languages and pay through local rails — the receipt goes to Soliq OFD automatically.",
+        "approach": "We joined catalog, booking and payment into one chain. Owners manage their property from a portal; guests search and compare in three languages and pay through local rails. Uzum Checkout payments also send the fiscal receipt data.",
         "features": [
           {
             "title": "Multilingual catalog",
@@ -387,8 +387,8 @@
             "body": "Uzum, Payme and Click checkout with idempotent webhooks."
           },
           {
-            "title": "Automatic fiscalization",
-            "body": "A Soliq OFD receipt is issued for every payment with no manual work."
+            "title": "Fiscal receipts",
+            "body": "Uzum Checkout payments send the fiscal receipt data automatically."
           }
         ],
         "architecture": [

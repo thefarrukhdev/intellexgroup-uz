@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 /** Shared look for the modal's text inputs and textarea (dark surface). */
 export const CONTACT_CONTROL_CLASS = cn(
-  "contact-control block w-full rounded-md border bg-ink-2 px-3.5 text-[0.9375rem] text-paper",
+  "contact-control block w-full rounded-md border bg-ink-2 px-3.5 text-base text-paper",
   "transition-colors duration-200 outline-none placeholder:text-paper/35",
   "border-[var(--line-dark)] hover:border-paper/25 focus:border-lapis-bright",
   "aria-[invalid=true]:border-alert",
@@ -32,7 +32,10 @@ interface ContactFieldProps {
 export function ContactField({ id, label, hint, error, children, className }: ContactFieldProps) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 flex items-baseline gap-2 label text-paper/70">
+      <label
+        htmlFor={id}
+        className="mb-2 flex flex-wrap items-baseline gap-x-2 label text-paper/70"
+      >
         {label}
         {hint ? <span className="text-paper/40 normal-case">{hint}</span> : null}
       </label>

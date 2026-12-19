@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SITE_URL } from "@/config/site";
 import { routing } from "@/i18n/routing";
-import {
-  localizedLanguages,
-  localizedUrl,
-  organizationJsonLd,
-  pageMetadata,
-  serializeJsonLd,
-} from "./seo";
+import { localizedLanguages, localizedUrl, pageMetadata, serializeJsonLd } from "./seo";
 
 describe("localizedUrl", () => {
   it("joins origin, locale and path", () => {
@@ -37,7 +31,8 @@ describe("pageMetadata", () => {
       url: `${SITE_URL}/ru/faq`,
       title: "FAQ",
       description: "Ответы",
-      locale: "ru",
+      locale: "ru_RU",
+      alternateLocale: ["uz_UZ", "en_US"],
       type: "website",
     });
     // The card image is supplied by opengraph-image files; an explicit
@@ -62,14 +57,5 @@ describe("serializeJsonLd", () => {
     const json = serializeJsonLd({ name: "</script><script>alert(1)</script>" });
     expect(json).not.toContain("<");
     expect(JSON.parse(json)).toEqual({ name: "</script><script>alert(1)</script>" });
-  });
-});
-
-describe("organizationJsonLd", () => {
-  it("describes the organisation at the canonical origin", () => {
-    const data = organizationJsonLd();
-    expect(data["@type"]).toBe("Organization");
-    expect(data.url).toBe(SITE_URL);
-    expect(data.logo.startsWith(SITE_URL)).toBe(true);
   });
 });

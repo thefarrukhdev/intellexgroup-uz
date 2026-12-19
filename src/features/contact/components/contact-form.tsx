@@ -110,7 +110,7 @@ export function ContactForm({ open, initialTopic, onSuccess }: ContactFormProps)
         {...register("website")}
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <ContactField id="contact-name" label={t("nameLabel")} error={text(errors.name?.message)}>
           <input
             type="text"
@@ -147,7 +147,7 @@ export function ContactForm({ open, initialTopic, onSuccess }: ContactFormProps)
         </ContactField>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <ContactField
           id="contact-email"
           label={t("emailLabel")}

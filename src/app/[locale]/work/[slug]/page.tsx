@@ -15,7 +15,9 @@ import { MetaList } from "@/components/ui/meta-list";
 import { Reveal, SplitLines } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { formatIndex } from "@/lib/format";
+import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { productJsonLd } from "@/lib/structured-data";
 
 type CaseStudyPageProps = LocalePageProps<{ slug: string }>;
 
@@ -44,7 +46,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
     locale,
     path: `/work/${slug}`,
     title: `${venture.name} — ${t(`items.${slug}.category`)}`,
-    description: t(`items.${slug}.tagline`),
+    description: t(`items.${slug}.metaDescription`),
     type: "article",
   });
 }
@@ -68,6 +70,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <article>
+      <JsonLd
+        data={productJsonLd({
+          locale,
+          id: venture.id,
+          name: venture.name,
+          productUrl: venture.url,
+          category: venture.category,
+          description: t(`items.${slug}.tagline`),
+          features: features.map((feature) => feature.title),
+          screenshots: venture.screens.map((screen) => screen.src[locale]),
+          workLabel: t("kicker"),
+        })}
+      />
       <Section
         as="header"
         tone="dark"

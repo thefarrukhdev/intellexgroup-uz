@@ -11,7 +11,10 @@ import { ContactModalProvider } from "@/features/contact/components/contact-moda
 import { SiteFooter } from "@/layout/site-footer";
 import { SiteHeader } from "@/layout/site-header/site-header";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { organizationJsonLd, pageMetadata, serializeJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { TEAM } from "@/content/team";
+import { pageMetadata } from "@/lib/seo";
+import { siteJsonLd } from "@/lib/structured-data";
 
 type LocaleLayoutProps = LocalePageProps & { children: ReactNode };
 
@@ -29,12 +32,14 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     ...pageMetadata({ locale, path: "", title, description: t("description") }),
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s · ${COMPANY.brandName}` },
+    // Square raster icons for search results; browsers that can prefer the SVG.
     icons: {
       icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
         { url: "/images/logo-mark.svg", type: "image/svg+xml" },
-        { url: "/images/favicon-logo.png", type: "image/png" },
+        { url: "/images/icon-512.png", type: "image/png", sizes: "512x512" },
       ],
-      apple: "/images/favicon-logo.png",
+      apple: "/images/apple-icon.png",
     },
   };
 }
@@ -43,18 +48,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const locale = await setPageLocale(params);
 
   const nav = await getTranslations("Navigation");
+  const meta = await getTranslations("Metadata");
 
   return (
     <html lang={locale} className={fontVariables}>
       <head>
-        {/* Browser extensions inject <script> tags into <head> before hydration, and React
-            can pair them with this tag and report a false mismatch. The JSON-LD is static
-            and server-rendered, so silencing the warning on this one element is safe. */}
-        <script
-          type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
-        />
+        <JsonLd data={siteJsonLd({ locale, description: meta("description"), team: TEAM })} />
       </head>
       <body className="flex min-h-screen flex-col bg-paper text-ink">
         <NextIntlClientProvider>

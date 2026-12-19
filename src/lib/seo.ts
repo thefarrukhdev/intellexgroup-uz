@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { routing } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { COMPANY, SITE_URL } from "@/config/site";
+import { clip } from "@/lib/format";
 
-const LOGO_PATH = "/images/logo-intellex.png";
 const SITE_NAME = COMPANY.brandName;
+
+/** Open Graph wants a territory as well as a language. */
+const OG_LOCALE: Record<AppLocale, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_US" };
 
 /** Absolute URL of `path` (e.g. "/work/baito") in `locale`. */
 export function localizedUrl(locale: string, path = ""): string {
@@ -19,7 +22,7 @@ export function localizedLanguages(path = ""): Record<string, string> {
 }
 
 interface PageMetadataInput {
-  locale: string;
+  locale: AppLocale;
   /** Path after the locale segment: "" for home, "/faq", "/work/baito". */
   path: string;
   title: string;
@@ -41,44 +44,25 @@ export function pageMetadata({
   type = "website",
 }: PageMetadataInput): Metadata {
   const url = localizedUrl(locale, path);
+  // Search results and link previews cut long text mid-word; a profile bio can be long.
+  const summary = clip(description, 200);
   return {
     title,
-    description,
+    description: summary,
     alternates: { canonical: url, languages: localizedLanguages(path) },
     openGraph: {
       type,
       url,
       title,
-      description,
+      description: summary,
       siteName: SITE_NAME,
-      locale,
+      locale: OG_LOCALE[locale],
+      alternateLocale: routing.locales.filter((other) => other !== locale).map((l) => OG_LOCALE[l]),
       // No `images`: the opengraph-image file convention supplies a card per
       // page (explicit images here would override it, see features/og).
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description: summary },
   };
-}
-
-/** schema.org Organization for the legal entity. */
-export function organizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: COMPANY.legalShort,
-    legalName: COMPANY.legalName,
-    url: SITE_URL,
-    logo: `${SITE_URL}${LOGO_PATH}`,
-    email: COMPANY.email.display,
-    telephone: COMPANY.phone.display,
-    foundingDate: String(COMPANY.founded),
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: "Samarkand",
-      addressLocality: "Samarkand",
-      addressCountry: "UZ",
-    },
-    sameAs: [COMPANY.telegram.href, COMPANY.instagram.href],
-  } as const;
 }
 
 /**

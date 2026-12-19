@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { setPageLocale, type LocalePageProps } from "@/i18n/page-props";
 import { LegalDocumentLayout } from "@/features/legal/legal-document-layout";
 import { legalMetadata } from "@/features/legal/legal-page";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqJsonLd } from "@/lib/structured-data";
 
 interface FaqItem {
   q: string;
@@ -11,12 +13,13 @@ interface FaqItem {
 export const generateMetadata = legalMetadata("faq");
 
 export default async function FaqPage({ params }: LocalePageProps) {
-  await setPageLocale(params);
+  const locale = await setPageLocale(params);
   const t = await getTranslations("LegalPages");
   const items = t.raw("faq.items") as FaqItem[];
 
   return (
     <LegalDocumentLayout badge={t("faq.badge")} title={t("faq.title")} subtitle={t("faq.subtitle")}>
+      <JsonLd data={faqJsonLd(locale, items)} />
       {items.map((item) => (
         <details key={item.q} className="group py-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">

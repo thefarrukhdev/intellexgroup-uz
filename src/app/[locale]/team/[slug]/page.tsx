@@ -11,7 +11,9 @@ import { TiltedPhoto } from "@/features/team/components/tilted-photo";
 import { TeamContact } from "@/features/team/components/team-contact";
 import { TeamLinks } from "@/features/team/components/team-links";
 import { Section } from "@/components/ui/section";
+import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { profileJsonLd } from "@/lib/structured-data";
 
 /** Start offset (ms) of one step of the profile intro; see `.intro-*` in globals.css. */
 const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: TeamMemberPageProps): Promise
 }
 
 export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
-  const [, { slug }] = await Promise.all([setPageLocale(params), params]);
+  const [locale, { slug }] = await Promise.all([setPageLocale(params), params]);
   if (!isTeamId(slug)) notFound();
 
   const { member, next } = getMemberWithNext(slug);
@@ -47,6 +49,15 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
 
   return (
     <article>
+      <JsonLd
+        data={profileJsonLd({
+          locale,
+          member,
+          role,
+          bio: t(`members.${slug}.bio`),
+          teamLabel: t("kicker"),
+        })}
+      />
       <Section
         as="header"
         tone="dark"

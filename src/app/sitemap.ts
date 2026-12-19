@@ -1,26 +1,32 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { TEAM_IDS } from "@/content/team";
-import { VENTURE_IDS } from "@/content/ventures";
+import { SITE_URL } from "@/config/site";
+import { TEAM } from "@/content/team";
+import { VENTURES } from "@/content/ventures";
+import type { AppLocale } from "@/i18n/routing";
 import { localizedLanguages, localizedUrl } from "@/lib/seo";
 
 interface RouteSpec {
   path: string;
   changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
   priority: number;
+  /** Pictures on the page, as site-relative paths, for image search. */
+  images?: (locale: AppLocale) => readonly string[];
 }
 
 const ROUTES: readonly RouteSpec[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
-  ...VENTURE_IDS.map((id) => ({
+  ...VENTURES.map(({ id, screens }) => ({
     path: `/work/${id}`,
     changeFrequency: "monthly" as const,
     priority: 0.8,
+    images: (locale: AppLocale) => screens.map((screen) => screen.src[locale]),
   })),
-  ...TEAM_IDS.map((id) => ({
+  ...TEAM.map(({ id, photo }) => ({
     path: `/team/${id}`,
     changeFrequency: "monthly" as const,
     priority: 0.5,
+    images: () => [photo],
   })),
   ...["/faq", "/privacy", "/terms"].map((path) => ({
     path,
@@ -29,16 +35,16 @@ const ROUTES: readonly RouteSpec[] = [
   })),
 ];
 
+// No `lastModified`: a build timestamp would mark every page as changed on every deploy,
+// and search engines stop trusting dates that are not true.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return ROUTES.flatMap(({ path, changeFrequency, priority }) =>
+  return ROUTES.flatMap(({ path, changeFrequency, priority, images }) =>
     routing.locales.map((locale) => ({
       url: localizedUrl(locale, path),
-      lastModified,
       changeFrequency,
       priority,
       alternates: { languages: localizedLanguages(path) },
+      images: images?.(locale).map((image) => `${SITE_URL}${image}`),
     })),
   );
 }

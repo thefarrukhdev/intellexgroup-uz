@@ -70,6 +70,18 @@ app → layout → features → components / hooks → lib / content / config / 
 - **Pure logic is tested.** Rate limiter, IP resolution, Telegram formatting, request handler,
   girih geometry, lamp and scene state are framework-free and covered by Vitest.
 
+## Audits
+
+Run these against a production server (`bun run build && bun run start`); both exit non-zero on a
+problem. `BASE` points them at another origin, for example the live site.
+
+- `bun run audit:responsive` opens every route in every locale on 25 screen sizes (280px foldables
+  to 4K) and reports clipped or off-screen text, sideways scroll, small touch targets, blocks taller
+  than the screen and contact-dialog problems. `FONT=24` repeats it with enlarged text. Needs a
+  local Chrome (`CHROME_PATH` if it is not found).
+- `bun run audit:seo` follows the sitemap and checks titles, descriptions, canonical and hreflang
+  links, share images, structured data and `llms.txt`.
+
 ## Contact pipeline
 
 `POST /api/contact` → `features/contact/server/handle-contact.ts`:

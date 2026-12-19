@@ -1,4 +1,8 @@
+import { getTranslations } from "next-intl/server";
 import { setPageLocale, type LocalePageProps } from "@/i18n/page-props";
+import { JsonLd } from "@/components/seo/json-ld";
+import { SERVICES } from "@/content/services";
+import { servicesJsonLd } from "@/lib/structured-data";
 import { HeroSection } from "@/features/home/sections/hero-section";
 import { ManifestoSection } from "@/features/home/sections/manifesto-section";
 import { WorkSection } from "@/features/home/sections/work-section";
@@ -11,9 +15,15 @@ import { ClosingSection } from "@/features/home/sections/closing-section";
 
 export default async function HomePage({ params }: LocalePageProps) {
   await setPageLocale(params);
+  const t = await getTranslations("Services");
+  const services = SERVICES.map(({ id }) => ({
+    name: t(`items.${id}.title`),
+    description: t(`items.${id}.desc`),
+  }));
 
   return (
     <>
+      <JsonLd data={servicesJsonLd(services)} />
       <HeroSection />
       <ManifestoSection />
       <WorkSection />

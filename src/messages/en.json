@@ -1,13 +1,13 @@
 {
   "Metadata": {
-    "title": "INTELLEX — Software Systems & Digital Products",
-    "description": "INTELLEX (Samarkand): web platforms, mobile apps, CRM/ERP systems, and proprietary platforms Safaar and Baito.",
+    "title": "INTELLEX — Web, Mobile & CRM Development in Samarkand",
+    "description": "Software studio in Samarkand, Uzbekistan: websites, mobile apps, Telegram bots, CRM and ERP systems with Payme, Click and Uzum. Makers of Safaar and Baito.",
     "faqTitle": "FAQ",
-    "faqDescription": "Short answers on timelines, contracts, and support.",
+    "faqDescription": "Common questions about working with INTELLEX: project timelines, how pricing is set, contracts and support after release.",
     "privacyTitle": "Privacy Policy",
-    "privacyDescription": "INTELLEX GROUP LLC privacy policy.",
+    "privacyDescription": "INTELLEX GROUP privacy policy: how the details you send through the contact form are used and stored.",
     "termsTitle": "Terms of Use",
-    "termsDescription": "INTELLEX GROUP LLC terms of use."
+    "termsDescription": "Terms of use for the INTELLEX GROUP website and services: content rights, contracts and company registration details."
   },
   "Navigation": {
     "services": "Services",
@@ -368,6 +368,7 @@
     "items": {
       "safaar": {
         "category": "Travel marketplace",
+        "metaDescription": "Safaar by INTELLEX: hotel and cottage booking across Uzbekistan, with Uzum, Payme and Click payments and automatic Soliq OFD receipts.",
         "tagline": "Online booking for hotels, cottages and travel services across Uzbekistan.",
         "role": "Product, design, engineering, operations",
         "challenge": "Most hotel and cottage owners still run on phone calls and messengers: prices go stale, free rooms are invisible, and payments and receipts are handled by hand. Guests had no trustworthy way to compare and book in one place.",
@@ -412,6 +413,7 @@
       },
       "baito": {
         "category": "On-demand work",
+        "metaDescription": "Baito by INTELLEX: a platform for finding daily and hourly work, with a live map, identity verification, 13 regions and 14 categories.",
         "tagline": "No résumés, no interviews — a fast way to find daily and hourly work.",
         "role": "Product, design, engineering, operations",
         "challenge": "The daily and hourly work market lives in Telegram groups and word of mouth: employers don't trust workers, and workers can't see jobs nearby. Résumés and interviews don't fit this market.",

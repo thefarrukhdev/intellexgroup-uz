@@ -1,13 +1,13 @@
 {
   "Metadata": {
-    "title": "INTELLEX — IT tizimlar va raqamli mahsulotlar",
-    "description": "INTELLEX (Samarqand): veb-platformalar, mobil ilovalar, CRM/ERP tizimlari hamda Safaar va Baito mahsulotlari.",
+    "title": "INTELLEX — Samarqandda veb-sayt, mobil ilova va CRM yaratish",
+    "description": "Samarqanddagi IT studiya: veb-saytlar, mobil ilovalar, Telegram-botlar, CRM va ERP tizimlari. Payme, Click, Uzum integratsiyasi. O'z mahsulotlarimiz: Safaar, Baito.",
     "faqTitle": "Savol-javoblar",
-    "faqDescription": "Muddatlar, shartnoma va qo'llab-quvvatlash haqida qisqacha javoblar.",
+    "faqDescription": "INTELLEX haqida savol-javoblar: loyiha muddati, narx qanday belgilanishi, shartnoma va relizdan keyingi qo'llab-quvvatlash.",
     "privacyTitle": "Maxfiylik siyosati",
-    "privacyDescription": "INTELLEX GROUP MChJ maxfiylik siyosati.",
+    "privacyDescription": "INTELLEX GROUP MChJ maxfiylik siyosati: murojaat shakli orqali yuborilgan ma'lumotlar qanday ishlatilishi va saqlanishi.",
     "termsTitle": "Foydalanish shartlari",
-    "termsDescription": "INTELLEX GROUP MChJ xizmatlaridan foydalanish shartlari."
+    "termsDescription": "INTELLEX GROUP MChJ sayti va xizmatlaridan foydalanish shartlari: kontent huquqlari, shartnomalar va tashkilot rekvizitlari."
   },
   "Navigation": {
     "services": "Xizmatlar",
@@ -368,6 +368,7 @@
     "items": {
       "safaar": {
         "category": "Turizm marketpleysi",
+        "metaDescription": "Safaar — INTELLEX mahsuloti: O'zbekiston bo'ylab mehmonxona va dacha bron qilish platformasi. Uzum, Payme, Click to'lovlari va Soliq OFD cheklari.",
         "tagline": "O'zbekiston bo'ylab mehmonxona, dacha va turistik xizmatlarni onlayn band qilish.",
         "role": "Mahsulot, dizayn, muhandislik, yuritish",
         "challenge": "Mehmonxona va dacha egalarining aksariyati hali ham telefon va messenjer orqali ishlaydi: narxlar eskiradi, bo'sh xonalar ko'rinmaydi, to'lov va chek qo'lda rasmiylashtiriladi. Mehmon uchun esa ishonchli, bir joyda solishtirib band qilish imkoni yo'q edi.",
@@ -412,6 +413,7 @@
       },
       "baito": {
         "category": "Kunlik ish platformasi",
+        "metaDescription": "Baito — INTELLEX mahsuloti: kunlik va soatlik ish topish platformasi. Jonli xarita, shaxsni tasdiqlash, 13 hudud va 14 toifa.",
         "tagline": "Rezyume va suhbatsiz — kunlik va soatbay ish topish uchun tezkor platforma.",
         "role": "Mahsulot, dizayn, muhandislik, yuritish",
         "challenge": "Kunlik va soatbay ish bozori asosan Telegram guruhlari va og'zaki tavsiyalarda: ish beruvchi ijrochiga ishonmaydi, ijrochi esa yaqin atrofdagi ishlarni ko'rmaydi. Rezyume va suhbat bu bozorga to'g'ri kelmaydi.",

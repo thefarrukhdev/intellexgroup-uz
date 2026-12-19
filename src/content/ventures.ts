@@ -34,6 +34,8 @@ export interface Venture {
   name: string;
   url: string;
   domain: string;
+  /** schema.org application category, for structured data. */
+  category: "TravelApplication" | "BusinessApplication";
   /** Technology names: not translated. */
   stack: string;
   /** First screen is the hero/cover image. */
@@ -47,6 +49,7 @@ export const VENTURES: readonly Venture[] = [
     name: "Safaar",
     url: "https://www.safaar.uz/",
     domain: "safaar.uz",
+    category: "TravelApplication",
     stack: "Next.js · NestJS · PostgreSQL · Uzum / Payme / Click",
     screens: [
       { key: "home", src: perLocale("/images/safaar-main") },
@@ -59,6 +62,7 @@ export const VENTURES: readonly Venture[] = [
     name: "Baito",
     url: "https://baito.uz/",
     domain: "baito.uz",
+    category: "BusinessApplication",
     stack: "React · FastAPI · PostgreSQL · Leaflet",
     screens: [
       { key: "home", src: perLocale("/images/baito-main") },

@@ -56,10 +56,27 @@ export function ellipsePath(center: number, rx: number, ry: number): string {
   return `M ${center - rx} ${center} A ${rx} ${ry} 0 1 0 ${center + rx} ${center} A ${rx} ${ry} 0 1 0 ${center - rx} ${center}`;
 }
 
-/** Width over height of the orbit's bounding box, before it is measured. */
+/** Reach of an item beyond the path at the front (items grow there), in coordinate units. */
+const itemReach = (config: OrbitConfig) =>
+  (Math.max(config.itemWidth, config.itemHeight) / 2) *
+    (1 + clamp(config.depth, 0, 1) * FRONT_GROW) +
+  2;
+
+/**
+ * Width over height of the orbit's bounding box, before it is measured. Exact rather than
+ * rough: the server renders the box with this ratio and the engine later replaces it with the
+ * measured one, so any difference would be a layout shift that moves everything below it
+ * (and breaks landing on a section by hash). Same geometry as `build`: the box of the rotated
+ * ellipse plus the item reach, here in closed form instead of sampled from the path.
+ */
 export function estimateAspect(config: OrbitConfig): number {
-  const pad = Math.max(config.itemWidth, config.itemHeight) * 1.6;
-  return (config.radiusX * 2 + pad) / (config.radiusY * 2 + pad);
+  const angle = (config.rotation * Math.PI) / 180;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const halfWidth = Math.hypot(config.radiusX * cos, config.radiusY * sin);
+  const halfHeight = Math.hypot(config.radiusX * sin, config.radiusY * cos);
+  const reach = itemReach(config);
+  return (halfWidth * 2 + reach * 2) / (halfHeight * 2 + reach * 2);
 }
 
 export function createOrbitEngine(
@@ -150,8 +167,7 @@ export function createOrbitEngine(
     st.front = front / SAMPLES;
     st.yMid = (y0 + y1) / 2;
     st.yHalf = Math.max(1e-3, (y1 - y0) / 2);
-    const depth = clamp(cfg.depth, 0, 1);
-    const reach = (Math.max(cfg.itemWidth, cfg.itemHeight) / 2) * (1 + depth * FRONT_GROW) + 2;
+    const reach = itemReach(cfg);
     st.bbox = [x0 - reach, y0 - reach, x1 + reach, y1 + reach];
     setAspect((x1 - x0 + reach * 2) / (y1 - y0 + reach * 2));
   };

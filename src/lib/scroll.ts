@@ -22,14 +22,23 @@ export function registerScroller(instance: InertialScroller): () => void {
   };
 }
 
-/** Smoothly scrolls to an element or absolute offset (px), shifted by `offset`. */
+/**
+ * Smoothly scrolls to an element or absolute offset (px), shifted by `offset`. An element stops
+ * `scroll-margin-top` short of the viewport top on both paths (Lenis does the same), so a CSS
+ * margin on the target is the only place to ask for a gap under the fixed header.
+ */
 export function scrollToTarget(target: HTMLElement | number, offset = 0): void {
   if (scroller) {
     scroller.scrollTo(target, { offset, duration: 1.4 });
     return;
   }
-  const top =
-    typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY;
+  let top: number;
+  if (typeof target === "number") {
+    top = target;
+  } else {
+    const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop);
+    top = target.getBoundingClientRect().top + window.scrollY - (Number.isNaN(margin) ? 0 : margin);
+  }
   window.scrollTo({ top: top + offset, behavior: "smooth" });
 }
 

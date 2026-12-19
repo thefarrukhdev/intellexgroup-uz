@@ -16,7 +16,10 @@ export function WorkSection() {
   const locale = useLocale();
 
   return (
-    <Section id="work" tone="light" className="pb-28 sm:pb-40">
+    // Sections are anchor targets that land flush with the viewport top, the floating header
+    // sitting in their top padding. This one has none (it continues the manifesto on the same
+    // paper), so it stops one header height short instead.
+    <Section id="work" tone="light" className="scroll-mt-16 pb-28 sm:pb-40">
       <div className="shell">
         <SectionHeader
           kicker={t("kicker")}

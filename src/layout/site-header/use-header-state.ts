@@ -29,13 +29,22 @@ interface HeaderState {
   hidden: boolean;
 }
 
-/** Scroll-driven header state, sampled at most once per frame. */
+/** Input that means "I am scrolling now". A click is the opposite: it starts a jump. */
+const SCROLL_INTENT_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+
+/**
+ * Scroll-driven header state, sampled at most once per frame. The bar slides away only while
+ * the visitor scrolls down themselves: after a click (nav button, anchor link, back to top) or
+ * on loading a `#hash` URL the page moves on its own, and the bar stays put so the next link
+ * is still within reach.
+ */
 export function useHeaderState(resetKey: string): HeaderState {
   const [state, setState] = useState<HeaderState>({ tone: "dark", compact: false, hidden: false });
 
   useEffect(() => {
     let frame = 0;
     let lastY = window.scrollY;
+    let userScrolling = false;
 
     const sample = () => {
       frame = 0;
@@ -46,7 +55,7 @@ export function useHeaderState(resetKey: string): HeaderState {
       setState((prev) => {
         let hidden = prev.hidden;
         if (y <= HIDE_AFTER || delta < -DIRECTION_THRESHOLD) hidden = false;
-        else if (delta > DIRECTION_THRESHOLD) hidden = true;
+        else if (delta > DIRECTION_THRESHOLD && userScrolling) hidden = true;
         const next = { tone, compact: y > COMPACT_AFTER, hidden };
         return next.tone === prev.tone &&
           next.compact === prev.compact &&
@@ -60,11 +69,25 @@ export function useHeaderState(resetKey: string): HeaderState {
       if (!frame) frame = requestAnimationFrame(sample);
     };
 
+    const startScrolling = () => {
+      userScrolling = true;
+    };
+    const startJump = () => {
+      userScrolling = false;
+    };
+
     schedule();
+    SCROLL_INTENT_EVENTS.forEach((type) =>
+      window.addEventListener(type, startScrolling, { passive: true }),
+    );
+    // Capture phase: runs before any handler that begins the programmatic scroll.
+    window.addEventListener("click", startJump, true);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      SCROLL_INTENT_EVENTS.forEach((type) => window.removeEventListener(type, startScrolling));
+      window.removeEventListener("click", startJump, true);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };

@@ -19,7 +19,8 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.11,
       wheelMultiplier: 0.9,
-      anchors: { offset: -72 },
+      // Hash links honour a target's `scroll-margin-top`, like every other scroll path.
+      anchors: true,
       autoRaf: true,
     });
     const unregister = registerScroller(lenis);

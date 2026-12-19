@@ -50,7 +50,8 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
       <Section
         as="header"
         tone="dark"
-        className="relative isolate flex min-h-svh flex-col overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+        // Short desktop windows (1366x768 laptops minus browser chrome) trade padding for content.
+        className="relative isolate flex min-h-svh flex-col overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28 lg:[@media(max-height:45rem)]:pt-24 lg:[@media(max-height:45rem)]:pb-10"
       >
         <GirihPattern
           className="intro-fade -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] text-paper"
@@ -69,10 +70,15 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
             style={at(150)}
           />
 
-          <div className="flex flex-1 flex-col justify-center pt-10">
+          <div className="flex flex-1 flex-col justify-center pt-10 lg:[@media(max-height:45rem)]:pt-6">
             <div className="grid items-end gap-10 md:grid-cols-12">
               <div className="md:col-span-4">
-                <div className="intro-photo" style={at(250)}>
+                {/* Width capped from the screen height (the frame is 4:5), so a landscape phone
+                  or a short laptop never gets a portrait taller than the screen. */}
+                <div
+                  className="intro-photo max-w-[max(14rem,calc((100svh-8rem)*0.8))] lg:max-w-[max(15rem,calc((100svh-17rem)*0.8))]"
+                  style={at(250)}
+                >
                   <TiltedPhoto
                     src={member.photo}
                     alt={`${member.name} — ${role}`}
@@ -87,7 +93,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
                   {role}
                 </p>
                 {/* Sized so the longest surname (Abdumannonov) fits a 320px screen on one line. */}
-                <h1 className="mt-4 text-[clamp(2.25rem,11.5vw,2.75rem)] display sm:text-[clamp(2.75rem,6vw,5rem)]">
+                <h1 className="mt-4 text-[min(11.5vw,2.75rem)] display sm:text-[clamp(2.75rem,6vw,5rem)]">
                   <span className="intro-mask">
                     <span style={at(800)}>{member.name}</span>
                   </span>
@@ -113,7 +119,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
           {next.id !== member.id ? (
             <Link href={`/team/${next.id}`} className="group block md:text-right">
               <span className="label text-stone-dark">{t("next")}</span>
-              <span className="mt-3 block text-[clamp(2rem,11vw,3rem)] display transition-colors group-hover:text-lapis md:text-[clamp(2rem,4.4vw,3.75rem)]">
+              <span className="mt-3 block text-[min(11vw,3rem)] display transition-colors group-hover:text-lapis md:text-[clamp(2rem,4.4vw,3.75rem)]">
                 {next.name} →
               </span>
             </Link>

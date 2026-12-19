@@ -98,7 +98,7 @@ export function ServicesSection() {
                           <button
                             type="button"
                             onClick={() => openModal(service.id)}
-                            className="cursor-pointer link-draw text-sm font-medium text-lapis-bright"
+                            className="link-draw cursor-pointer text-sm font-medium text-lapis-bright"
                           >
                             {t("cta")} →
                           </button>

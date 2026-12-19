@@ -15,9 +15,9 @@ interface PillStyle {
 }
 
 const SIZE: Record<Size, { base: string; arrowPad: string; disc: string }> = {
-  sm: { base: "h-10 px-5 text-sm", arrowPad: "pl-4 pr-1.5", disc: "h-6 w-6" },
-  md: { base: "h-12 px-6 text-sm", arrowPad: "pl-6 pr-2", disc: "h-8 w-8" },
-  lg: { base: "h-14 px-7 text-base", arrowPad: "pl-7 pr-2", disc: "h-10 w-10" },
+  sm: { base: "min-h-10 px-5 py-1.5 text-sm", arrowPad: "pl-4 pr-1.5", disc: "h-6 w-6" },
+  md: { base: "min-h-12 px-6 py-2 text-sm", arrowPad: "pl-6 pr-2", disc: "h-8 w-8" },
+  lg: { base: "min-h-14 px-7 py-2 text-base", arrowPad: "pl-7 pr-2", disc: "h-10 w-10" },
 };
 
 const SKIN: Record<Surface, Record<Variant, string>> = {
@@ -36,10 +36,12 @@ const DISC: Record<Surface, string> = {
   light: "bg-paper text-ink",
 };
 
+/* Heights are minimums and the label may wrap: with a narrow screen or enlarged text a
+   fixed, unwrappable pill is wider than its column and gets cut off. */
 function pillClassName({ surface, variant = "solid", size = "md", arrow }: PillStyle) {
   const s = SIZE[size];
   return cn(
-    "group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full font-medium whitespace-nowrap",
+    "group inline-flex max-w-full cursor-pointer items-center justify-center gap-3 rounded-full text-center font-medium [overflow-wrap:anywhere]",
     "transition-colors duration-300",
     arrow ? cn(s.base, s.arrowPad) : s.base,
     SKIN[surface][variant],
@@ -54,7 +56,7 @@ function PillContent({ children, style }: { children: ReactNode; style: PillStyl
       <span
         aria-hidden="true"
         className={cn(
-          "flex items-center justify-center rounded-full transition-[transform,background-color,color] duration-500 ease-out-quint group-hover:translate-x-0.5",
+          "flex shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-500 ease-out-quint group-hover:translate-x-0.5",
           SIZE[style.size ?? "md"].disc,
           DISC[style.surface],
         )}

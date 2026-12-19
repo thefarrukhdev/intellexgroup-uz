@@ -71,14 +71,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <Section
         as="header"
         tone="dark"
-        className="relative isolate overflow-hidden pt-32 pb-16 sm:pt-40"
+        className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden pt-32 pb-16 sm:pt-40"
       >
         <GirihPattern
           className="-z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] text-paper"
           strokeOpacity={0.1}
           interlaceOpacity={0.04}
         />
-        <div className="shell">
+        <div className="shell w-full">
           <Link href="/#work" className="link-draw label text-paper/60">
             ← {t("back")}
           </Link>
@@ -98,7 +98,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           />
         </div>
 
-        <div className="shell mt-14">
+        {/* On short screens (landscape phones, small laptops) the cover narrows so that it
+            fits; taller screens keep it at full width. */}
+        <div className="shell mt-14 [@media(max-height:50rem)]:max-w-[max(20rem,calc((100svh-8rem)/0.65))]">
           <ViewTransition name={coverTransitionName(venture.id)} share="morph" default="none">
             <BrowserFrame
               src={cover.src[locale]}

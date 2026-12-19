@@ -7,7 +7,7 @@ export function BackToTop({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => scrollToTarget(0)}
-      className="cursor-pointer self-start link-draw tracking-[0.08em] uppercase sm:self-auto"
+      className="link-draw cursor-pointer self-start tracking-[0.08em] uppercase sm:self-auto"
     >
       ↑ {label}
     </button>

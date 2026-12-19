@@ -27,7 +27,8 @@ export function LocaleSwitcher({ display = "code", className, onSelect }: Locale
       aria-label={t("language")}
       className={cn(
         display === "code" && "font-mono text-[0.6875rem] uppercase",
-        "flex gap-4",
+        // Wraps: the full names are wider than a footer column around 1024px.
+        "flex flex-wrap gap-x-4 gap-y-3",
         className,
       )}
     >
@@ -47,7 +48,8 @@ export function LocaleSwitcher({ display = "code", className, onSelect }: Locale
               }}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "transition-opacity",
+                // Padding + negative margin: a 24px+ target without moving anything.
+                "-my-1.5 inline-block min-w-6 py-1.5 transition-opacity",
                 current ? "opacity-100" : "opacity-65 hover:opacity-90",
               )}
             >

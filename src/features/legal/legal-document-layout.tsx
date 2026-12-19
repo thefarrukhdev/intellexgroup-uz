@@ -29,7 +29,10 @@ export function LegalDocumentLayout({
 
         <header className="mt-10">
           <p className="label text-lapis">{badge}</p>
-          <h1 className="mt-3 text-4xl display sm:text-5xl">{title}</h1>
+          {/* Fluid on phones: "конфиденциальности" at 36px is wider than a 360px screen. */}
+          <h1 className="mt-3 text-[min(7.4vw,2.25rem)] display hyphens-auto sm:text-5xl">
+            {title}
+          </h1>
           <p className="mt-3 text-base text-stone-dark">{subtitle ?? t("lastUpdated")}</p>
         </header>
 

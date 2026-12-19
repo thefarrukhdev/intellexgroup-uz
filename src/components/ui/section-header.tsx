@@ -29,7 +29,8 @@ export function SectionHeader({
       <div className="md:col-span-9">
         <SplitLines
           lines={[title]}
-          className="max-w-[18ch] text-[clamp(2.25rem,5vw,4.5rem)] display"
+          // The floor follows the width too, so enlarged text cannot outgrow a narrow phone.
+          className="max-w-[18ch] text-[clamp(min(2.25rem,10vw),5vw,4.5rem)] display"
         />
         {subtitle ? (
           <p className={cn("mt-5 max-w-xl text-base", dark ? "text-paper/60" : "text-stone-dark")}>

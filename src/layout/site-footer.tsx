@@ -15,7 +15,7 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
   return (
     <div>
       <p className="label text-stone">{title}</p>
-      <ul className="mt-4 space-y-2 text-sm">{children}</ul>
+      <ul className="mt-4 space-y-3 text-sm">{children}</ul>
     </div>
   );
 }

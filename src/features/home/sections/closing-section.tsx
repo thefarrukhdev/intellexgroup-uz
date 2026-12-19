@@ -42,7 +42,8 @@ export function ClosingSection() {
           className="mt-8 text-[clamp(2.75rem,8vw,7.5rem)] display"
         />
 
-        <div className="mt-14 grid gap-10 md:grid-cols-12 md:items-end">
+        {/* grid-cols-1: without a template the one column grows to the widest button. */}
+        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <p className="max-w-md text-base leading-relaxed text-paper/70 md:text-lg">
               {t("description")}

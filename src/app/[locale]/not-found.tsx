@@ -20,7 +20,9 @@ export default function LocaleNotFound() {
       />
       <div className="shell">
         <p className="font-mono text-sm text-lapis-bright">404</p>
-        <h1 className="mt-6 max-w-[14ch] text-[clamp(2.75rem,8vw,7rem)] display">{t("title")}</h1>
+        <h1 className="mt-6 max-w-[14ch] text-[min(11.5vw,2.75rem)] display sm:text-[clamp(2.75rem,8vw,7rem)]">
+          {t("title")}
+        </h1>
         <p className="mt-6 max-w-md text-lg text-paper/65">{t("body")}</p>
         <PillLink href="/" surface="dark" className="mt-10">
           ← {t("home")}

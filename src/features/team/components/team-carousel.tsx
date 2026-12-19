@@ -22,7 +22,10 @@ import { cn } from "@/lib/cn";
  * section is off screen and for a while after any manual input. With `prefers-reduced-motion`
  * it never moves on its own; otherwise a pause button lets anyone stop it (WCAG 2.2.2).
  *
- * On phones the cards are the faces of a cube: one card per screen, and the row's scroll
+ * A card is also never wider than the screen's height allows (portrait 4:5 plus its caption),
+ * so a landscape phone always shows a whole person.
+ *
+ * On portrait phones the cards are the faces of a cube: one card per screen, and the row's scroll
  * position drives a 3D turn of each face (swipe, snap and autoplay stay native scrolling).
  * The transform goes on a wrapper inside each `li`, never on the `li` itself, because scroll
  * snap measures the transformed box and would collapse every snap position into one.
@@ -76,7 +79,8 @@ function useReducedMotion(): boolean {
   );
 }
 
-const PHONE = "(max-width: 639.98px)";
+/** Portrait phones only: sideways, several cards fit the row and a one-card cube would not. */
+const PHONE = "(max-width: 639.98px) and (orientation: portrait)";
 /** Cube depth cue: larger is flatter. */
 const CUBE_PERSPECTIVE = 1800;
 
@@ -576,7 +580,7 @@ export function TeamCarousel({ members, labels, className }: TeamCarouselProps) 
         {members.map((member, index) => (
           <li
             key={member.id}
-            className="w-[calc((100%_-_(var(--n)_-_1)_*_0.75rem)_/_var(--n))] shrink-0 snap-start"
+            className="w-[min(calc((100%_-_(var(--n)_-_1)_*_0.75rem)_/_var(--n)),max(11rem,calc((100svh_-_9rem)_*_0.8)))] shrink-0 snap-start"
           >
             <div className="h-full [backface-visibility:hidden] max-sm:will-change-transform">
               <Link

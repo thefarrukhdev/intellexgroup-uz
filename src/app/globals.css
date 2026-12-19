@@ -182,6 +182,93 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Profile intro: a choreographed opening on load (team/[slug])        */
+/* ------------------------------------------------------------------ */
+
+/* Plain CSS animations, so the sequence starts on first paint instead of
+   waiting for hydration + an observer like Reveal does. `backwards` fill:
+   the hidden state holds only during the delay, and afterwards the element
+   returns to its own styles, so nothing (clip-path, transform) lingers and
+   fights the photo tilt. Reduced motion gets the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-fade {
+    animation: intro-fade 900ms ease-out backwards;
+    animation-delay: var(--at, 0ms);
+  }
+
+  .intro-rise {
+    animation: intro-rise 1100ms var(--ease-out-quint) backwards;
+    animation-delay: var(--at, 0ms);
+  }
+
+  /* Headline: the whole block rises out of its own mask. */
+  .intro-mask {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .intro-mask > span {
+    display: block;
+    animation: intro-mask-up 1200ms var(--ease-out-quint) backwards;
+    animation-delay: var(--at, 0ms);
+  }
+
+  /* Portrait: opens from the middle like an eyelid while the image settles. */
+  .intro-photo {
+    animation: intro-open 1300ms var(--ease-in-out-quart) backwards;
+    animation-delay: var(--at, 0ms);
+  }
+
+  .intro-photo img {
+    animation: intro-settle 1900ms var(--ease-out-quint) backwards;
+    animation-delay: var(--at, 0ms);
+  }
+
+  /* Hairline drawn across the header. */
+  .intro-rule {
+    transform-origin: left center;
+    animation: rule-fill 1500ms var(--ease-in-out-quart) backwards;
+    animation-delay: var(--at, 0ms);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@keyframes intro-mask-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes intro-open {
+  from {
+    clip-path: inset(50% 0 50% 0 round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes intro-settle {
+  from {
+    transform: scale(1.25);
+  }
+}
+
 /* Rolling number (components/ui/rolling-number). The resting state is the
    final value; only with scripts and motion does it start at zero. */
 .rolling {

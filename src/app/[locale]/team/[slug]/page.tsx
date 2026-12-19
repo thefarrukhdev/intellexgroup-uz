@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -9,9 +10,11 @@ import { GirihPattern } from "@/features/girih/girih-pattern";
 import { TiltedPhoto } from "@/features/team/components/tilted-photo";
 import { TeamContact } from "@/features/team/components/team-contact";
 import { TeamLinks } from "@/features/team/components/team-links";
-import { Reveal, SplitLines } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { pageMetadata } from "@/lib/seo";
+
+/** Start offset (ms) of one step of the profile intro; see `.intro-*` in globals.css. */
+const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
 
 type TeamMemberPageProps = LocalePageProps<{ slug: string }>;
 
@@ -50,40 +53,52 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
         className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
       >
         <GirihPattern
-          className="-z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] text-paper"
+          className="intro-fade -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] text-paper"
           strokeOpacity={0.1}
           interlaceOpacity={0.04}
         />
         <div className="shell">
-          <Link href="/#team" className="link-draw label text-paper/60">
-            ← {t("back")}
-          </Link>
+          <div className="intro-fade" style={at(100)}>
+            <Link href="/#team" className="link-draw label text-paper/60">
+              ← {t("back")}
+            </Link>
+          </div>
+          <span
+            aria-hidden="true"
+            className="intro-rule mt-6 block h-px bg-paper/15"
+            style={at(150)}
+          />
 
-          <div className="mt-12 grid items-end gap-10 md:grid-cols-12">
+          <div className="mt-10 grid items-end gap-10 md:grid-cols-12">
             <div className="md:col-span-4">
-              <TiltedPhoto
-                src={member.photo}
-                alt={`${member.name} — ${role}`}
-                priority
-                sizes="(min-width: 768px) 30vw, 100vw"
-                className="aspect-[4/5]"
-              />
+              <div className="intro-photo" style={at(250)}>
+                <TiltedPhoto
+                  src={member.photo}
+                  alt={`${member.name} — ${role}`}
+                  priority
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  className="aspect-[4/5]"
+                />
+              </div>
             </div>
             <div className="md:col-span-7 md:col-start-6">
-              <p className="label text-stone">{role}</p>
-              <SplitLines
-                as="h1"
-                lines={[member.name]}
-                className="mt-4 text-[clamp(2.75rem,6vw,5rem)] display"
-              />
-              <Reveal delayMs={160}>
-                <p className="mt-8 max-w-xl font-serif text-xl leading-snug text-paper/80 italic sm:text-2xl">
-                  {t(`members.${slug}.bio`)}
-                </p>
-              </Reveal>
-              <Reveal delayMs={240}>
+              <p className="intro-rise label text-stone" style={at(700)}>
+                {role}
+              </p>
+              <h1 className="mt-4 text-[clamp(2.75rem,6vw,5rem)] display">
+                <span className="intro-mask">
+                  <span style={at(800)}>{member.name}</span>
+                </span>
+              </h1>
+              <p
+                className="intro-rise mt-8 max-w-xl font-serif text-xl leading-snug text-paper/80 italic sm:text-2xl"
+                style={at(1000)}
+              >
+                {t(`members.${slug}.bio`)}
+              </p>
+              <div className="intro-rise" style={at(1150)}>
                 <TeamLinks links={member.links} name={member.name} />
-              </Reveal>
+              </div>
             </div>
           </div>
         </div>

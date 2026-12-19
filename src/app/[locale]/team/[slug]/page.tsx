@@ -50,14 +50,14 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
       <Section
         as="header"
         tone="dark"
-        className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+        className="relative isolate flex min-h-svh flex-col overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
       >
         <GirihPattern
           className="intro-fade -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] text-paper"
           strokeOpacity={0.1}
           interlaceOpacity={0.04}
         />
-        <div className="shell">
+        <div className="shell flex w-full flex-1 flex-col">
           <div className="intro-fade" style={at(100)}>
             <Link href="/#team" className="link-draw label text-paper/60">
               ← {t("back")}
@@ -69,35 +69,38 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
             style={at(150)}
           />
 
-          <div className="mt-10 grid items-end gap-10 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <div className="intro-photo" style={at(250)}>
-                <TiltedPhoto
-                  src={member.photo}
-                  alt={`${member.name} — ${role}`}
-                  priority
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  className="aspect-[4/5]"
-                />
+          <div className="flex flex-1 flex-col justify-center pt-10">
+            <div className="grid items-end gap-10 md:grid-cols-12">
+              <div className="md:col-span-4">
+                <div className="intro-photo" style={at(250)}>
+                  <TiltedPhoto
+                    src={member.photo}
+                    alt={`${member.name} — ${role}`}
+                    priority
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="aspect-[4/5]"
+                  />
+                </div>
               </div>
-            </div>
-            <div className="md:col-span-7 md:col-start-6">
-              <p className="intro-rise label text-stone" style={at(700)}>
-                {role}
-              </p>
-              <h1 className="mt-4 text-[clamp(2.75rem,6vw,5rem)] display">
-                <span className="intro-mask">
-                  <span style={at(800)}>{member.name}</span>
-                </span>
-              </h1>
-              <p
-                className="intro-rise mt-8 max-w-xl text-lg leading-relaxed text-pretty text-paper/75 sm:text-xl"
-                style={at(1000)}
-              >
-                {t(`members.${slug}.bio`)}
-              </p>
-              <div className="intro-rise" style={at(1150)}>
-                <TeamLinks links={member.links} name={member.name} />
+              <div className="md:col-span-7 md:col-start-6">
+                <p className="intro-rise label text-stone" style={at(700)}>
+                  {role}
+                </p>
+                {/* Sized so the longest surname (Abdumannonov) fits a 320px screen on one line. */}
+                <h1 className="mt-4 text-[clamp(2.25rem,11.5vw,2.75rem)] display sm:text-[clamp(2.75rem,6vw,5rem)]">
+                  <span className="intro-mask">
+                    <span style={at(800)}>{member.name}</span>
+                  </span>
+                </h1>
+                <p
+                  className="intro-rise mt-8 max-w-xl text-lg leading-relaxed text-pretty text-paper/75 sm:text-xl"
+                  style={at(1000)}
+                >
+                  {t(`members.${slug}.bio`)}
+                </p>
+                <div className="intro-rise" style={at(1150)}>
+                  <TeamLinks links={member.links} name={member.name} />
+                </div>
               </div>
             </div>
           </div>
@@ -110,7 +113,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
           {next.id !== member.id ? (
             <Link href={`/team/${next.id}`} className="group block md:text-right">
               <span className="label text-stone-dark">{t("next")}</span>
-              <span className="mt-3 block text-5xl display transition-colors group-hover:text-lapis sm:text-6xl">
+              <span className="mt-3 block text-[clamp(2rem,11vw,3rem)] display transition-colors group-hover:text-lapis md:text-[clamp(2rem,4.4vw,3.75rem)]">
                 {next.name} →
               </span>
             </Link>

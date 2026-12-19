@@ -5,9 +5,9 @@
     "faqTitle": "FAQ",
     "faqDescription": "Common questions about working with INTELLEX: project timelines, how pricing is set, contracts and support after release.",
     "privacyTitle": "Privacy Policy",
-    "privacyDescription": "INTELLEX GROUP privacy policy: how the details you send through the contact form are used and stored.",
+    "privacyDescription": "INTELLEX LLC privacy policy: how the details you send through the contact form are used and stored.",
     "termsTitle": "Terms of Use",
-    "termsDescription": "Terms of use for the INTELLEX GROUP website and services: content rights, contracts and company registration details."
+    "termsDescription": "Terms of use for the INTELLEX LLC website and services: content rights, contracts and company registration details."
   },
   "Navigation": {
     "services": "Services",
@@ -287,7 +287,7 @@
         },
         {
           "q": "Do you sign formal contracts?",
-          "a": "Yes. Officially under INTELLEX GROUP LLC (TIN: 312 932 219)."
+          "a": "Yes. Officially under INTELLEX LLC (TIN: 312 932 219)."
         },
         {
           "q": "Do you provide support after launch?",
@@ -301,7 +301,7 @@
       "sections": [
         {
           "heading": "1. General",
-          "body": "Applies to contact details submitted to INTELLEX GROUP LLC (TIN: 312 932 219, Samarkand region, Samarkand district)."
+          "body": "Applies to contact details submitted to INTELLEX LLC (TIN: 312 932 219, Samarkand region, Samarkand district)."
         },
         {
           "heading": "2. Use of Data",
@@ -327,7 +327,7 @@
       "sections": [
         {
           "heading": "1. Site Content",
-          "body": "All copy and product descriptions belong to INTELLEX GROUP LLC."
+          "body": "All copy and product descriptions belong to INTELLEX LLC."
         },
         {
           "heading": "2. Contracts",
@@ -335,7 +335,7 @@
         },
         {
           "heading": "3. Registration",
-          "body": "INTELLEX GROUP LLC · TIN: 312 932 219 · Samarkand region, Samarkand district"
+          "body": "INTELLEX LLC · TIN: 312 932 219 · Samarkand region, Samarkand district"
         }
       ]
     }

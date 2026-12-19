@@ -5,9 +5,9 @@
     "faqTitle": "Savol-javoblar",
     "faqDescription": "INTELLEX haqida savol-javoblar: loyiha muddati, narx qanday belgilanishi, shartnoma va relizdan keyingi qo'llab-quvvatlash.",
     "privacyTitle": "Maxfiylik siyosati",
-    "privacyDescription": "INTELLEX GROUP MChJ maxfiylik siyosati: murojaat shakli orqali yuborilgan ma'lumotlar qanday ishlatilishi va saqlanishi.",
+    "privacyDescription": "INTELLEX MChJ maxfiylik siyosati: murojaat shakli orqali yuborilgan ma'lumotlar qanday ishlatilishi va saqlanishi.",
     "termsTitle": "Foydalanish shartlari",
-    "termsDescription": "INTELLEX GROUP MChJ sayti va xizmatlaridan foydalanish shartlari: kontent huquqlari, shartnomalar va tashkilot rekvizitlari."
+    "termsDescription": "INTELLEX MChJ sayti va xizmatlaridan foydalanish shartlari: kontent huquqlari, shartnomalar va tashkilot rekvizitlari."
   },
   "Navigation": {
     "services": "Xizmatlar",
@@ -287,7 +287,7 @@
         },
         {
           "q": "Shartnoma tuzasizlarmi?",
-          "a": "Ha. Barcha ishlar rasmiy «INTELLEX GROUP» MChJ (STIR: 312 932 219) orqali shartnoma asosida bajariladi."
+          "a": "Ha. Barcha ishlar rasmiy «INTELLEX» MChJ (STIR: 312 932 219) orqali shartnoma asosida bajariladi."
         },
         {
           "q": "Relizdan keyin qo'llab-quvvatlash bormi?",
@@ -301,7 +301,7 @@
       "sections": [
         {
           "heading": "1. Umumiy qoidalar",
-          "body": "Ushbu siyosat «INTELLEX GROUP» MChJ (STIR: 312 932 219, Samarqand viloyati, Samarqand tumani) tomonidan olinadigan kontakt ma'lumotlariga tatbiq etiladi."
+          "body": "Ushbu siyosat «INTELLEX» MChJ (STIR: 312 932 219, Samarqand viloyati, Samarqand tumani) tomonidan olinadigan kontakt ma'lumotlariga tatbiq etiladi."
         },
         {
           "heading": "2. Ma'lumotlardan foydalanish",
@@ -327,7 +327,7 @@
       "sections": [
         {
           "heading": "1. Sayt materiallari",
-          "body": "Saytdagi barcha matn va mahsulot tavsiflari «INTELLEX GROUP» MChJ ga tegishli."
+          "body": "Saytdagi barcha matn va mahsulot tavsiflari «INTELLEX» MChJ ga tegishli."
         },
         {
           "heading": "2. Shartnoma tartibi",
@@ -335,7 +335,7 @@
         },
         {
           "heading": "3. Rekvizitlar",
-          "body": "«INTELLEX GROUP» MChJ · STIR: 312 932 219 · Samarqand viloyati, Samarqand tumani."
+          "body": "«INTELLEX» MChJ · STIR: 312 932 219 · Samarqand viloyati, Samarqand tumani."
         }
       ]
     }

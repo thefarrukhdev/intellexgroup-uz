@@ -1,6 +1,6 @@
 # INTELLEX — `intellexgroup.uz`
 
-Corporate site of **INTELLEX GROUP MChJ** (Samarkand): an engineering studio that builds and runs
+Corporate site of **INTELLEX MChJ** (Samarkand): an engineering studio that builds and runs
 web platforms, mobile apps and CRM/ERP systems, including its own products **Safaar** and **Baito**.
 
 Next.js 16 (App Router, Turbopack) · React 19.3 · TypeScript (`strict`, `noUncheckedIndexedAccess`) ·

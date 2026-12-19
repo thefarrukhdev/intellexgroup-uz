@@ -24,7 +24,7 @@ export function MobileMenu({ id, open, onNavigate, onContact, onClose }: MobileM
       aria-hidden={!open}
       inert={!open}
       className={cn(
-        "fixed inset-0 z-40 flex flex-col bg-ink px-[var(--gutter)] pt-24 pb-10 text-paper transition-[clip-path] duration-700 ease-in-out-quart lg:hidden",
+        "fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-ink px-[var(--gutter)] pt-24 pb-10 text-paper transition-[clip-path] duration-700 ease-in-out-quart lg:hidden [@media(max-height:32rem)]:pt-16 [@media(max-height:32rem)]:pb-3",
         open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
       )}
     >
@@ -34,9 +34,11 @@ export function MobileMenu({ id, open, onNavigate, onContact, onClose }: MobileM
             key={section}
             type="button"
             onClick={() => onNavigate(section)}
-            className="flex cursor-pointer items-baseline gap-4 border-b border-[var(--line-dark)] py-4 text-left"
+            className="flex cursor-pointer items-baseline gap-4 border-b border-[var(--line-dark)] py-4 text-left [@media(max-height:32rem)]:py-2"
           >
-            <span className="text-4xl display">{t(section)}</span>
+            <span className="text-4xl display [@media(max-height:32rem)]:text-2xl">
+              {t(section)}
+            </span>
           </button>
         ))}
       </nav>

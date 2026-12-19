@@ -413,7 +413,7 @@
       },
       "baito": {
         "category": "Kunlik ish platformasi",
-        "metaDescription": "Baito — INTELLEX mahsuloti: kunlik va soatlik ish topish platformasi. Jonli xarita, shaxsni tasdiqlash, 13 hudud va 14 toifa.",
+        "metaDescription": "Baito — INTELLEX mahsuloti: kunlik va soatlik ish topish platformasi. Jonli xarita, shaxsni tasdiqlash, 13 hudud va 13 toifa.",
         "tagline": "Rezyume va suhbatsiz — kunlik va soatbay ish topish uchun tezkor platforma.",
         "role": "Mahsulot, dizayn, muhandislik, yuritish",
         "challenge": "Kunlik va soatbay ish bozori asosan Telegram guruhlari va og'zaki tavsiyalarda: ish beruvchi ijrochiga ishonmaydi, ijrochi esa yaqin atrofdagi ishlarni ko'rmaydi. Rezyume va suhbat bu bozorga to'g'ri kelmaydi.",
@@ -428,7 +428,7 @@
             "body": "Ijrochi profili hujjat asosida tasdiqlanadi — ish beruvchi uchun ishonch."
           },
           {
-            "title": "14 yo'nalish",
+            "title": "13 yo'nalish",
             "body": "Kategoriyalar bo'yicha filtr: yuk tashish, tozalash, qurilish va boshqalar."
           },
           {
@@ -454,7 +454,7 @@
             "tech": "ID tasdiqlash · moderatsiya"
           }
         ],
-        "scope": "13 hudud · 14 yo'nalish · ID tasdiqlash"
+        "scope": "13 hudud · 13 yo'nalish · ID tasdiqlash"
       }
     },
     "screenNames": {

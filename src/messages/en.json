@@ -413,7 +413,7 @@
       },
       "baito": {
         "category": "On-demand work",
-        "metaDescription": "Baito by INTELLEX: a platform for finding daily and hourly work, with a live map, identity verification, 13 regions and 14 categories.",
+        "metaDescription": "Baito by INTELLEX: a platform for finding daily and hourly work, with a live map, identity verification, 13 regions and 13 categories.",
         "tagline": "No résumés, no interviews — a fast way to find daily and hourly work.",
         "role": "Product, design, engineering, operations",
         "challenge": "The daily and hourly work market lives in Telegram groups and word of mouth: employers don't trust workers, and workers can't see jobs nearby. Résumés and interviews don't fit this market.",
@@ -428,7 +428,7 @@
             "body": "Worker profiles are verified against a document — trust for employers."
           },
           {
-            "title": "14 categories",
+            "title": "13 categories",
             "body": "Filter by discipline: moving, cleaning, construction and more."
           },
           {
@@ -454,7 +454,7 @@
             "tech": "ID verification · moderation"
           }
         ],
-        "scope": "13 regions · 14 categories · KYC ID"
+        "scope": "13 regions · 13 categories · KYC ID"
       }
     },
     "screenNames": {

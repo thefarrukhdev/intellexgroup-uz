@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { HOME_SECTIONS, type HomeSectionId } from "@/config/navigation";
+import { HOME_SECTIONS } from "@/config/navigation";
 import { IntellexLogo } from "@/components/brand/intellex-logo";
 import { useContactModal } from "@/features/contact/components/contact-modal-provider";
 import { FOCUSABLE_SELECTOR, wrapTabFocus } from "@/lib/focus";
@@ -13,7 +13,7 @@ import { PillButton } from "@/components/ui/pill";
 import { cn } from "@/lib/cn";
 import { MobileMenu } from "./mobile-menu";
 import { useHeaderState } from "./use-header-state";
-import { useSectionNavigation } from "@/hooks/use-section-navigation";
+import { SectionLink } from "@/layout/section-link";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
@@ -21,8 +21,7 @@ export function SiteHeader() {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
   const { openModal } = useContactModal();
-  const navigateToSection = useSectionNavigation();
-  const { tone, compact, hidden } = useHeaderState(pathname);
+  const { tone, compact, hidden, section: currentSection } = useHeaderState(pathname);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -58,11 +57,6 @@ export function SiteHeader() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
-
-  const goTo = (id: HomeSectionId) => {
-    setMenuOpen(false);
-    navigateToSection(id);
-  };
 
   const openContact = () => {
     setMenuOpen(false);
@@ -108,16 +102,16 @@ export function SiteHeader() {
               <IntellexLogo size="sm" surface={surface} />
             </Link>
 
-            <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+            <nav aria-label={t("primary")} className="hidden items-center gap-8 lg:flex">
               {HOME_SECTIONS.map((section) => (
-                <button
+                <SectionLink
                   key={section}
-                  type="button"
-                  onClick={() => goTo(section)}
-                  className="flex cursor-pointer items-baseline gap-1.5 text-[0.9375rem] font-medium"
+                  section={section}
+                  aria-current={currentSection === section ? "true" : undefined}
+                  className="py-2 text-[0.9375rem] font-medium"
                 >
                   <span className="link-draw">{t(section)}</span>
-                </button>
+                </SectionLink>
               ))}
             </nav>
 
@@ -167,7 +161,8 @@ export function SiteHeader() {
       <MobileMenu
         id={MOBILE_MENU_ID}
         open={menuOpen}
-        onNavigate={goTo}
+        currentSection={currentSection}
+        onSelect={closeMenu}
         onContact={openContact}
         onClose={closeMenu}
       />

@@ -4,17 +4,26 @@ import { useTranslations } from "next-intl";
 import { HOME_SECTIONS, type HomeSectionId } from "@/config/navigation";
 import { LocaleSwitcher } from "@/layout/locale-switcher";
 import { PillButton } from "@/components/ui/pill";
+import { SectionLink } from "@/layout/section-link";
 import { cn } from "@/lib/cn";
 
 interface MobileMenuProps {
   id: string;
   open: boolean;
-  onNavigate: (id: HomeSectionId) => void;
+  currentSection: HomeSectionId | null;
+  onSelect: () => void;
   onContact: () => void;
   onClose: () => void;
 }
 
-export function MobileMenu({ id, open, onNavigate, onContact, onClose }: MobileMenuProps) {
+export function MobileMenu({
+  id,
+  open,
+  currentSection,
+  onSelect,
+  onContact,
+  onClose,
+}: MobileMenuProps) {
   const t = useTranslations("Navigation");
 
   return (
@@ -28,23 +37,32 @@ export function MobileMenu({ id, open, onNavigate, onContact, onClose }: MobileM
         open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
       )}
     >
-      <nav aria-label={t("menuOpen")} className="flex flex-1 flex-col justify-center gap-1">
-        {HOME_SECTIONS.map((section) => (
-          <button
-            key={section}
-            type="button"
-            onClick={() => onNavigate(section)}
-            className="flex cursor-pointer items-baseline gap-4 border-b border-[var(--line-dark)] py-4 text-left [@media(max-height:32rem)]:py-2"
-          >
-            <span className="text-4xl display [@media(max-height:32rem)]:text-2xl">
-              {t(section)}
-            </span>
-          </button>
-        ))}
+      <nav aria-label={t("primary")} className="flex flex-1 flex-col justify-center gap-1">
+        {HOME_SECTIONS.map((section) => {
+          const current = currentSection === section;
+          return (
+            <SectionLink
+              key={section}
+              section={section}
+              onSelect={onSelect}
+              aria-current={current ? "true" : undefined}
+              className={cn(
+                "flex items-center justify-between gap-4 border-b py-4 [@media(max-height:32rem)]:py-2",
+                current ? "border-lapis-bright" : "border-[var(--line-dark)]",
+              )}
+            >
+              <span className="text-4xl display [@media(max-height:32rem)]:text-2xl">
+                {t(section)}
+              </span>
+              {current && <span aria-hidden="true" className="h-px w-8 bg-lapis-bright" />}
+            </SectionLink>
+          );
+        })}
       </nav>
 
-      <div className="flex items-center justify-between gap-4">
-        <LocaleSwitcher onSelect={onClose} />
+      {/* Wraps on the narrowest foldables, where both do not fit on one row. */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <LocaleSwitcher display="touch" onSelect={onClose} />
         <PillButton surface="dark" onClick={onContact}>
           {t("contact")}
         </PillButton>

@@ -7,8 +7,8 @@ import { cn } from "@/lib/cn";
 import { rememberScrollAnchor } from "@/lib/scroll";
 
 interface LocaleSwitcherProps {
-  /** "code" → UZ RU EN (compact); "name" → O'zbekcha Русский English. */
-  display?: "code" | "name";
+  /** "code" → UZ RU EN (compact); "touch" → the codes as 44px buttons; "name" → full names. */
+  display?: "code" | "touch" | "name";
   className?: string;
   onSelect?: () => void;
 }
@@ -27,8 +27,10 @@ export function LocaleSwitcher({ display = "code", className, onSelect }: Locale
       aria-label={t("language")}
       className={cn(
         display === "code" && "font-mono text-[0.6875rem] uppercase",
+        display === "touch" && "font-mono text-sm uppercase",
         // Wraps: the full names are wider than a footer column around 1024px.
-        "flex flex-wrap gap-x-4 gap-y-3",
+        "flex flex-wrap",
+        display === "touch" ? "gap-1" : "gap-x-4 gap-y-3",
         className,
       )}
     >
@@ -48,12 +50,18 @@ export function LocaleSwitcher({ display = "code", className, onSelect }: Locale
               }}
               aria-current={current ? "page" : undefined}
               className={cn(
-                // Padding + negative margin: a 24px+ target without moving anything.
-                "-my-1.5 inline-block min-w-6 py-1.5 transition-opacity",
+                "transition-opacity",
+                display === "touch"
+                  ? cn(
+                      "flex size-11 items-center justify-center rounded-full border",
+                      current ? "border-current/30" : "border-transparent",
+                    )
+                  : // Padding + negative margin: a 24px+ target without moving anything.
+                    "-my-1.5 inline-block min-w-6 py-1.5",
                 current ? "opacity-100" : "opacity-65 hover:opacity-90",
               )}
             >
-              {display === "code" ? loc : LOCALE_NAMES[loc]}
+              {display === "name" ? LOCALE_NAMES[loc] : loc}
             </Link>
           </li>
         );

@@ -138,7 +138,9 @@
   background-repeat: no-repeat;
   transition: background-size 420ms var(--ease-out-quint);
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  /* Stays drawn under the current menu entry. */
+  [aria-current] > & {
     background-size: 100% 1px;
   }
 }
@@ -150,11 +152,14 @@
 /* Hidden states apply only when scripts run and motion is welcome, so
    no-JS visitors, crawlers and reduced-motion users always get visible
    content. A media query rather than a script-set class: no inline script. */
+/* Masks the line vertically only, with room below: the italic accent's "g" reaches past
+   both the left edge and the line box, and was cut off. */
 .split-line {
   display: block;
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 
 .split-line > span {
@@ -189,7 +194,8 @@
 
   /* Split headline: each line rises out of its own mask. */
   .split-line > span {
-    transform: translate3d(0, 105%, 0);
+    /* Past the mask's extra room, so nothing peeks in before the reveal. */
+    transform: translate3d(0, calc(100% + 0.3em), 0);
     transition: transform 1200ms var(--ease-out-quint);
     transition-delay: calc(var(--line, 0) * 90ms + var(--delay, 0ms));
   }

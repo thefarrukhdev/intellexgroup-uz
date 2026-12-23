@@ -585,7 +585,7 @@ export function TeamCarousel({ members, labels, className }: TeamCarouselProps) 
             <div className="h-full [backface-visibility:hidden] max-sm:will-change-transform">
               <Link
                 href={member.href}
-                className="group relative isolate flex h-full flex-col gap-3 overflow-hidden rounded-[22px] bg-paper p-2 text-ink shadow-[0_6px_18px_-10px_rgba(10,11,14,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+                className="group relative isolate flex h-full flex-col gap-3 overflow-hidden border border-[var(--line-dark)] bg-ink-2 p-2 text-paper transition-colors duration-300 hover:border-paper/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
               >
                 <span
                   aria-hidden="true"
@@ -597,17 +597,14 @@ export function TeamCarousel({ members, labels, className }: TeamCarouselProps) 
                     maskImage: MASK,
                   }}
                 />
-                <div
-                  data-chroma-area=""
-                  className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-ink/[0.06]"
-                >
+                <div data-chroma-area="" className="relative aspect-[4/5] overflow-hidden bg-ink-3">
                   <Image
                     src={member.photo}
                     alt={`${member.name} — ${member.role}`}
                     fill
                     sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 42vw, 80vw"
                     className="object-cover"
-                    style={{ filter: "grayscale(1)" }}
+                    style={{ filter: "grayscale(1) contrast(1.06) brightness(0.94)" }}
                   />
                   {/* Colour layer: shown only through the pointer spotlight and while the card has
                   keyboard focus. Touch screens stay greyscale. */}
@@ -630,15 +627,15 @@ export function TeamCarousel({ members, labels, className }: TeamCarouselProps) 
                     <p className="line-clamp-2 text-base font-semibold tracking-[-0.01em]">
                       {member.name}
                     </p>
-                    <p className="line-clamp-2 text-sm text-stone-dark">{member.role}</p>
+                    <p className="line-clamp-2 text-sm text-paper/60">{member.role}</p>
                   </div>
-                  <span aria-hidden="true" className="shrink-0 label text-stone-dark tabular-nums">
+                  <span aria-hidden="true" className="shrink-0 label text-paper/50 tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                  className="pointer-events-none absolute inset-0"
                   style={{
                     boxShadow:
                       "inset 0 0 0 1px var(--chroma-accent), inset 0 0 16px -8px var(--chroma-accent)",

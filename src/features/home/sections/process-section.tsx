@@ -25,11 +25,11 @@ export function ProcessSection() {
                 className="border-b border-[var(--line-light)] py-8 md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0"
               >
                 <Reveal delayMs={index * 90} className="flex h-full flex-col">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-serif text-5xl leading-none text-lapis italic">
+                  <div className="flex h-12 items-end justify-between gap-4">
+                    <span className="shrink-0 font-serif text-5xl leading-none text-lapis italic">
                       {formatIndex(index + 1)}
                     </span>
-                    <span className="font-mono text-[0.6875rem] text-stone-dark">
+                    <span className="pb-1.5 text-right font-mono text-xs leading-4 text-stone-dark">
                       {t(`steps.${step}.duration`)}
                     </span>
                   </div>
@@ -45,8 +45,10 @@ export function ProcessSection() {
                     markerClassName="bg-ink/40"
                   />
                   <p className="mt-auto border-t border-[var(--line-light)] pt-4 text-xs">
-                    <span className="block label text-stone">{t("deliverableLabel")}</span>
-                    <span className="mt-1 block font-medium">{t(`steps.${step}.deliverable`)}</span>
+                    <span className="block label text-stone-dark">{t("deliverableLabel")}</span>
+                    <span className="mt-1 block min-h-[2lh] font-medium">
+                      {t(`steps.${step}.deliverable`)}
+                    </span>
                   </p>
                 </Reveal>
               </li>

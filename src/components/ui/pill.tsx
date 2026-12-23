@@ -23,7 +23,7 @@ const SIZE: Record<Size, { base: string; arrowPad: string; disc: string }> = {
 const SKIN: Record<Surface, Record<Variant, string>> = {
   dark: {
     solid: "bg-paper text-ink hover:bg-lapis-bright hover:text-paper",
-    outline: "border border-paper/25 text-paper hover:border-paper hover:bg-paper/5",
+    outline: "border border-paper/45 text-paper hover:border-paper hover:bg-paper/5",
   },
   light: {
     solid: "bg-ink text-paper hover:bg-lapis",

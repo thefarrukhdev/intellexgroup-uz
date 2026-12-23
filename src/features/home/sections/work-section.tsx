@@ -82,7 +82,7 @@ export function WorkSection() {
                         />
                       </ViewTransition>
                     </div>
-                    <span className="absolute right-4 bottom-4 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-paper shadow-lg transition-colors duration-300 group-hover:bg-lapis sm:right-6 sm:bottom-6">
+                    <span className="absolute right-4 bottom-4 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-paper opacity-0 shadow-lg transition-[opacity,background-color] duration-300 group-hover:bg-lapis group-hover:opacity-100 group-focus-visible:opacity-100 sm:right-6 sm:bottom-6 [@media(hover:none)]:opacity-100">
                       {t("openCaseStudy")}
                       <span
                         aria-hidden="true"

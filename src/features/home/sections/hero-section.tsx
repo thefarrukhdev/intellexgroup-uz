@@ -54,6 +54,12 @@ export function HeroSection() {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
     >
       <GirihField className="-z-10" />
+      {/* Scrim: the lattice stays vivid on the open side and fades out behind the copy
+          (bottom-up on narrow screens where the copy spans the width, left-to-right from `lg`). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-ink)_0%,rgb(10_11_14/0.78)_40%,transparent_85%)] lg:bg-[linear-gradient(to_right,var(--color-ink)_0%,rgb(10_11_14/0.86)_32%,rgb(10_11_14/0.4)_62%,transparent_92%)]"
+      />
 
       <div
         style={{ "--title-em": TITLE_WIDEST_LINE_EM[locale] } as CSSProperties}
@@ -74,11 +80,11 @@ export function HeroSection() {
           className="mt-5 max-w-[22ch] hero-title display sm:mt-6"
         />
 
-        <div className="mt-8 grid gap-8 sm:mt-10 lg:grid-cols-12 lg:items-end">
-          <p className="max-w-md text-base leading-relaxed text-paper/70 md:max-w-xl md:text-lg lg:col-span-5 lg:max-w-md xl:max-w-lg xl:text-xl">
+        <div className="mt-8 max-w-md sm:mt-10 md:max-w-xl xl:max-w-lg">
+          <p className="text-base leading-relaxed text-paper/75 md:text-lg xl:text-xl">
             {t("description")}
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-7 lg:justify-end">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <PillButton
               surface="dark"
               arrow

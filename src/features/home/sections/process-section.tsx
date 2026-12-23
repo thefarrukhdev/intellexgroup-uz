@@ -46,7 +46,7 @@ export function ProcessSection() {
                   />
                   <p className="mt-auto border-t border-[var(--line-light)] pt-4 text-xs">
                     <span className="block label text-stone-dark">{t("deliverableLabel")}</span>
-                    <span className="mt-1 block min-h-[2lh] font-medium">
+                    <span className="mt-1 block font-medium md:min-h-[2lh]">
                       {t(`steps.${step}.deliverable`)}
                     </span>
                   </p>

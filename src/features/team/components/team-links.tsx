@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { TeamLink, TeamLinkKind } from "@/content/team";
+import { SocialIcon } from "@/components/ui/social-icon";
 
 interface TeamLinksProps {
   links: readonly TeamLink[];
@@ -33,8 +34,12 @@ export async function TeamLinks({ links, name }: TeamLinksProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${label} — ${name} (${t("newTab")})`}
-              className="group inline-flex h-10 items-center gap-2 rounded-full border border-paper/25 px-5 text-sm font-medium text-paper transition-colors duration-300 hover:border-paper hover:bg-paper/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+              className="group inline-flex h-10 items-center gap-2.5 rounded-full border border-paper/25 pr-5 pl-4 text-sm font-medium text-paper transition-colors duration-300 hover:border-paper hover:bg-paper/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
             >
+              <SocialIcon
+                kind={link.kind}
+                className="h-4 w-4 shrink-0 opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+              />
               {label}
               <span
                 aria-hidden="true"

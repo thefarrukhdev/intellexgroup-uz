@@ -25,6 +25,8 @@ export function SiteHeader() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  /** A click with `detail === 0` is Enter/Space: only then should the first link show a focus ring. */
+  const openedByKeyboard = useRef(false);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
@@ -36,7 +38,10 @@ export function SiteHeader() {
     const menu = document.getElementById(MOBILE_MENU_ID);
     const firstItem = menu?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
     // The menu is inert until open; focus its first link once that has applied.
-    const focusTimer = window.setTimeout(() => firstItem?.focus(), 50);
+    const focusTimer = window.setTimeout(
+      () => firstItem?.focus({ focusVisible: openedByKeyboard.current } as FocusOptions),
+      50,
+    );
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -87,7 +92,7 @@ export function SiteHeader() {
         >
           <div
             className={cn(
-              "flex items-center justify-between gap-6 rounded-full border transition-[height,padding,background-color,border-color] duration-500 ease-out-quint",
+              "flex items-center justify-between gap-6 rounded-full border transition-[height,padding,background-color,border-color] duration-500 ease-out-quint lg:grid lg:grid-cols-[1fr_auto_1fr]",
               pill
                 ? cn(
                     "h-14 px-5 backdrop-blur-xl",
@@ -98,7 +103,7 @@ export function SiteHeader() {
                 : "h-16 border-transparent px-0",
             )}
           >
-            <Link href="/" onClick={closeMenu} className="shrink-0">
+            <Link href="/" onClick={closeMenu} className="shrink-0 justify-self-start">
               <IntellexLogo size="sm" surface={surface} />
             </Link>
 
@@ -115,7 +120,7 @@ export function SiteHeader() {
               ))}
             </nav>
 
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-5 justify-self-end">
               {/* Wrapper hides it: the select's own display rule outranks `hidden`. */}
               <div className="hidden lg:block">
                 <LocaleSelect surface={surface} />
@@ -135,8 +140,11 @@ export function SiteHeader() {
                 aria-expanded={menuOpen}
                 aria-controls={MOBILE_MENU_ID}
                 aria-label={menuOpen ? t("menuClose") : t("menuOpen")}
-                onClick={() => setMenuOpen((value) => !value)}
-                className="relative flex h-10 w-10 cursor-pointer items-center justify-center lg:hidden"
+                onClick={(event) => {
+                  openedByKeyboard.current = event.detail === 0;
+                  setMenuOpen((value) => !value);
+                }}
+                className="relative flex h-11 w-11 cursor-pointer items-center justify-center lg:hidden"
               >
                 <span
                   aria-hidden="true"

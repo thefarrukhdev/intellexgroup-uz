@@ -1,8 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { COMPANY } from "@/config/site";
 import { HOME_SECTIONS, type HomeSectionId } from "@/config/navigation";
 import { LocaleSwitcher } from "@/layout/locale-switcher";
+import { MetaList, type MetaItem } from "@/components/ui/meta-list";
 import { PillButton } from "@/components/ui/pill";
 import { SectionLink } from "@/layout/section-link";
 import { cn } from "@/lib/cn";
@@ -25,6 +27,18 @@ export function MobileMenu({
   onClose,
 }: MobileMenuProps) {
   const t = useTranslations("Navigation");
+  const closing = useTranslations("Closing");
+
+  const channels: MetaItem[] = [
+    { label: closing("phoneLabel"), value: COMPANY.phone.display, href: COMPANY.phone.href },
+    { label: closing("emailLabel"), value: COMPANY.email.display, href: COMPANY.email.href },
+    {
+      label: closing("telegram"),
+      value: COMPANY.telegram.handle,
+      href: COMPANY.telegram.href,
+      external: true,
+    },
+  ];
 
   return (
     <div
@@ -60,8 +74,16 @@ export function MobileMenu({
         })}
       </nav>
 
+      {/* Dropped on short screens, where the list plus this block would no longer fit. */}
+      <MetaList
+        surface="dark"
+        items={channels}
+        className="mt-8 grid gap-4 border-t border-[var(--line-dark)] pt-6 text-sm [@media(max-height:46rem)]:hidden"
+        valueClassName="mt-1 text-base"
+      />
+
       {/* Wraps on the narrowest foldables, where both do not fit on one row. */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 [@media(max-height:32rem)]:mt-4">
         <LocaleSwitcher display="touch" onSelect={onClose} />
         <PillButton surface="dark" onClick={onContact}>
           {t("contact")}

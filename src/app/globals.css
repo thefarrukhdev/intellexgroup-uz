@@ -763,13 +763,13 @@ html.lenis body {
 
 /* Header variant: borderless mono trigger that inherits the header's ink. */
 .glide-select--header .glide-select__trigger {
-  height: 32px;
-  padding: 0 8px;
+  height: 36px;
+  padding: 0 10px;
   border-color: transparent;
   background: transparent;
   color: inherit;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 

@@ -211,6 +211,10 @@
       "bekzod-idiyev": {
         "role": "Python backend-разработчик",
         "bio": "Создаёт backend-сервисы и REST API на FastAPI и Django, а также Telegram-ботов на aiogram. Работает с PostgreSQL, Redis и Docker, уделяя внимание чистой архитектуре и надёжной работе."
+      },
+      "umrzoq-yulchiyev": {
+        "role": "Python backend и AI-разработчик",
+        "bio": "Создаёт на Python backend-сервисы, Telegram-ботов и Mini Apps, подключает платежи Click и Payme. Разрабатывает AI-ассистентов и системы мультимодального анализа на базе Gemini."
       }
     }
   },

@@ -6,6 +6,7 @@ export const TEAM_IDS = [
   "saidkarim-niyazov",
   "husan-saidazamov",
   "bekzod-idiyev",
+  "umrzoq-yulchiyev",
 ] as const;
 
 export type TeamId = (typeof TEAM_IDS)[number];
@@ -103,6 +104,15 @@ export const TEAM: readonly TeamMember[] = [
       { kind: "github", href: "https://github.com/bekzodidiye" },
       { kind: "linkedin", href: "https://www.linkedin.com/in/bekzod-idiyev" },
       { kind: "telegram", href: "https://t.me/toyneden" },
+    ],
+  },
+  {
+    id: "umrzoq-yulchiyev",
+    name: "Umrzoq Yulchiyev",
+    photo: "/images/team/umrzoq-yulchiyev.jpg",
+    links: [
+      { kind: "github", href: "https://github.com/Umrzoq-backend-ai" },
+      { kind: "telegram", href: "https://t.me/Zoltanma" },
     ],
   },
 ];

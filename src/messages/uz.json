@@ -211,6 +211,10 @@
       "bekzod-idiyev": {
         "role": "Python backend dasturchi",
         "bio": "FastAPI va Django'da backend servislar va REST API'lar, aiogram asosida Telegram botlar yaratadi. PostgreSQL, Redis va Docker bilan ishlaydi, toza arxitektura va barqaror ishlashga e'tibor beradi."
+      },
+      "umrzoq-yulchiyev": {
+        "role": "Python backend va AI dasturchi",
+        "bio": "Python'da backend servislar, Telegram bot va Mini App'lar yaratadi, Click va Payme to'lovlarini ulaydi. Gemini asosidagi AI yordamchilar va multimodal tahlil tizimlarini ishlab chiqadi."
       }
     }
   },

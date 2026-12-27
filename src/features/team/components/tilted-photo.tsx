@@ -10,6 +10,10 @@ import { cn } from "@/lib/cn";
  * tilt, lift, parallax and glare on pointer or touch drag. The flip, tooltip,
  * gyroscope, idle float and intro were dropped (the gyroscope prompts iOS for
  * motion access, which a portrait should never do).
+ *
+ * The portrait is greyscale, like the cards in the team carousel, and fades to
+ * colour while the pointer is over it (or a finger is down), driven by the same
+ * spring as the lift so the two move together.
  */
 
 const AMPLITUDE_DEG = 6;
@@ -17,6 +21,10 @@ const HOVER_SCALE = 1.03;
 const GLARE = 0.22;
 const PARALLAX_PX = 24;
 const SMOOTHNESS = 0.6;
+/** Greyscale filter of the carousel cards; `--reveal` (0 → 1) fades it out towards colour. */
+const GREY_FILTER =
+  "grayscale(calc(1 - var(--reveal, 0))) contrast(calc(1 + 0.06 * (1 - var(--reveal, 0)))) brightness(calc(1 - 0.06 * (1 - var(--reveal, 0))))";
+
 /** Image is drawn this much larger than the frame so parallax never shows an edge. */
 const BLEED_PX = 4;
 
@@ -82,6 +90,8 @@ export function TiltedPhoto({ src, alt, sizes, priority = false, className }: Ti
       busy = step(lift, pointer.active ? 1 : 0, omega, Math.max(zeta, 0.85), dt) || busy;
 
       const scale = 1 + (HOVER_SCALE - 1) * lift.value;
+      // The spring can overshoot a little; a negative grayscale() would void the whole filter.
+      body.style.setProperty("--reveal", clamp(lift.value, 0, 1).toFixed(3));
       body.style.transform = `rotateX(${rx.value.toFixed(3)}deg) rotateY(${ry.value.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
       body.style.setProperty("--tilt-px", Math.sin((ry.value * Math.PI) / 180).toFixed(4));
       body.style.setProperty("--tilt-py", (-Math.sin((rx.value * Math.PI) / 180)).toFixed(4));
@@ -160,6 +170,7 @@ export function TiltedPhoto({ src, alt, sizes, priority = false, className }: Ti
             sizes={sizes}
             draggable={false}
             className="object-cover"
+            style={{ filter: GREY_FILTER }}
           />
         </div>
         <span

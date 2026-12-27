@@ -47,7 +47,6 @@ export function ContactForm({ open, initialTopic, onSuccess }: ContactFormProps)
     register,
     control,
     handleSubmit,
-    reset,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactPayload>({
@@ -84,7 +83,8 @@ export function ContactForm({ open, initialTopic, onSuccess }: ContactFormProps)
         setServerError(response.status === 429 ? "rateLimited" : "generic");
         return;
       }
-      reset(emptyValues(initialTopic));
+      // Not cleared here: the form is still fading out and a blur would validate it as empty.
+      // The dialog remounts it (new key) once it has closed.
       onSuccess();
     } catch {
       setServerError("generic");
@@ -100,7 +100,12 @@ export function ContactForm({ open, initialTopic, onSuccess }: ContactFormProps)
   };
 
   return (
-    <form onSubmit={submit} onKeyDown={onKeyDown} noValidate className="mt-7 space-y-5">
+    <form
+      onSubmit={submit}
+      onKeyDown={onKeyDown}
+      noValidate
+      className="modal-stagger mt-7 space-y-5 [--base:2]"
+    >
       <input
         type="text"
         tabIndex={-1}

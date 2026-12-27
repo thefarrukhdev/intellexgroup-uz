@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return routing.locales.flatMap((locale) => VENTURE_IDS.map((slug) => ({ locale, slug })));
 }
 
-/** Share card for a case study: product name, category and one-line summary. */
+/** Share card for a case study: product name, category, one-line summary and the cover screen. */
 export default async function Image({ params }: LocalePageProps<{ slug: string }>) {
   const [locale, { slug }] = await Promise.all([resolveLocale(params), params]);
   if (!isVentureId(slug)) notFound();
@@ -24,9 +24,10 @@ export default async function Image({ params }: LocalePageProps<{ slug: string }
   const t = await getTranslations({ locale, namespace: "Work" });
 
   return renderOgImage({
-    kicker: `${t(`items.${slug}.category`)} · ${venture.domain}`,
+    kicker: t(`items.${slug}.category`),
     title: [venture.name],
     subtitle: t(`items.${slug}.tagline`),
     domain: venture.domain,
+    visual: { src: venture.screens[0].src[locale], width: 440, height: 275 },
   });
 }

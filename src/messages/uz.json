@@ -215,6 +215,10 @@
       "umrzoq-yulchiyev": {
         "role": "Python backend va AI dasturchi",
         "bio": "Python'da backend servislar, Telegram bot va Mini App'lar yaratadi, Click va Payme to'lovlarini ulaydi. Gemini asosidagi AI yordamchilar va multimodal tahlil tizimlarini ishlab chiqadi."
+      },
+      "farangiz-murodova": {
+        "role": "Backend dasturchi",
+        "bio": "Server tomonidagi tizimlar, API integratsiyalari va ma'lumotlar bazalari bilan ishlaydi. Python, Django va FastAPI'da zamonaviy, xavfsiz va samarali yechimlar yaratadi; PostgreSQL, Docker va Git bilan ishlaydi."
       }
     }
   },

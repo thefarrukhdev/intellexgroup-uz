@@ -1,12 +1,13 @@
 export const TEAM_IDS = [
   "farrukh",
-  "ozodbek-salimov",
-  "amirxon-abdumannonov",
   "adhambek-olimjonov",
-  "saidkarim-niyazov",
-  "husan-saidazamov",
   "bekzod-idiyev",
   "umrzoq-yulchiyev",
+  "farangiz-murodova",
+  "ozodbek-salimov",
+  "husan-saidazamov",
+  "saidkarim-niyazov",
+  "amirxon-abdumannonov",
 ] as const;
 
 export type TeamId = (typeof TEAM_IDS)[number];
@@ -44,26 +45,6 @@ export const TEAM: readonly TeamMember[] = [
     ],
   },
   {
-    id: "ozodbek-salimov",
-    name: "Ozodbek Salimov",
-    photo: "/images/team/ozodbek-salimov.jpg",
-    links: [
-      { kind: "github", href: "https://github.com/Scarygun" },
-      { kind: "linkedin", href: "https://www.linkedin.com/in/ozodbek-salimov-676814321/" },
-      { kind: "telegram", href: "https://t.me/skddevops" },
-    ],
-  },
-  {
-    id: "amirxon-abdumannonov",
-    name: "Amirxon Abdumannonov",
-    photo: "/images/team/amirxon.jpg",
-    links: [
-      { kind: "github", href: "https://github.com/Amirxonx7" },
-      { kind: "telegram", href: "https://t.me/robettal" },
-      { kind: "instagram", href: "https://www.instagram.com/amirxon__/" },
-    ],
-  },
-  {
     id: "adhambek-olimjonov",
     name: "Adhambek Olimjonov",
     photo: "/images/team/adhambek.jpg",
@@ -71,28 +52,6 @@ export const TEAM: readonly TeamMember[] = [
       { kind: "linkedin", href: "https://www.linkedin.com/in/adhambek-olimjonov-8079b8389/" },
       { kind: "telegram", href: "https://t.me/Adhambek77" },
       { kind: "instagram", href: "https://www.instagram.com/adhambek_olimjonov/" },
-    ],
-  },
-  {
-    id: "saidkarim-niyazov",
-    name: "Saidkarim Niyazov",
-    photo: "/images/team/saidkarim.jpg",
-    links: [
-      { kind: "website", href: "https://saidkarimniyazov.vercel.app" },
-      { kind: "github", href: "https://github.com/niyazovsaidkarim" },
-      { kind: "telegram", href: "https://t.me/skniyazov" },
-      { kind: "instagram", href: "https://www.instagram.com/saidkarim.niyazov/" },
-      { kind: "youtube", href: "https://www.youtube.com/@saidkarim.niyazov" },
-    ],
-  },
-  {
-    id: "husan-saidazamov",
-    name: "Husan Saidazamov",
-    photo: "/images/team/husan-saidazamov.jpg",
-    links: [
-      { kind: "github", href: "https://github.com/HusanSaidazamov" },
-      { kind: "linkedin", href: "https://www.linkedin.com/in/husan-saida-zamov-88122a299/" },
-      { kind: "telegram", href: "https://t.me/MIDDLE_004" },
     ],
   },
   {
@@ -113,6 +72,54 @@ export const TEAM: readonly TeamMember[] = [
     links: [
       { kind: "github", href: "https://github.com/Umrzoq-backend-ai" },
       { kind: "telegram", href: "https://t.me/Zoltanma" },
+    ],
+  },
+  {
+    id: "farangiz-murodova",
+    name: "Farangiz Murodova",
+    photo: "/images/team/farangiz-murodova.jpg",
+    links: [],
+  },
+  {
+    id: "ozodbek-salimov",
+    name: "Ozodbek Salimov",
+    photo: "/images/team/ozodbek-salimov.jpg",
+    links: [
+      { kind: "github", href: "https://github.com/Scarygun" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/ozodbek-salimov-676814321/" },
+      { kind: "telegram", href: "https://t.me/skddevops" },
+    ],
+  },
+  {
+    id: "husan-saidazamov",
+    name: "Husan Saidazamov",
+    photo: "/images/team/husan-saidazamov.jpg",
+    links: [
+      { kind: "github", href: "https://github.com/HusanSaidazamov" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/husan-saida-zamov-88122a299/" },
+      { kind: "telegram", href: "https://t.me/MIDDLE_004" },
+    ],
+  },
+  {
+    id: "saidkarim-niyazov",
+    name: "Saidkarim Niyazov",
+    photo: "/images/team/saidkarim.jpg",
+    links: [
+      { kind: "website", href: "https://saidkarimniyazov.vercel.app" },
+      { kind: "github", href: "https://github.com/niyazovsaidkarim" },
+      { kind: "telegram", href: "https://t.me/skniyazov" },
+      { kind: "instagram", href: "https://www.instagram.com/saidkarim.niyazov/" },
+      { kind: "youtube", href: "https://www.youtube.com/@saidkarim.niyazov" },
+    ],
+  },
+  {
+    id: "amirxon-abdumannonov",
+    name: "Amirxon Abdumannonov",
+    photo: "/images/team/amirxon.jpg",
+    links: [
+      { kind: "github", href: "https://github.com/Amirxonx7" },
+      { kind: "telegram", href: "https://t.me/robettal" },
+      { kind: "instagram", href: "https://www.instagram.com/amirxon__/" },
     ],
   },
 ];

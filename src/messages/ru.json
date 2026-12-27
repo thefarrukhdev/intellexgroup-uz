@@ -215,6 +215,10 @@
       "umrzoq-yulchiyev": {
         "role": "Python backend и AI-разработчик",
         "bio": "Создаёт на Python backend-сервисы, Telegram-ботов и Mini Apps, подключает платежи Click и Payme. Разрабатывает AI-ассистентов и системы мультимодального анализа на базе Gemini."
+      },
+      "farangiz-murodova": {
+        "role": "Backend-разработчик",
+        "bio": "Работает с серверными системами, API-интеграциями и базами данных. Создаёт современные, безопасные и эффективные решения на Python, Django и FastAPI; использует PostgreSQL, Docker и Git."
       }
     }
   },
